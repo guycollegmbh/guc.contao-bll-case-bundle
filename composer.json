@@ -1,0 +1,55 @@
+{
+    "name": "guycollegmbh/contao-bll-case-bundle",
+    "type": "contao-bundle",
+    "description": "Skeleton for custom Contao 4 bundles",
+    "homepage": "https://contao.org",
+    "license": "LGPL-3.0-or-later",
+    "authors": [
+        {
+            "name": "guycollegmbh",
+            "homepage": "https://www.guycolle.com/"
+        },
+        {
+            "name": "Contao Community",
+            "homepage": "https://contao.org/contributors"
+        }
+    ],
+    "require": {
+        "php": "^7.2 || ^8.0",
+        "contao/core-bundle": "^4.9",
+        "symfony/config": "^4.4 || ^5.1",
+        "symfony/dependency-injection": "^4.4 || ^5.1",
+        "symfony/http-kernel": "^4.4 || ^5.1"
+    },
+    "conflict": {
+        "contao/manager-plugin": "<2.0 || >=3.0"
+    },
+    "require-dev": {
+        "contao/manager-plugin": "^2.0",
+        "contao/easy-coding-standard": "^2.0",
+        "phpunit/phpunit": "^8.4",
+        "symfony/phpunit-bridge": "^4.4 || ^5.1"
+    },
+    "extra": {
+        "contao-manager-plugin": "guycollegmbh\\ContaoBllCaseBundle\\ContaoManager\\Plugin"
+    },
+    "autoload": {
+        "psr-4": {
+            "guycollegmbh\\ContaoBllCaseBundle\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "guycollegmbh\\ContaoBllCaseBundle\\Tests\\": "tests/"
+        }
+    },
+    "support": {
+        "issues": "https://git.codehub.zone/guycolle.admin/contao-bll-case-bundle.git/issues",
+        "source": "https://git.codehub.zone/guycolle.admin/contao-bll-case-bundle.git"
+    },
+    "scripts": {
+        "cs-fixer": [
+            "vendor/bin/ecs check src/ tests/ --fix --ansi"
+        ]
+    }
+}
