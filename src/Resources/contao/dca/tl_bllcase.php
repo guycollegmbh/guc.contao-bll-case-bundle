@@ -1808,7 +1808,7 @@ class tl_bllcase_notifications extends Backend
 
 			$objEmail = new Email();
 			$objEmail->subject = 'PAZPERTOUT: NEW CASE';
-			$objEmail->from = $GLOBALS['fromAdress'];
+			$objEmail->from = 'dev@guycolle.com';
 			$objEmail->fromName = 'PazPerTout';
 			$objEmail->text = 'New Case has been opened'."\n".'Case ID:'.$RefNr."\n".'First Name: '.$dc->activeRecord->first_name."\n".'Last Name: '.$dc->activeRecord->last_name;
 			$objEmail->sendTo('dev@guycolle.com,amit.thakur@bluelakelegal.com');
@@ -1824,7 +1824,7 @@ class tl_bllcase_notifications extends Backend
 
 			$objEmail = new Email();
 			$objEmail->subject = 'Case ID:'.$dc->activeRecord->reference_nr.' New Comment (Client Actions)';
-			$objEmail->from = $GLOBALS['fromAdress'];
+			$objEmail->from = 'dev@guycolle.com';
 			$objEmail->fromName = 'PazPerTout';
 			$objEmail->text = 'Case ID: '.$dc->activeRecord->reference_nr."\n".'New Comment: '.$NEWaccenture_actions."\n".'Old Comment: '.$OLDaccenture_actions;
 			$objEmail->sendTo('dev@guycolle.com,amit.thakur@bluelakelegal.com');

@@ -3,8 +3,6 @@
  * Backend end modules
  */
 
-$GLOBALS['fromAdress'] = 'dev@guycolle.com';
-
 // WIDGET "FILELINK"
 use guycollegmbh\ContaoBllCaseBundle\Widget\FileLink;
 $GLOBALS['BE_FFL']['filelink'] = FileLink::class;
