@@ -1192,6 +1192,8 @@ $GLOBALS['TL_DCA']['tl_bllcase'] = array
 				'doNotOverwrite'    => true,		// Do not overwrite files in destination folder
 				'debug'             => true,
 				'isDownloads'       => true			// Display the widget as file list
+				'uploaderLimit'     => 40,          // Maximum files that can be uploaded
+				'maxlength'         => 204800000,     // Maximum file size (ignored if you use chunking!
 			],
 			//'eval' 			  => array('path'=> $casePath ,'multiple'=>true,'fieldType' => 'checkbox','filesOnly' => true,'files'=>true,'extensions' => 'jpg,jpeg,gif,png,pdf,doc,docx,xls,xlsx,ppt,pptx,zip'),
 			'sql'             => "blob NULL"
