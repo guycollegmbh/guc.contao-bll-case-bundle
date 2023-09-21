@@ -1191,7 +1191,7 @@ $GLOBALS['TL_DCA']['tl_bllcase'] = array
 				'addToDbafs'        => true,		// Add files to the database assisted file system
 				'doNotOverwrite'    => true,		// Do not overwrite files in destination folder
 				'debug'             => true,
-				'isDownloads'       => true			// Display the widget as file list
+				'isDownloads'       => true,		// Display the widget as file list
 				'uploaderLimit'     => 40,          // Maximum files that can be uploaded
 				'maxlength'         => 204800000,     // Maximum file size (ignored if you use chunking!
 			],
