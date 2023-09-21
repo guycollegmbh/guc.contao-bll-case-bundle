@@ -339,9 +339,9 @@ $GLOBALS['TL_DCA']['tl_bllcase'] = array
 			'exclude'         => true,
 			'sorting'         => false,
 			'inputType' 			=> 'select',
-			'options_callback'        => function() {
+			/*'options_callback'        => function() {
 				return \System::getCountries();
-			},
+			},*/
 			'eval'          	=> array('mandatory'=>false,'tl_class'=>'w50'),
 			'sql'             => "varchar(255) NOT NULL default ''",
 		),
