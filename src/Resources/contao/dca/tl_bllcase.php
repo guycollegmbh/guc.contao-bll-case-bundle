@@ -2165,7 +2165,7 @@ class tl_bllcase_functions extends Backend
 		}
 		if (!$dc->activeRecord->reference_nr)
 		{
-			return date("YmdHis");
+			return date("U");
 		}
 	}
 
