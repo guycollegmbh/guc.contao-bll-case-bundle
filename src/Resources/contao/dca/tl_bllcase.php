@@ -16,7 +16,7 @@ $GLOBALS['TL_DCA']['tl_bllcase'] = array
 		'dataContainer'    => 'Table',
 		'enableVersioning' => true,
 		'onload_callback' => array(array('tl_bllcase_functions', 'mkdirectory')),
-		'onsubmit_callback' => array(array('tl_bllcase_notifications', 'newCase')),
+		//'onsubmit_callback' => array(array('tl_bllcase_notifications', 'newCase')),
 		'sql'              => array
 		(
 			'keys' => array
@@ -2165,7 +2165,7 @@ class tl_bllcase_functions extends Backend
 		}
 		if (!$dc->activeRecord->reference_nr)
 		{
-			return date(U);
+			return date("Y-m-d");
 		}
 	}
 
