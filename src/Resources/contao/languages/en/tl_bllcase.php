@@ -232,7 +232,7 @@ $GLOBALS['TL_LANG']['tl_bllcase']['last_update_user'][1] = 'Update Name';
 $GLOBALS['TL_LANG']['tl_bllcase']['legend_files'] = 'Files';
 
 //Felder Files
-$GLOBALS['TL_LANG']['tl_bllcase']['upload_degree'][0] = 'Documents';
+$GLOBALS['TL_LANG']['tl_bllcase']['upload_degree'][0] = 'Initial File Uploads';
 $GLOBALS['TL_LANG']['tl_bllcase']['upload_degree'][1] = 'Degree';
 
 $GLOBALS['TL_LANG']['tl_bllcase']['upload_cv'][0] = 'Legacy Files';
