@@ -2165,7 +2165,7 @@ class tl_bllcase_functions extends Backend
 		}
 		if (!$dc->activeRecord->reference_nr)
 		{
-			return date("Y-m-d");
+			return '464575634324242';
 		}
 	}
 
@@ -2177,7 +2177,7 @@ class tl_bllcase_functions extends Backend
 		}
 		if (!$dc->activeRecord->send_sp)
 		{
-			return '464575634324242';
+			return date("Y-m-d");
 		}
 	}
 
