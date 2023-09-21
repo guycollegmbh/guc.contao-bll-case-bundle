@@ -2177,7 +2177,7 @@ class tl_bllcase_functions extends Backend
 		}
 		if (!$dc->activeRecord->send_sp)
 		{
-			return date("Y-m-d");
+			return '464575634324242';
 		}
 	}
 
