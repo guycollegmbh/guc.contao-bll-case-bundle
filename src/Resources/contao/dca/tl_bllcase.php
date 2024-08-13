@@ -1203,7 +1203,7 @@ $GLOBALS['TL_DCA']['tl_bllcase'] = array
 				// Chunking
 				'chunking'          => true,                        // Enable chunking
 				'chunkSize'         => 2000000,                     // Chunk size in bytes
-				'concurrent'        => true                         // Allow multiple chunks to be uploaded simultaneously per file
+				'concurrent'        => true,                        // Allow multiple chunks to be uploaded simultaneously per file
 
 				// Rendering
 				'imageSize'         => [160, 120, 'center_center'], // Thumbnail image size that is generated upon image upload
