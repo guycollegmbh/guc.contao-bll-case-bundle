@@ -1183,7 +1183,19 @@ $GLOBALS['TL_DCA']['tl_bllcase'] = array
 			'exclude'         	=> true,
 			'sorting'         	=> false,
 			'inputType' 	  	=> 'fineUploader',
-			'eval' 			  => array('path'=> $casePath ,'multiple'=>true,'fieldType' => 'checkbox','filesOnly' => true,'files'=>true,'extensions' => 'jpg,jpeg,gif,png,pdf,doc,docx,xls,xlsx,ppt,pptx,zip'),
+			'eval'      		=> [
+				'multiple'          => true,		// Allow multiple files to be uploaded
+				'storeFile'         => true,		// Store the files on the server
+				'uploadFolder'      => $casePath,	// Upload target directory (can also be a Contao file system UUID)
+				'maxConnections'    => 3,			// Maximum allowable concurrent requests
+				'addToDbafs'        => true,		// Add files to the database assisted file system
+				'doNotOverwrite'    => true,		// Do not overwrite files in destination folder
+				'debug'             => true,
+				'isDownloads'       => true,		// Display the widget as file list
+				'uploaderLimit'     => 40,          // Maximum files that can be uploaded
+				'maxlength'         => 204800000     // Maximum file size (ignored if you use chunking!
+			],
+			//'eval' 			  => array('path'=> $casePath ,'multiple'=>true,'fieldType' => 'checkbox','filesOnly' => true,'files'=>true,'extensions' => 'jpg,jpeg,gif,png,pdf,doc,docx,xls,xlsx,ppt,pptx,zip'),
 			'sql'             => "blob NULL"
 		),
 		'upload_degree_0' => array
