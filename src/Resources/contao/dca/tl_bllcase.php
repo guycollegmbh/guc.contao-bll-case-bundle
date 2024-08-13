@@ -1177,7 +1177,7 @@ $GLOBALS['TL_DCA']['tl_bllcase'] = array
 		),
 		'upload_degree' => array
 		(
-			'label'     => &$GLOBALS['TL_LANG']['tl_table']['myupload'],
+			'label'     => $GLOBALS['TL_LANG']['tl_table']['myupload'],
 			'exclude'   => true,
 			'inputType' => 'fineUploader',
 			'eval'      => [
