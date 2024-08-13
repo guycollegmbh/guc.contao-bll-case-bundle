@@ -1189,7 +1189,7 @@ $GLOBALS['TL_DCA']['tl_bllcase'] = array
 				'maxConnections'    => 3                            // Maximum allowable concurrent requests
 				'addToDbafs'        => true,                        // Add files to the database assisted file system
 				'doNotOverwrite'    => true,                        // Do not overwrite files in destination folder
-				'debug'             => true                         // Enable the debug mode (always true in development environment)
+				'debug'             => true,                        // Enable the debug mode (always true in development environment)
 
 				// Validation
 				'extensions'        => 'pdf,zip',                   // Allowed extension types
