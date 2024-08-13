@@ -99,8 +99,6 @@ $GLOBALS['BE_MOD']['BLL']['contactperson'] = array(
 );
 
 
-
-
 //CUSTOM CSS BACKEND
 if (TL_MODE == 'BE')
 {
