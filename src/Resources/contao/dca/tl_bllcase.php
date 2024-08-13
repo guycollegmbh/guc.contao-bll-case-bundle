@@ -1177,22 +1177,23 @@ $GLOBALS['TL_DCA']['tl_bllcase'] = array
 		),
 		'upload_degree' => array
 		(
-			'label'     => $GLOBALS['TL_LANG']['tl_table']['myupload'],
-			'exclude'   => true,
-			'inputType' => 'fineUploader',
-			'eval'      => [
-				'multiple'          => true,                        // Allow multiple files to be uploaded
-				'storeFile'         => true,                        // Store the files on the server
-				'uploadFolder'      => $casepath,             // Upload target directory (can also be a Contao file system UUID)
-				'useHomeDir'        => true,                        // Upload to the current logged in member home directory (overrides "uploadFolder", can also be a Contao file system UUID)
-				'addToDbafs'        => true,                        // Add files to the database assisted file system
-				'doNotOverwrite'    => true,                        // Do not overwrite files in destination folder
-				'debug'             => true,                        // Enable the debug mode (always true in development environment
-				// Chunking
-				'chunking'          => true,                        // Enable chunking
-				'chunkSize'         => 2000000,                     // Chunk size in bytes
-				'concurrent'        => true,                        // Allow multiple chunks to be uploaded simultaneously per file
-				'uploadButtonTitle' => 'Upload',                    // Custom upload button title
+			'label'           	=> $GLOBALS['TL_LANG']['tl_bllcase']['upload_degree'],
+			'filter'          	=> false,
+			'search'          	=> false,
+			'exclude'         	=> true,
+			'sorting'         	=> false,
+			'inputType' 	  	=> 'fineUploader',
+			'eval'      		=> [
+				'multiple'          => true,		// Allow multiple files to be uploaded
+				'storeFile'         => true,		// Store the files on the server
+				'uploadFolder'      => $casePath,	// Upload target directory (can also be a Contao file system UUID)
+				'maxConnections'    => 3,			// Maximum allowable concurrent requests
+				'addToDbafs'        => true,		// Add files to the database assisted file system
+				'doNotOverwrite'    => true,		// Do not overwrite files in destination folder
+				'debug'             => true,
+				'isDownloads'       => true,		// Display the widget as file list
+				'uploaderLimit'     => 40,          // Maximum files that can be uploaded
+				'maxlength'         => 204800000     // Maximum file size (ignored if you use chunking!
 			],
 			'sql' => "blob NULL"
 		),
