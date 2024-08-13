@@ -99,7 +99,7 @@ $GLOBALS['TL_DCA']['tl_bllpermittype'] = array
 								'tl_class'=>'w50 clr',
  
 			),
-			'sql'                     => "varchar(128) COLLATE utf8_bin NOT NULL default ''"
+			'sql'                     => "varchar(128) NOT NULL default ''"
 		),
 		'alias' => array
 		(
@@ -112,7 +112,7 @@ $GLOBALS['TL_DCA']['tl_bllpermittype'] = array
 			(
 				array('tl_bllpermittype', 'generateAlias')
 			),
-			'sql'                     => "varchar(128) COLLATE utf8_bin NOT NULL default ''"
+			'sql'                     => "varchar(128) NOT NULL default ''"
 		)
 	)
 );		

@@ -112,7 +112,7 @@ $GLOBALS['TL_DCA']['tl_bllmartialstatus'] = array
 			(
 				array('tl_bllmartialstatus', 'generateAlias')
 			),
-			'sql'                     => "varchar(128) COLLATE utf8_bin NOT NULL default ''"
+			'sql'                     => "varchar(128) NOT NULL default ''"
 		)
 	)
 );		
