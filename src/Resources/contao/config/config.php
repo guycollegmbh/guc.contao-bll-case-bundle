@@ -98,14 +98,6 @@ $GLOBALS['BE_MOD']['BLL']['contactperson'] = array(
 	'icon'   => 'system/modules/screencast/assets/images/screencast.png'
 );
 
-$GLOBALS['BE_MOD']['system']['export_table'] = [
-    'tables'     => [
-        'tl_export_table',
-    ],
-    'stylesheet' => ['bundles/markocupicexporttable/export_table.css'],
-
-];
-
 
 
 
