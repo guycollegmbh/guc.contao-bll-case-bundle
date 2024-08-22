@@ -1830,7 +1830,23 @@ class tl_bllcase_notifications extends Backend
 			$objEmail->text = 'Case ID: '.$dc->activeRecord->reference_nr."\n".'New Comment: '.$NEWaccenture_actions."\n".'Old Comment: '.$OLDaccenture_actions;
 			$objEmail->sendTo('dev@guycolle.com');
 
-			return $newName;
+		}
+    }
+
+	public function newComment_comment_ac($varValue, DataContainer $dc)
+    {
+		if ($dc->activeRecord->comment_ac != \Input::post('comment_ac'))
+		{
+			$OLDcomment_ac = $dc->activeRecord->comment_ac;
+			$NEWcomment_ac = \Input::post('comment_ac');
+
+			$objEmail = new Email();
+			$objEmail->subject = 'Case ID:'.$dc->activeRecord->reference_nr.' New Comment (Employer Comments)';
+			$objEmail->from = 'dev@guycolle.com';
+			$objEmail->fromName = 'PazPerTout';
+			$objEmail->text = 'Case ID: '.$dc->activeRecord->reference_nr."\n".'New Comment: '.$NEWcomment_ac."\n".'Old Comment: '.$OLDcomment_ac;
+			$objEmail->sendTo('dev@guycolle.com');
+
 		}
     }
 }
