@@ -2229,7 +2229,6 @@ class tl_bllcase_functions extends Backend
 			return $dc->activeRecord->comment_ac;
 		}
 	}
-
 }
 
 //UPDATE LATEST USER
