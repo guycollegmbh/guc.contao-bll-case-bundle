@@ -725,7 +725,7 @@ $GLOBALS['TL_DCA']['tl_bllcase'] = array
 			'eval'          	=> array('mandatory'=>false,'tl_class'=>'clr'),
 			'save_callback' => array
 			(
-				array('tl_bllcase_notifications', 'newComment'),
+				array('tl_bllcase_notifications', 'newComment_accenture_actions'),
 				array('tl_bllcase_functions', 'accenture_actions')
 			),
 			'sql'             => "mediumtext NULL",
@@ -1812,11 +1812,11 @@ class tl_bllcase_notifications extends Backend
 			$objEmail->from = 'dev@guycolle.com';
 			$objEmail->fromName = 'PazPerTout';
 			$objEmail->text = 'New Case has been opened'."\n".'Case ID:'.$RefNr."\n".'First Name: '.$dc->activeRecord->first_name."\n".'Last Name: '.$dc->activeRecord->last_name;
-			$objEmail->sendTo('dev@guycolle.com,amit.thakur@bluelakelegal.com');
+			$objEmail->sendTo('dev@guycolle.com');
 		}
     }
 
-	public function newComment($varValue, DataContainer $dc)
+	public function newComment_accenture_actions($varValue, DataContainer $dc)
     {
 		if ($dc->activeRecord->accenture_actions != \Input::post('accenture_actions'))
 		{
@@ -1828,7 +1828,7 @@ class tl_bllcase_notifications extends Backend
 			$objEmail->from = 'dev@guycolle.com';
 			$objEmail->fromName = 'PazPerTout';
 			$objEmail->text = 'Case ID: '.$dc->activeRecord->reference_nr."\n".'New Comment: '.$NEWaccenture_actions."\n".'Old Comment: '.$OLDaccenture_actions;
-			$objEmail->sendTo('dev@guycolle.com,amit.thakur@bluelakelegal.com');
+			$objEmail->sendTo('dev@guycolle.com');
 
 			return $newName;
 		}
