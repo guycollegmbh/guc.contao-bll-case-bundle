@@ -750,6 +750,11 @@ $GLOBALS['TL_DCA']['tl_bllcase'] = array
 			'sorting'         => false,
 			'inputType' 			=> 'textarea',
 			'eval'          	=> array('mandatory'=>false,'tl_class'=>'clr'),
+			'save_callback' => array
+			(
+				array('tl_bllcase_notifications', 'newComment_comment_ac'),
+				array('tl_bllcase_functions', 'comment_ac')
+			),
 			'sql'             => "mediumtext NULL",
 		),
 		'internal_comments'  => array
@@ -2212,6 +2217,19 @@ class tl_bllcase_functions extends Backend
 			return $dc->activeRecord->accenture_actions;
 		}
 	}
+
+	public function comment_ac($varValue, DataContainer $dc)
+	{
+		if (\Input::post('comment_ac'))
+		{
+			return \Input::post('comment_ac');
+		}
+		else
+		{
+			return $dc->activeRecord->comment_ac;
+		}
+	}
+
 }
 
 //UPDATE LATEST USER
