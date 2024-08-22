@@ -725,7 +725,7 @@ $GLOBALS['TL_DCA']['tl_bllcase'] = array
 			'eval'          	=> array('mandatory'=>false,'tl_class'=>'clr'),
 			'save_callback' => array
 			(
-				array('tl_bllcase_notifications', 'newComment'),
+				array('tl_bllcase_notifications', 'newComment_accenture_actions'),
 				array('tl_bllcase_functions', 'accenture_actions')
 			),
 			'sql'             => "mediumtext NULL",
@@ -1816,7 +1816,7 @@ class tl_bllcase_notifications extends Backend
 		}
     }
 
-	public function newComment($varValue, DataContainer $dc)
+	public function newComment_accenture_actions($varValue, DataContainer $dc)
     {
 		if ($dc->activeRecord->accenture_actions != \Input::post('accenture_actions'))
 		{
