@@ -1827,7 +1827,7 @@ class tl_bllcase_notifications extends Backend
 			$objEmail->subject = 'Case ID:'.$dc->activeRecord->reference_nr.' New Comment (Client Actions)';
 			$objEmail->from = 'dev@guycolle.com';
 			$objEmail->fromName = 'PazPerTout';
-			$objEmail->text = '<strong>Case ID:</strong> '.$dc->activeRecord->reference_nr."\n\n".'<strong>New Comment:</strong> '.$NEWaccenture_actions."\n\n".'Old Comment: '.$OLDaccenture_actions;
+			$objEmail->text = '<strong>Case ID:</strong><br> '.$dc->activeRecord->reference_nr."\n".'<strong>New Comment:</strong><br><br> '.$NEWaccenture_actions."\n".'Old Comment: '.$OLDaccenture_actions;
 			$objEmail->sendTo('dev@guycolle.com,amit.thakur@bluelakelegal.com');
 
 			return $newName;
