@@ -1200,10 +1200,10 @@ $GLOBALS['TL_DCA']['tl_bllcase'] = array
 				'uploaderLimit'     => 40,          // Maximum files that can be uploaded
 				'maxlength'         => 204800000     // Maximum file size (ignored if you use chunking!
 			],
-			'save_callback'   => array
-			(
-				array('tl_bllcase_notifications', 'newUpload_degree')
-			),
+			//'save_callback'   => array
+			//(
+				//array('tl_bllcase_notifications', 'newUpload_degree')
+			//),
 			'sql' => "blob NULL"
 		),
 		'upload_degree_0' => array
