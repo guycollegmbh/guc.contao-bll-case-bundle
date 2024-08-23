@@ -1200,6 +1200,7 @@ $GLOBALS['TL_DCA']['tl_bllcase'] = array
 				'uploaderLimit'     => 40,          // Maximum files that can be uploaded
 				'maxlength'         => 204800000     // Maximum file size (ignored if you use chunking!
 			],
+			// Notification Fileupload
 			//'save_callback'   => array
 			//(
 				//array('tl_bllcase_notifications', 'newUpload_degree')
@@ -1858,7 +1859,8 @@ class tl_bllcase_notifications extends Backend
 
 		}
     }
-
+	
+	// Notification Fileupload
 	public function newUpload_degree($varValue, DataContainer $dc)
     {
 		if ($dc->activeRecord->upload_degree != \Input::post('upload_degree'))
