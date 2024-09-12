@@ -1866,14 +1866,11 @@ class tl_bllcase_notifications extends Backend
     {
 		if ($dc->activeRecord->upload_degree != \Input::post('upload_degree'))
 		{
-			$newFiles = \Input::post('upload_degree');
-
 			$objEmail = new Email();
 			$objEmail->subject = 'Case ID:'.$dc->activeRecord->reference_nr.' New files have been uploaded (newUpload_degree)';
 			$objEmail->from = 'dev@guycolle.com';
 			$objEmail->fromName = 'PazPerTout';
 			$objEmail->text = 'Case ID: '.$dc->activeRecord->reference_nr."\n".'New files have been uploaded';
-			//$objEmail->text = 'Case ID: '.$dc->activeRecord->reference_nr."\n".'New files have been uploaded'.$test;
 			$objEmail->sendTo('dev@guycolle.com');
 
 		}
