@@ -2257,7 +2257,7 @@ class tl_bllcase_functions extends Backend
 
 	public function upload_degree($varValue, DataContainer $dc)
 	{
-		if (\Input::post('upload_degree'))
+		if ($dc->activeRecord->upload_degree != \Input::post('upload_degree'))
 		{
 			return \Input::post('upload_degree');
 		}
