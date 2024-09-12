@@ -1203,7 +1203,8 @@ $GLOBALS['TL_DCA']['tl_bllcase'] = array
 			// Notification Fileupload
 			'save_callback'   => array
 			(
-				array('tl_bllcase_notifications', 'newUpload_degree')
+				array('tl_bllcase_notifications', 'newUpload_degree'),
+				array('tl_bllcase_functions', 'upload_degree')
 			),
 			'sql' => "blob NULL"
 		),
@@ -1871,7 +1872,8 @@ class tl_bllcase_notifications extends Backend
 			$objEmail->subject = 'Case ID:'.$dc->activeRecord->reference_nr.' New files have been uploaded (newUpload_degree)';
 			$objEmail->from = 'dev@guycolle.com';
 			$objEmail->fromName = 'PazPerTout';
-			$objEmail->text = 'Case ID: '.$dc->activeRecord->reference_nr."\n".'New files have been uploaded'.$newFiles;
+			$objEmail->text = 'Case ID: '.$dc->activeRecord->reference_nr."\n".'New files have been uploaded';
+			//$objEmail->text = 'Case ID: '.$dc->activeRecord->reference_nr."\n".'New files have been uploaded'.$test;
 			$objEmail->sendTo('dev@guycolle.com');
 
 		}
@@ -2249,6 +2251,18 @@ class tl_bllcase_functions extends Backend
 		else
 		{
 			return $dc->activeRecord->comment_ac;
+		}
+	}
+
+	public function upload_degree($varValue, DataContainer $dc)
+	{
+		if (\Input::post('upload_degree'))
+		{
+			return \Input::post('upload_degree');
+		}
+		else
+		{
+			return $dc->activeRecord->upload_degree;
 		}
 	}
 }
