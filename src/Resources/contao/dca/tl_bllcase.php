@@ -2263,7 +2263,7 @@ class tl_bllcase_functions extends Backend
 		//}
 		//else
 		//{
-			return $dc->activeRecord->upload_degree;
+			return \Input::post('upload_degree');
 		//}
 	}
 }
