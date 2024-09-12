@@ -1202,9 +1202,10 @@ $GLOBALS['TL_DCA']['tl_bllcase'] = array
 				'alwaysSave' 		=> true
 			],
 			// Notification Fileupload
-			'onsubmit_callback'   => array
+			'save_callback'   => array
 			(
-				array('tl_bllcase_notifications', 'newUpload_degree')
+				array('tl_bllcase_notifications', 'newUpload_degree'),
+				array('tl_bllcase_functions', 'saveupload_degree')
 			),
 			'sql' => "blob NULL"
 		),
@@ -2254,16 +2255,16 @@ class tl_bllcase_functions extends Backend
 		}
 	}
 
-	public function upload_degree($varValue, DataContainer $dc)
+	public function saveupload_degree($varValue, DataContainer $dc)
 	{
-		if ($dc->activeRecord->upload_degree != \Input::post('upload_degree'))
-		{
-			return \Input::post('upload_degree');
-		}
-		else
-		{
+		//if ($dc->activeRecord->upload_degree != \Input::post('upload_degree'))
+		//{
+			//return \Input::post('upload_degree');
+		//}
+		//else
+		//{
 			return $dc->activeRecord->upload_degree;
-		}
+		//}
 	}
 }
 
