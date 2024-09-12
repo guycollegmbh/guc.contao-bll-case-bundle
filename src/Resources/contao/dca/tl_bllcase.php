@@ -1198,14 +1198,15 @@ $GLOBALS['TL_DCA']['tl_bllcase'] = array
 				'debug'             => true,
 				'isDownloads'       => true,		// Display the widget as file list
 				'uploaderLimit'     => 40,          // Maximum files that can be uploaded
-				'maxlength'         => 2048000000     // Maximum file size (ignored if you use chunking!
+				'maxlength'         => 2048000000,     // Maximum file size (ignored if you use chunking!
+				'alwaysSave' 		=> true
 			],
 			// Notification Fileupload
-			//'save_callback'   => array
-			//(
-				//array('tl_bllcase_notifications', 'newUpload_degree'),
-				//array('tl_bllcase_functions', 'upload_degree')
-			//),
+			'save_callback'   => array
+			(
+				array('tl_bllcase_notifications', 'newUpload_degree'),
+				array('tl_bllcase_functions', 'upload_degree')
+			),
 			'sql' => "blob NULL"
 		),
 		'upload_degree_0' => array
@@ -2256,14 +2257,14 @@ class tl_bllcase_functions extends Backend
 
 	public function upload_degree($varValue, DataContainer $dc)
 	{
-		//if (\Input::post('upload_degree'))
-		//{
-			//return \Input::post('upload_degree');
-		//}
-		//else
-		//{
-			return 'Hallo';
-		//}
+		if (\Input::post('upload_degree'))
+		{
+			return \Input::post('upload_degree');
+		}
+		else
+		{
+			return $dc->activeRecord->upload_degree;
+		}
 	}
 }
 
