@@ -2262,7 +2262,7 @@ class tl_bllcase_functions extends Backend
 		//}
 		//else
 		//{
-			return \Input::post('upload_degree');
+			return 'Hallo';
 		//}
 	}
 }
