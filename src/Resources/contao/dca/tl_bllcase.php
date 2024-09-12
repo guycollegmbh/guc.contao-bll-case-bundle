@@ -1202,10 +1202,9 @@ $GLOBALS['TL_DCA']['tl_bllcase'] = array
 				'alwaysSave' 		=> true
 			],
 			// Notification Fileupload
-			'save_callback'   => array
+			'onsubmit_callback'   => array
 			(
-				array('tl_bllcase_notifications', 'newUpload_degree'),
-				array('tl_bllcase_functions', 'upload_degree')
+				array('tl_bllcase_notifications', 'newUpload_degree')
 			),
 			'sql' => "blob NULL"
 		),
