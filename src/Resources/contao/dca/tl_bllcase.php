@@ -1198,13 +1198,13 @@ $GLOBALS['TL_DCA']['tl_bllcase'] = array
 				'debug'             => true,
 				'isDownloads'       => true,		// Display the widget as file list
 				'uploaderLimit'     => 40,          // Maximum files that can be uploaded
-				'maxlength'         => 204800000     // Maximum file size (ignored if you use chunking!
+				'maxlength'         => 2048000000     // Maximum file size (ignored if you use chunking!
 			],
 			// Notification Fileupload
-			//'save_callback'   => array
-			//(
-				//array('tl_bllcase_notifications', 'newUpload_degree')
-			//),
+			'save_callback'   => array
+			(
+				array('tl_bllcase_notifications', 'newUpload_degree')
+			),
 			'sql' => "blob NULL"
 		),
 		'upload_degree_0' => array
@@ -1859,14 +1859,14 @@ class tl_bllcase_notifications extends Backend
 
 		}
     }
-	
+
 	// Notification Fileupload
 	public function newUpload_degree($varValue, DataContainer $dc)
     {
 		if ($dc->activeRecord->upload_degree != \Input::post('upload_degree'))
 		{
 			$objEmail = new Email();
-			$objEmail->subject = 'Case ID:'.$dc->activeRecord->reference_nr.' New files have been uploaded (newUpload_degree)';
+			//$objEmail->subject = 'Case ID:'.$dc->activeRecord->reference_nr.' New files have been uploaded (newUpload_degree)';
 			$objEmail->from = 'dev@guycolle.com';
 			$objEmail->fromName = 'PazPerTout';
 			$objEmail->text = 'Case ID: '.$dc->activeRecord->reference_nr."\n".'New files have been uploaded';
