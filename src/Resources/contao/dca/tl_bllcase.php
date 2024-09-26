@@ -61,8 +61,8 @@ $GLOBALS['TL_DCA']['tl_bllcase'] = array
 			),
 			'copy' => array
 			(
-				'href'                => 'act=copy',
-				'icon'                => 'copy.svg'
+				'href'	=> 'act=copy',
+				'icon'	=> 'copy.svg'
 			),
 			'delete' => array
 			(
@@ -1827,7 +1827,8 @@ class tl_bllcase_notifications extends Backend
 			$objEmail->subject = 'PAZPERTOUT: NEW CASE';
 			$objEmail->from = 'dev@guycolle.com';
 			$objEmail->fromName = 'PazPerTout';
-			$objEmail->text = 'New Case has been opened'."\n".'Case ID:'.$RefNr."\n".'First Name: '.$dc->activeRecord->first_name."\n".'Last Name: '.$dc->activeRecord->last_name;
+			//$objEmail->text = 'New Case has been opened'."\n".'Case ID:'.$RefNr."\n".'First Name: '.$dc->activeRecord->first_name."\n".'Last Name: '.$dc->activeRecord->last_name;
+			$objEmail->text = 'Case ID:'.$RefNr."\n".'Timestamp:'.$RefNr."\n".'Initiator:'.$initiator_name."\n".'First Name: '.$dc->activeRecord->first_name."\n".'Last Name: '.$dc->activeRecord->last_name."\n".'Employee ID: '.$dc->activeRecord->personal_nr."\n".'Employer Request: '.$dc->activeRecord->permit_type."\n".'Request Type: '.$dc->activeRecord->service_to_be_provided."\n".'Client name: '.$dc->activeRecord->client_name."\n".'Project name: '.$dc->activeRecord->project_name."\n".'Canton: '.$dc->activeRecord->location_canton."\n".'Expected start date: '.$dc->activeRecord->expected_star_date;
 			$objEmail->sendTo('dev@guycolle.com');
 		}
     }
