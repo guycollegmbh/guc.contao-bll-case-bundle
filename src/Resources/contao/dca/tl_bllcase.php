@@ -1823,7 +1823,7 @@ class tl_bllcase_notifications extends Backend
 		{
 			$RefNr = \Input::post('reference_nr');
 			$timestamp = date('Y-m-d H:i:s', $RefNr);
-			$expectedstardate = date('Y-m-d H:i:s', $expected_star_date);
+			$expectedstardate = date('Y-m-d H:i:s', $dc->activeRecord->expected_star_date);
 
 			$objEmail = new Email();
 			$objEmail->subject = 'PAZPERTOUT: NEW CASE';
