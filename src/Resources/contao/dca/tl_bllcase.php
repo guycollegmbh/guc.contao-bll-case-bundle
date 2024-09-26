@@ -61,7 +61,7 @@ $GLOBALS['TL_DCA']['tl_bllcase'] = array
 			),
 			'copy' => array
 			(
-				'href'                => 'act=paste&amp;mode=copy',
+				'href'                => 'act=copy',
 				'icon'                => 'copy.svg'
 			),
 			'delete' => array
