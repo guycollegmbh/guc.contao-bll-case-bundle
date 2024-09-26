@@ -1821,13 +1821,15 @@ class tl_bllcase_notifications extends Backend
     {
 		if (!$dc->activeRecord->tstamp)
 		{
+			//Referenznummer
 			$RefNr = \Input::post('reference_nr');
+			//Referenznummer als Datum ausgeben
 			$timestamp = date('Y-m-d H:i:s', $RefNr);
+			//Expected Start Date als Datum ausgeben
 			$expectedstardate = date('Y-m-d', $dc->activeRecord->expected_star_date);
 
 
-			$test = $dc->activeRecord->initiator_name;
-			$cantontest = Database::getInstance()->execute('SELECT canton FROM tl_bllcanton WHERE id = $test');
+		
 
 	
 
