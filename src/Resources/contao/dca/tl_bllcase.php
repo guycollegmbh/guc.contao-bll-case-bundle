@@ -1822,13 +1822,14 @@ class tl_bllcase_notifications extends Backend
 		if (!$dc->activeRecord->tstamp)
 		{
 			$RefNr = \Input::post('reference_nr');
+			$timestamp = date('Y-m-d H:i:s', $RefNr);
 
 			$objEmail = new Email();
 			$objEmail->subject = 'PAZPERTOUT: NEW CASE';
 			$objEmail->from = 'dev@guycolle.com';
 			$objEmail->fromName = 'PazPerTout';
 			//$objEmail->text = 'New Case has been opened'."\n".'Case ID:'.$RefNr."\n".'First Name: '.$dc->activeRecord->first_name."\n".'Last Name: '.$dc->activeRecord->last_name;
-			$objEmail->text = 'Case ID:'.$RefNr."\n".'Timestamp:'.$RefNr."\n".'Initiator:'.$initiator_name."\n".'First Name: '.$dc->activeRecord->first_name."\n".'Last Name: '.$dc->activeRecord->last_name."\n".'Employee ID: '.$dc->activeRecord->personal_nr."\n".'Employer Request: '.$dc->activeRecord->permit_type."\n".'Request Type: '.$dc->activeRecord->service_to_be_provided."\n".'Client name: '.$dc->activeRecord->client_name."\n".'Project name: '.$dc->activeRecord->project_name."\n".'Canton: '.$dc->activeRecord->location_canton."\n".'Expected start date: '.$dc->activeRecord->expected_star_date;
+			$objEmail->text = 'Case ID:'.$RefNr."\n".'Timestamp:'.$timestamp."\n".'Initiator:'.$initiator_name."\n".'First Name: '.$dc->activeRecord->first_name."\n".'Last Name: '.$dc->activeRecord->last_name."\n".'Employee ID: '.$dc->activeRecord->personal_nr."\n".'Employer Request: '.$dc->activeRecord->permit_type."\n".'Request Type: '.$dc->activeRecord->service_to_be_provided."\n".'Client name: '.$dc->activeRecord->client_name."\n".'Project name: '.$dc->activeRecord->project_name."\n".'Canton: '.$dc->activeRecord->location_canton."\n".'Expected start date: '.$dc->activeRecord->expected_star_date;
 			$objEmail->sendTo('dev@guycolle.com');
 		}
     }
