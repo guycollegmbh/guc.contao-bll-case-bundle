@@ -59,6 +59,11 @@ $GLOBALS['TL_DCA']['tl_bllcase'] = array
 				'href'  => 'act=edit',
 				'icon'  => 'edit.gif'
 			),
+			'copy' => array
+			(
+				'href'                => 'act=paste&amp;mode=copy',
+				'icon'                => 'copy.svg'
+			),
 			'delete' => array
 			(
 				'label'      => $GLOBALS['TL_LANG']['tl_bllcase']['delete'],
