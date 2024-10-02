@@ -1830,7 +1830,7 @@ class tl_bllcase_notifications extends Backend
 
 
 			$test = $dc->activeRecord->location_canton;
-			$cantontest = Database::getInstance()->execute('SELECT DISTINCT canton FROM tl_bllcanton WHERE id = 22');
+			$cantontest = Database::getInstance()->execute('SELECT canton FROM tl_bllcanton WHERE id = 22');
 
 	
 
