@@ -1829,9 +1829,9 @@ class tl_bllcase_notifications extends Backend
 			$expectedstardate = date('Y-m-d', $dc->activeRecord->expected_star_date);
 
 
-			//$test = $dc->activeRecord->location_canton;
+			$test = $dc->activeRecord->location_canton;
 			//$cantontest = Database::getInstance()->execute('SELECT canton FROM tl_bllcanton WHERE id = 22');
-			//$cantontest = $this->Database->prepare("SELECT canton FROM tl_bllcanton WHERE id=?")->limit(1)->execute($test);
+			$cantontest = $this->Database->prepare("SELECT canton FROM tl_bllcanton WHERE id=?")->limit(1)->execute($test);
 
 	
 
