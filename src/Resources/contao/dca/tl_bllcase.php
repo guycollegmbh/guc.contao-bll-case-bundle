@@ -1831,7 +1831,7 @@ class tl_bllcase_notifications extends Backend
 
 			//$test = $dc->activeRecord->location_canton;
 			//$cantontest = Database::getInstance()->execute('SELECT canton FROM tl_bllcanton WHERE id = 22');
-			$cantontest = $this->Database->prepare("SELECT canton FROM tl_bllcanton WHERE id=?")->limit(1)->;execute($dc->activeRecord->location_canton);
+			$cantontest = $this->Database->prepare("SELECT canton FROM tl_bllcanton WHERE id=?")->limit(1)->execute($dc->activeRecord->location_canton);
 
 	
 
