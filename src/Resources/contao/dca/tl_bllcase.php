@@ -485,8 +485,9 @@ $GLOBALS['TL_DCA']['tl_bllcase'] = array
 			'sorting'         => false,
 			'inputType'       => 'select',
 			'options_callback'=> array('tl_bllcase_functions','getLocationcanton'),
-			'eval'          	=> array('includeBlankOption' => true,'mandatory'=>false,'tl_class'=>'w50'),
-			'sql'                   => "int(10) NOT NULL default '0'"
+			'save_callback'   => array('tl_bllcase_functions','meineSaveCallbackMethode'),
+			'eval'            => array('includeBlankOption' => true,'mandatory'=>false,'tl_class'=>'w50'),
+			'sql'             => "int(10) NOT NULL default '0'"
 		),
 		'employment_ch'  => array
 		(
@@ -1829,10 +1830,10 @@ class tl_bllcase_notifications extends Backend
 			$expectedstardate = date('Y-m-d', $dc->activeRecord->expected_star_date);
 
 
-			$test = $dc->activeRecord->location_canton;
+			//$test = $dc->activeRecord->location_canton;
 			//$cantontest = Database::getInstance()->execute('SELECT canton FROM tl_bllcanton WHERE id = 22');
-			$cantontest = $this->Database->prepare("SELECT canton FROM tl_bllcanton WHERE id=?")->limit(1)->execute($test);
-
+			//$cantontest = $this->Database->prepare("SELECT * FROM tl_bllcanton WHERE id=?")->limit(1)->execute($test);
+			$cantontest = $GLOBALS['TL_MYDATA']['db_result'];
 	
 
 
@@ -1904,6 +1905,44 @@ class tl_bllcase_functions extends Backend
 		parent::__construct();
 		$this->import('Contao\BackendUser', 'User');
 	}
+
+
+
+
+	public function meineSaveCallbackMethode($varValue, \Contao\DataContainer $dc)
+    {
+        // Stellen Sie sicher, dass das Contao-Framework initialisiert ist
+        $this->framework->initialize();
+
+        // ID des aktuellen Datensatzes
+        $currentId = $dc->id;
+
+        // Führen Sie die Datenbankabfrage durch
+        $stmt = $this->database->executeQuery(
+            "SELECT canton FROM tl_bllcanton WHERE id = ?",
+            [$currentId]
+        );
+
+        $result = $stmt->fetchOne();
+
+        if ($result !== false) {
+            // Speichern Sie das Ergebnis in einer globalen Variable
+            $GLOBALS['TL_MYDATA']['db_result'] = $result;
+
+            // Verwenden Sie den ausgelesenen Wert
+            // Hier ein Beispiel, wie Sie den Wert manipulieren könnten
+            $varValue = $varValue . ' - ' . $result;
+        } else {
+            // Fehlerbehandlung, wenn kein Ergebnis gefunden wurde
+            $GLOBALS['TL_MYDATA']['db_result'] = null;
+            throw new \Exception('Kein Datensatz mit der ID ' . $currentId . ' gefunden.');
+        }
+
+        return $varValue;
+    }
+
+
+
 
 	public function getAssignee_status($dc)
 	{
