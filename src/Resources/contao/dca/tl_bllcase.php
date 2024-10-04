@@ -485,9 +485,8 @@ $GLOBALS['TL_DCA']['tl_bllcase'] = array
 			'sorting'         => false,
 			'inputType'       => 'select',
 			'options_callback'=> array('tl_bllcase_functions','getLocationcanton'),
-			//'save_callback'   => array('tl_bllcase_functions','meineSaveCallbackMethode'),
-			'eval'            => array('includeBlankOption' => true,'mandatory'=>false,'tl_class'=>'w50'),
-			'sql'             => "int(10) NOT NULL default '0'"
+			'eval'          	=> array('includeBlankOption' => true,'mandatory'=>false,'tl_class'=>'w50'),
+			'sql'                   => "int(10) NOT NULL default '0'"
 		),
 		'employment_ch'  => array
 		(
@@ -1829,7 +1828,11 @@ class tl_bllcase_notifications extends Backend
 			//Expected Start Date als Datum ausgeben
 			$expectedstardate = date('Y-m-d', $dc->activeRecord->expected_star_date);
 
-			$cantontest = $GLOBALS['TL_MYDATA']['db_result'];
+
+			$test = $dc->activeRecord->location_canton;
+			//$cantontest = Database::getInstance()->execute('SELECT canton FROM tl_bllcanton WHERE id = 22');
+			$cantontest = $this->Database->prepare("SELECT * FROM tl_bllcanton WHERE id=?")->limit(1)->execute($test);
+
 	
 
 
@@ -1901,14 +1904,6 @@ class tl_bllcase_functions extends Backend
 		parent::__construct();
 		$this->import('Contao\BackendUser', 'User');
 	}
-
-
-
-
-	
-
-
-
 
 	public function getAssignee_status($dc)
 	{
