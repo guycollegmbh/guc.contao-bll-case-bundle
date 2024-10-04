@@ -1831,7 +1831,7 @@ class tl_bllcase_notifications extends Backend
 
 
 			$test = $dc->activeRecord->location_canton;
-			//$canton = $GLOBALS['TL_MYDATA']['db_result'];
+			$canton = $GLOBALS['TL_MYDATA']['db_result'];
 
 
 			$objEmail = new Email();
@@ -1906,7 +1906,7 @@ class tl_bllcase_functions extends Backend
 
 
 
-	public function meineSaveCallbackMethode($varValue, \Contao\DataContainer $dc)
+	public function meineSaveCallbackMethode($dc)
     {
         // Stellen Sie sicher, dass das Contao-Framework initialisiert ist
         $this->framework->initialize();
@@ -1916,9 +1916,7 @@ class tl_bllcase_functions extends Backend
 
         // Führen Sie die Datenbankabfrage durch
         $stmt = $this->database->executeQuery(
-            "SELECT canton FROM tl_bllcanton WHERE id = ?",
-            [$currentId]
-        );
+            "SELECT canton FROM tl_bllcanton WHERE id = ?",[$currentId]);
 
         $result = $stmt->fetchOne();
 
