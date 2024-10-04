@@ -1915,7 +1915,7 @@ class tl_bllcase_functions extends Backend
         $this->framework->initialize();
 
         // ID des aktuellen Datensatzes
-        $currentId = $dc->id;
+        $currentId = $dc->activeRecord->location_canton;
 
         // Führen Sie die Datenbankabfrage durch
         $stmt = $this->database->executeQuery(
