@@ -1905,37 +1905,7 @@ class tl_bllcase_functions extends Backend
 
 
 
-	public function meineSaveCallbackMethode($varValue, \Contao\DataContainer $dc)
-    {
-        // Stellen Sie sicher, dass das Contao-Framework initialisiert ist
-        $this->framework->initialize();
-
-        // ID des aktuellen Datensatzes
-        $currentId = $dc->activeRecord->location_canton;
-
-        // Führen Sie die Datenbankabfrage durch
-        $stmt = $this->database->executeQuery(
-            "SELECT canton FROM tl_bllcanton WHERE id = ?",
-            [$currentId]
-        );
-
-        $result = $stmt->fetchOne();
-
-        if ($result !== false) {
-            // Speichern Sie das Ergebnis in einer globalen Variable
-            $GLOBALS['TL_MYDATA']['db_result'] = $result;
-
-            // Verwenden Sie den ausgelesenen Wert
-            // Hier ein Beispiel, wie Sie den Wert manipulieren könnten
-            $varValue = $varValue . ' - ' . $result;
-        } else {
-            // Fehlerbehandlung, wenn kein Ergebnis gefunden wurde
-            $GLOBALS['TL_MYDATA']['db_result'] = null;
-            throw new \Exception('Kein Datensatz mit der ID ' . $currentId . ' gefunden.');
-        }
-
-        return $varValue;
-    }
+	
 
 
 
