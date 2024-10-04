@@ -485,7 +485,7 @@ $GLOBALS['TL_DCA']['tl_bllcase'] = array
 			'sorting'         => false,
 			'inputType'       => 'select',
 			'options_callback'=> array('tl_bllcase_functions','getLocationcanton'),
-			'save_callback'   => array('tl_bllcase_functions','meineSaveCallbackMethode'),
+			//'save_callback'   => array('tl_bllcase_functions','meineSaveCallbackMethode'),
 			'eval'            => array('includeBlankOption' => true,'mandatory'=>false,'tl_class'=>'w50'),
 			'sql'             => "int(10) NOT NULL default '0'"
 		),
