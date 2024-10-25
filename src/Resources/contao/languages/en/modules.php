@@ -27,4 +27,6 @@ $GLOBALS['TL_LANG']['MOD']['servicetobeprovided'][1] = '';
 
 $GLOBALS['TL_LANG']['MOD']['request'][0] = 'Request';
 $GLOBALS['TL_LANG']['MOD']['request'][1] = '';
-https://pazpertout.dev4.company/contao?do=request&ref=0qot6k_P
+
+$GLOBALS['TL_LANG']['MOD']['projectgroupname'][0] = 'Project';
+$GLOBALS['TL_LANG']['MOD']['projectgroupname'][1] = '';
