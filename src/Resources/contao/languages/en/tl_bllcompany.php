@@ -1,5 +1,5 @@
 <?php
-$GLOBALS['TL_LANG']['tl_bllcompany']['company'][0] = 'company';
+$GLOBALS['TL_LANG']['tl_bllcompany']['company'][0] = 'Company';
 $GLOBALS['TL_LANG']['tl_bllcompany']['company'][1] = '';
 
 $GLOBALS['TL_LANG']['tl_bllcompany']['alias'][0] = 'Alias';
