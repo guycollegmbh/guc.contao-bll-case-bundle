@@ -1,9 +1,6 @@
 <?php
 
 //Module
-$GLOBALS['TL_LANG']['MOD']['bll'][0] = 'Case Overview';
-$GLOBALS['TL_LANG']['MOD']['bll'][1] = '';
-
 $GLOBALS['TL_LANG']['MOD']['bllcase'][0] = 'Case Overview';
 $GLOBALS['TL_LANG']['MOD']['bllcase'][1] = '';
 
