@@ -486,7 +486,7 @@ $GLOBALS['TL_DCA']['tl_bllcase'] = array
 			'inputType'       => 'select',
 			'options_callback'=> array('tl_bllcase_functions','getLocationcanton'),
 			//20241009
-			'save_callback'   => array('tl_bllcase_functions', 'meineSaveCallbackMethode'),
+			//'save_callback'   => array('tl_bllcase_functions', 'meineSaveCallbackMethode'),
 			'eval'          	=> array('includeBlankOption' => true,'mandatory'=>false,'tl_class'=>'w50'),
 			'sql'                   => "int(10) NOT NULL default '0'"
 		),
@@ -1834,7 +1834,7 @@ class tl_bllcase_notifications extends Backend
 			$test = $dc->activeRecord->location_canton;
 
 			//20241009
-			$canton = $GLOBALS['TL_MYDATA']['db_result'];
+			//$canton = $GLOBALS['TL_MYDATA']['db_result'];
 
 
 			$objEmail = new Email();
@@ -1909,7 +1909,7 @@ class tl_bllcase_functions extends Backend
 
 
 	//20241009
-	public function meineSaveCallbackMethode($dc)
+	/*public function meineSaveCallbackMethode($dc)
     {
         // Stellen Sie sicher, dass das Contao-Framework initialisiert ist
         $this->framework->initialize();
@@ -1937,7 +1937,7 @@ class tl_bllcase_functions extends Backend
         }
 
         return $varValue;
-    }
+    }*/
 
 
 
