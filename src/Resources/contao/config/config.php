@@ -42,6 +42,11 @@ $GLOBALS['BE_MOD']['BLL']['billingentity'] = array(
 	'icon'   => 'system/modules/screencast/assets/images/screencast.png'
 );
 
+$GLOBALS['BE_MOD']['BLL']['projectgroupname'] = array(
+	'tables' => array('tl_bllprojectgroupname'),
+	'icon'   => 'system/modules/screencast/assets/images/screencast.png'
+);
+
 /*
 // HILFSTABELLEN
 $GLOBALS['BE_MOD']['BLL']['bllapplicationstatus'] = array(
