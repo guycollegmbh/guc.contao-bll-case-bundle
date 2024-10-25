@@ -1,5 +1,5 @@
 <?php
-$GLOBALS['TL_LANG']['tl_bllrequest']['request'][0] = 'request';
+$GLOBALS['TL_LANG']['tl_bllrequest']['request'][0] = 'Request';
 $GLOBALS['TL_LANG']['tl_bllrequest']['request'][1] = '';
 
 $GLOBALS['TL_LANG']['tl_bllrequest']['alias'][0] = 'Alias';
