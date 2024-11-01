@@ -2407,31 +2407,39 @@ class CheckPermissionCallback extends Backend
             ]
         );
 
-        // Behandle nur edit und create Aktionen
-        if (!in_array($act, ['edit', 'create', 'copy'])) {
-            return;
-        }
-
-        // Setze Feldberechtigungen
+        // Entferne alle bestehenden Einschränkungen von den Feldern
         if (is_array($GLOBALS['TL_DCA']['tl_bllcase']['fields'])) {
             foreach ($GLOBALS['TL_DCA']['tl_bllcase']['fields'] as $fieldName => &$field) {
                 if (!isset($field['eval'])) {
                     $field['eval'] = [];
                 }
-
-                // Setze Felder schreibgeschützt nur für bestehende Einträge im Edit-Modus
-                if ($act === 'edit' && Input::get('id') && !Input::get('pid')) {
-                    $field['eval']['readonly'] = true;
-                    $field['eval']['disabled'] = true;
-                } else {
-                    // Für neue und kopierte Einträge
-                    $field['eval']['readonly'] = false;
-                    $field['eval']['disabled'] = false;
-                }
-
-                // Entferne load_callback
+                $field['eval']['readonly'] = false;
+                $field['eval']['disabled'] = false;
+                
+                // Entferne möglicherweise störende Callbacks
                 unset($field['load_callback']);
+                unset($field['save_callback']);
             }
+        }
+
+        // Setze Einschränkungen nur für bestehende Einträge im Edit-Modus
+        if ($act === 'edit' && Input::get('id') && !Input::get('pid')) {
+            foreach ($GLOBALS['TL_DCA']['tl_bllcase']['fields'] as $fieldName => &$field) {
+                $field['eval']['readonly'] = true;
+                $field['eval']['disabled'] = true;
+            }
+            
+            System::log(
+                'Setting fields readonly for existing entry',
+                __METHOD__,
+                TL_ERROR
+            );
+        } else {
+            System::log(
+                'Allowing edit for new/copied entry',
+                __METHOD__,
+                TL_ERROR
+            );
         }
     }
 
@@ -2448,23 +2456,6 @@ class CheckPermissionCallback extends Backend
             throw new Exception('Sie haben keine Berechtigung, bestehende Einträge zu bearbeiten.');
         }
     }
-
-    /**
-     * Hook für das Laden eines Datensatzes
-     */
-    public function loadDataContainer($strTable)
-    {
-        if ($strTable !== 'tl_bllcase') {
-            return;
-        }
-
-        // Entferne potentiell störende Callbacks
-        if (isset($GLOBALS['TL_DCA'][$strTable]['fields'])) {
-            foreach ($GLOBALS['TL_DCA'][$strTable]['fields'] as &$field) {
-                unset($field['load_callback']);
-            }
-        }
-    }
 }
 
 
@@ -2478,6 +2469,3 @@ $GLOBALS['TL_DCA']['tl_bllcase']['config']['onsubmit_callback'] = array_merge(
     (array) ($GLOBALS['TL_DCA']['tl_bllcase']['config']['onsubmit_callback'] ?? []),
     [['CheckPermissionCallback', 'onsubmit_callback']]
 );
-
-// Registriere den loadDataContainer Hook
-$GLOBALS['TL_HOOKS']['loadDataContainer'][] = ['CheckPermissionCallback', 'loadDataContainer'];
