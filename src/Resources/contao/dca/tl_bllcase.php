@@ -2388,7 +2388,6 @@ class CheckPermissionCallback extends Backend
         $id = Input::get('id');
         $mode = Input::get('mode');
 
-        // Debug-Logging
         System::log(
             sprintf(
                 'Permission Check - act: %s, id: %s, mode: %s', 
@@ -2418,7 +2417,7 @@ class CheckPermissionCallback extends Backend
             $result = $this->Database->prepare("SELECT initial_save FROM tl_bllcase WHERE id=?")->execute($id);
             if ($result->numRows) {
                 $record = $result->row();
-                $isExisting = !empty($record['initial_save']);
+                $isExisting = !empty($record['initial_save']) && $record['initial_save'] > 0;
             }
         }
 
@@ -2447,8 +2446,8 @@ class CheckPermissionCallback extends Backend
      */
     public function oncopy_callback($insertId, $dc)
     {
-        // Setze initial_save auf NULL für den neuen (kopierten) Datensatz
-        $this->Database->prepare("UPDATE tl_bllcase SET initial_save=NULL WHERE id=?")
+        // Setze initial_save auf 0 für den neuen (kopierten) Datensatz
+        $this->Database->prepare("UPDATE tl_bllcase SET initial_save=0 WHERE id=?")
                       ->execute($insertId);
                       
         System::log(
@@ -2472,7 +2471,7 @@ class CheckPermissionCallback extends Backend
             $result = $this->Database->prepare("SELECT initial_save FROM tl_bllcase WHERE id=?")->execute($id);
             if ($result->numRows) {
                 $record = $result->row();
-                if (!empty($record['initial_save'])) {
+                if (!empty($record['initial_save']) && $record['initial_save'] > 0) {
                     throw new Exception('Sie haben keine Berechtigung, bestehende Einträge zu bearbeiten.');
                 }
             }
