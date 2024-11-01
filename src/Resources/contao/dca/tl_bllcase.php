@@ -2397,8 +2397,8 @@ class CheckPermissionCallback extends Backend
             
             // Grundlegende Einschränkungen
             $GLOBALS['TL_DCA']['tl_bllcase']['config']['notDeletable'] = true;
-            $GLOBALS['TL_DCA']['tl_bllcase']['config']['notCopyable'] = true;
-            $GLOBALS['TL_DCA']['tl_bllcase']['config']['notSortable'] = true;
+            $GLOBALS['TL_DCA']['tl_bllcase']['config']['notCopyable'] = false;
+            $GLOBALS['TL_DCA']['tl_bllcase']['config']['notSortable'] = false;
         }
     }
 
