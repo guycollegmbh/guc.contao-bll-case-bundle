@@ -255,7 +255,7 @@ $GLOBALS['TL_DCA']['tl_bllcase'] = array
 			'sorting'         => false,
 			'inputType' 			=> 'text',
 			'eval'          	=> array('mandatory'=>false,'tl_class'=>'w50 wizard','rgxp' => 'date','datepicker' => $this->getDatePickerString()),
-			'sql'             => "int(10) unsigned NULL",
+			'sql'             => "varchar(255) NOT NULL default ''",
 		),
 		'email_adresse'  => array
 		(
@@ -387,7 +387,7 @@ $GLOBALS['TL_DCA']['tl_bllcase'] = array
 			'sorting'         => false,
 			'inputType' 			=> 'text',
 			'eval'          	=> array('mandatory'=>false,'tl_class'=>'w50 wizard','rgxp' => 'date','datepicker' => $this->getDatePickerString()),
-			'sql'             => "int(10) unsigned NULL",
+			'sql'             => "varchar(255) NOT NULL default ''",
 		),
 		'client_name'  => array
 		(
@@ -552,7 +552,7 @@ $GLOBALS['TL_DCA']['tl_bllcase'] = array
 			'sorting'         => false,
 			'inputType' 			=> 'text',
 			'eval'          	=> array('mandatory'=>false,'tl_class'=>'w50 wizard','rgxp' => 'date','datepicker' => $this->getDatePickerString()),
-			'sql'             => "int(10) unsigned NULL",
+			'sql'             => "varchar(255) NOT NULL default ''",
 		),
 		'online_days'  => array
 		(
@@ -609,7 +609,7 @@ $GLOBALS['TL_DCA']['tl_bllcase'] = array
 			'sorting'         => false,
 			'inputType' 			=> 'text',
 			'eval'          	=> array('mandatory'=>false,'tl_class'=>'w50 wizard','rgxp' => 'date','datepicker' => $this->getDatePickerString()),
-			'sql'             => "int(10) unsigned NULL",
+			'sql'             => "varchar(255) NOT NULL default ''",
 		),
 		'roll_off'  => array
 		(
@@ -632,7 +632,7 @@ $GLOBALS['TL_DCA']['tl_bllcase'] = array
 			'inputType' 			=> 'text',
 			'inputType' 			=> 'text',
 			'eval'          	=> array('mandatory'=>false,'tl_class'=>'w50 wizard','rgxp' => 'date','datepicker' => $this->getDatePickerString()),
-			'sql'             => "int(10) unsigned NULL",
+			'sql'             => "varchar(255) NOT NULL default ''",
 		),
 		'send_sp'  => array
 		(
@@ -643,7 +643,7 @@ $GLOBALS['TL_DCA']['tl_bllcase'] = array
 			'sorting'         => false,
 			'inputType' 			=> 'text',
 			'eval'          	=> array('mandatory'=>false,'tl_class'=>'w50','rgxp' => 'date','readonly'=> true),
-			'sql'             => "int(10) unsigned NULL",
+			'sql'             => "varchar(255) NOT NULL default ''",
 			'load_callback'	  => array
 			(
 				array('tl_bllcase_functions', 'generateReference_nr')
@@ -658,7 +658,7 @@ $GLOBALS['TL_DCA']['tl_bllcase'] = array
 			'sorting'         => false,
 			'inputType' 			=> 'text',
 			'eval'          	=> array('mandatory'=>false,'tl_class'=>'w50 wizard','rgxp' => 'date','datepicker' => $this->getDatePickerString()),
-			'sql'             => "int(10) unsigned NULL",
+			'sql'             => "varchar(255) NOT NULL default ''",
 		),
 		'send_awa'  => array
 		(
@@ -669,7 +669,7 @@ $GLOBALS['TL_DCA']['tl_bllcase'] = array
 			'sorting'         => false,
 			'inputType' 			=> 'text',
 			'eval'          	=> array('mandatory'=>false,'tl_class'=>'w50 wizard','rgxp' => 'date','datepicker' => $this->getDatePickerString()),
-			'sql'             => "int(10) unsigned NULL",
+			'sql'             => "varchar(255) NOT NULL default ''",
 		),
 		'awa_approval'  => array
 		(
@@ -680,7 +680,7 @@ $GLOBALS['TL_DCA']['tl_bllcase'] = array
 			'sorting'         => false,
 			'inputType' 			=> 'text',
 			'eval'          	=> array('mandatory'=>false,'tl_class'=>'w50 wizard','rgxp' => 'date','datepicker' => $this->getDatePickerString()),
-			'sql'             => "int(10) unsigned NULL",
+			'sql'             => "varchar(255) NOT NULL default ''",
 		),
 		'bfm_approval'  => array
 		(
@@ -691,7 +691,7 @@ $GLOBALS['TL_DCA']['tl_bllcase'] = array
 			'sorting'         => false,
 			'inputType' 			=> 'text',
 			'eval'          	=> array('mandatory'=>false,'tl_class'=>'w50 wizard','rgxp' => 'date','datepicker' => $this->getDatePickerString()),
-			'sql'             => "int(10) unsigned NULL",
+			'sql'             => "varchar(255) NOT NULL default ''",
 		),
 		'migrationsamt_approval'  => array
 		(
@@ -702,7 +702,7 @@ $GLOBALS['TL_DCA']['tl_bllcase'] = array
 			'sorting'         => false,
 			'inputType' 			=> 'text',
 			'eval'          	=> array('mandatory'=>false,'tl_class'=>'w50 wizard','rgxp' => 'date','datepicker' => $this->getDatePickerString()),
-			'sql'             => "int(10) unsigned NULL",
+			'sql'             => "varchar(255) NOT NULL default ''",
 		),
 		'relevant_approval_date'  => array
 		(
@@ -713,7 +713,7 @@ $GLOBALS['TL_DCA']['tl_bllcase'] = array
 			'sorting'         => false,
 			'inputType' 			=> 'text',
 			'eval'          	=> array('mandatory'=>false,'tl_class'=>'w50 wizard','rgxp' => 'date','datepicker' => $this->getDatePickerString()),
-			'sql'             => "int(10) unsigned NULL",
+			'sql'             => "varchar(255) NOT NULL default ''",
 		),
 		'cancelled_rejected_date'  => array
 		(
@@ -724,7 +724,7 @@ $GLOBALS['TL_DCA']['tl_bllcase'] = array
 			'sorting'         => false,
 			'inputType' 			=> 'text',
 			'eval'          	=> array('mandatory'=>false,'tl_class'=>'w50 wizard','rgxp' => 'date','datepicker' => $this->getDatePickerString()),
-			'sql'             => "int(10) unsigned NULL",
+			'sql'             => "varchar(255) NOT NULL default ''",
 		),
 		'accenture_actions'  => array
 		(
@@ -789,7 +789,7 @@ $GLOBALS['TL_DCA']['tl_bllcase'] = array
 			'sorting'         => false,
 			'inputType' 			=> 'text',
 			'eval'          	=> array('mandatory'=>false,'tl_class'=>'w50 wizard','rgxp' => 'date','datepicker' => $this->getDatePickerString()),
-			'sql'             => "int(10) unsigned NULL",
+			'sql'             => "varchar(255) NOT NULL default ''",
 		),
 		'registered_switzerland'  => array
 		(
@@ -822,7 +822,7 @@ $GLOBALS['TL_DCA']['tl_bllcase'] = array
 			'sorting'         => false,
 			'inputType' 			=> 'text',
 			'eval'          	=> array('mandatory'=>false,'tl_class'=>'w50 wizard','rgxp' => 'date','datepicker' => $this->getDatePickerString()),
-			'sql'             => "int(10) unsigned NULL",
+			'sql'             => "varchar(255) NOT NULL default ''",
 		),
 		'permit_valid_until'  => array
 		(
@@ -834,7 +834,7 @@ $GLOBALS['TL_DCA']['tl_bllcase'] = array
 			'flag'  			=> 6,
 			'inputType' 			=> 'text',
 			'eval'          	=> array('mandatory'=>false,'tl_class'=>'w50 wizard','rgxp' => 'date','datepicker' => $this->getDatePickerString()),
-			'sql'             => "int(10) unsigned NULL",
+			'sql'             => "varchar(255) NOT NULL default ''",
 		),
 		'followup_date'  => array
 		(
@@ -845,7 +845,7 @@ $GLOBALS['TL_DCA']['tl_bllcase'] = array
 			'sorting'         => false,
 			'inputType' 			=> 'text',
 			'eval'          	=> array('mandatory'=>false,'tl_class'=>'w50 wizard','rgxp' => 'date','datepicker' => $this->getDatePickerString()),
-			'sql'             => "int(10) unsigned NULL",
+			'sql'             => "varchar(255) NOT NULL default ''",
 		),
 		'invoice_month'  => array
 		(
@@ -856,7 +856,7 @@ $GLOBALS['TL_DCA']['tl_bllcase'] = array
 			'sorting'         => false,
 			'inputType' 			=> 'text',
 			'eval'          	=> array('mandatory'=>false,'tl_class'=>'w50 wizard','rgxp' => 'date','datepicker' => $this->getDatePickerString()),
-			'sql'             => "int(10) unsigned NULL",
+			'sql'             => "varchar(255) NOT NULL default ''",
 		),
 		'comment_sla'  => array
 		(
