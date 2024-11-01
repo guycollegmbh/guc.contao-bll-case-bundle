@@ -107,6 +107,10 @@ $GLOBALS['TL_DCA']['tl_bllcase'] = array
 		(
 			'sql' => "int(10) unsigned NOT NULL default '0'"
 		),
+		'created_at' => array
+		(
+			'sql' => "int(10) unsigned NOT NULL default '0'"
+		),
 		'reference_nr'  => array
 		(
 			'label'     	  => $GLOBALS['TL_LANG']['tl_bllcase']['reference_nr'],
@@ -2373,6 +2377,21 @@ class CheckPermissionCallback extends Backend
         $this->import('BackendUser', 'User');
     }
 
+    protected function isExistingEntry($id)
+    {
+        if (!$id) {
+            return false;
+        }
+
+        $result = $this->Database->prepare("SELECT tstamp, created_at FROM tl_bllcase WHERE id=?")->execute($id);
+        if ($result->numRows) {
+            $record = $result->row();
+            // Wenn created_at existiert, dann ist es ein bereits gespeicherter Eintrag
+            return !empty($record['created_at']);
+        }
+        return false;
+    }
+
     public function checkPermission()
     {
         // Wenn der Benutzer nicht zur eingeschränkten Gruppe gehört, keine Einschränkungen
@@ -2408,15 +2427,7 @@ class CheckPermissionCallback extends Backend
         );
 
         // Prüfe ob es ein bestehender Eintrag ist
-        $isExisting = false;
-        if ($id && $act === 'edit') {
-            $result = $this->Database->prepare("SELECT tstamp FROM tl_bllcase WHERE id=?")->execute($id);
-            if ($result->numRows) {
-                $record = $result->row();
-                // Wenn der Eintrag älter als 5 Minuten ist, gilt er als bestehend
-                $isExisting = ($record['tstamp'] && (time() - $record['tstamp']) > 300);
-            }
-        }
+        $isExisting = $this->isExistingEntry($id);
 
         System::log(
             sprintf('Entry check - ID: %s, isExisting: %s', $id, $isExisting ? 'true' : 'false'),
@@ -2439,7 +2450,6 @@ class CheckPermissionCallback extends Backend
                     $field['eval']['readonly'] = false;
                     System::log('Setting field ' . $fieldName . ' editable', __METHOD__, TL_ERROR);
                 }
-                // Entferne disabled, da es Probleme verursachen könnte
                 unset($field['eval']['disabled']);
             }
         }
@@ -2452,17 +2462,16 @@ class CheckPermissionCallback extends Backend
         }
 
         $id = Input::get('id');
-        if ($id) {
-            $result = $this->Database->prepare("SELECT tstamp FROM tl_bllcase WHERE id=?")->execute($id);
-            if ($result->numRows) {
-                $record = $result->row();
-                // Wenn der Eintrag älter als 5 Minuten ist, Bearbeitung verhindern
-                if ($record['tstamp'] && (time() - $record['tstamp']) > 300) {
-                    throw new Exception('Sie haben keine Berechtigung, bestehende Einträge zu bearbeiten.');
-                }
-            }
+        if ($this->isExistingEntry($id)) {
+            throw new Exception('Sie haben keine Berechtigung, bestehende Einträge zu bearbeiten.');
         }
-	}
+        
+        // Nach dem ersten Speichern created_at setzen
+        if ($id) {
+            $this->Database->prepare("UPDATE tl_bllcase SET created_at=? WHERE id=? AND created_at IS NULL")
+                         ->execute(time(), $id);
+        }
+    }
 }
 
 
