@@ -15,7 +15,15 @@ $GLOBALS['TL_DCA']['tl_bllcase'] = array
 	(
 		'dataContainer'    => 'Table',
 		'enableVersioning' => true,
-		'onload_callback' => array(array('tl_bllcase_functions', 'mkdirectory')),
+
+		'onload_callback' => array(
+            array('CheckPermissionCallback', 'checkPermission'),
+			array('tl_bllcase_functions', 'mkdirectory')
+        ),
+        'ondelete_callback' => array(
+            array('CheckPermissionCallback', 'checkDeletePermission')
+		),
+		//'onload_callback' => array(array('tl_bllcase_functions', 'mkdirectory')),
 		//'onsubmit_callback' => array(array('tl_bllcase_notifications', 'newCase')),
 		'sql'              => array
 		(
@@ -57,8 +65,7 @@ $GLOBALS['TL_DCA']['tl_bllcase'] = array
 			(
 				'label' => $GLOBALS['TL_LANG']['tl_bllcase']['edit'],
 				'href'  => 'act=edit',
-				'icon'  => 'edit.gif',
-				'button_callback' => ['CheckPermissionCallback', 'checkPermission']
+				'icon'  => 'edit.gif'
 			),
 			'copy' => array
 			(
@@ -70,7 +77,8 @@ $GLOBALS['TL_DCA']['tl_bllcase'] = array
 				'label'      => $GLOBALS['TL_LANG']['tl_bllcase']['delete'],
 				'href'       => 'act=delete',
 				'icon'       => 'delete.gif',
-				'attributes' => 'onclick="if(!confirm(\'' . $GLOBALS['TL_LANG']['MSC']['deleteConfirm'] . '\'))return false;Backend.getScrollOffset()"'
+				'attributes' => 'onclick="if(!confirm(\'' . $GLOBALS['TL_LANG']['MSC']['deleteConfirm'] . '\'))return false;Backend.getScrollOffset()"',
+				'button_callback' => array('CheckPermissionCallback', 'deleteButton')
 			),
 			'show'   => array
 			(
@@ -2364,36 +2372,75 @@ class tl_bllcase_getOldFilePaths extends Backend
 class CheckPermissionCallback extends Backend
 {
 
-    // ID der eingeschränkten Benutzergruppe
-    const RESTRICTED_GROUP_ID = 5; // Hier Ihre Gruppen-ID einsetzen
+     // ID der eingeschränkten Benutzergruppe
+	 const RESTRICTED_GROUP_ID = 5; // Hier Ihre Gruppen-ID einsetzen
     
-    public function checkPermission()
-    {
-        $this->import('BackendUser', 'User');
-        
-        // Wenn der Benutzer zur eingeschränkten Gruppe gehört
-        if (in_array(self::RESTRICTED_GROUP_ID, array_map('intval', $this->User->groups)))
-        {
-            $GLOBALS['TL_DCA']['tl_bllcase']['config']['closed'] = true;
-            $GLOBALS['TL_DCA']['tl_bllcase']['config']['notEditable'] = true;
-        }
-    }
-    
-    public function editButton($row, $href, $label, $title, $icon, $attributes)
-    {
-        $this->import('BackendUser', 'User');
-        
-        // Wenn der Benutzer zur eingeschränkten Gruppe gehört
-        if (in_array(self::RESTRICTED_GROUP_ID, array_map('intval', $this->User->groups)))
-        {
-            return '';
-        }
-        
-        return sprintf('<a href="%s" title="%s"%s>%s</a> ',
-            $this->addToUrl($href.'&amp;id='.$row['id']),
-            specialchars($title),
-            $attributes,
-            $this->generateImage($icon, $label)
-        );
-    }
+	 public function checkPermission()
+	 {
+		 $this->import('BackendUser', 'User');
+		 
+		 // Wenn der Benutzer zur eingeschränkten Gruppe gehört
+		 if (in_array(self::RESTRICTED_GROUP_ID, array_map('intval', $this->User->groups)))
+		 {
+			 // Alle Felder readonly machen
+			 foreach ($GLOBALS['TL_DCA']['tl_bllcase']['fields'] as $fieldName => $fieldConfig)
+			 {
+				 $GLOBALS['TL_DCA']['tl_bllcase']['fields'][$fieldName]['eval']['readonly'] = true;
+				 $GLOBALS['TL_DCA']['tl_bllcase']['fields'][$fieldName]['eval']['disabled'] = true;
+				 
+				 // Entfernen der Pflichtfeld-Validierung für readonly Felder
+				 if (isset($GLOBALS['TL_DCA']['tl_bllcase']['fields'][$fieldName]['eval']['mandatory']))
+				 {
+					 unset($GLOBALS['TL_DCA']['tl_bllcase']['fields'][$fieldName]['eval']['mandatory']);
+				 }
+			 }
+			 
+			 // Operationen deaktivieren
+			 $GLOBALS['TL_DCA']['tl_bllcase']['config']['notCreatable'] = true;
+			 $GLOBALS['TL_DCA']['tl_bllcase']['config']['notDeletable'] = true;
+			 $GLOBALS['TL_DCA']['tl_bllcase']['config']['notCopyable'] = true;
+			 $GLOBALS['TL_DCA']['tl_bllcase']['config']['notSortable'] = true;
+			 
+			 // Speichern-Button entfernen
+			 if (Input::get('act') == 'edit')
+			 {
+				 $GLOBALS['TL_DCA']['tl_bllcase']['config']['hideSubmit'] = true;
+			 }
+		 }
+	 }
+ 
+	 // Prüft, ob der Delete-Button angezeigt werden soll
+	 public function deleteButton($row, $href, $label, $title, $icon, $attributes)
+	 {
+		 $this->import('BackendUser', 'User');
+		 
+		 // Wenn der Benutzer zur eingeschränkten Gruppe gehört, Delete-Button ausblenden
+		 if (in_array(self::RESTRICTED_GROUP_ID, array_map('intval', $this->User->groups)))
+		 {
+			 return '';
+		 }
+		 
+		 // Standardmäßig Delete-Button anzeigen
+		 return sprintf('<a href="%s" title="%s"%s>%s</a> ',
+			 $this->addToUrl($href.'&amp;id='.$row['id']),
+			 specialchars($title),
+			 $attributes,
+			 $this->generateImage($icon, $label)
+		 );
+	 }
+ 
+	 // Zusätzliche Sicherheit: Verhindert das Löschen auch bei direktem URL-Aufruf
+	 public function checkDeletePermission($dc)
+	 {
+		 $this->import('BackendUser', 'User');
+		 
+		 if (in_array(self::RESTRICTED_GROUP_ID, array_map('intval', $this->User->groups)))
+		 {
+			 $this->log('Unauthorized attempt to delete record ID ' . Input::get('id'), 
+					   __METHOD__, 
+					   TL_ERROR);
+			 
+			 $this->redirect('contao/main.php?act=error');
+		 }
+	 }
 }
