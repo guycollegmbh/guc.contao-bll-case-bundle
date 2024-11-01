@@ -2367,7 +2367,7 @@ class CheckPermissionCallback extends Backend
     // ID der eingeschränkten Benutzergruppe
 	const RESTRICTED_GROUP_ID = 5;
     
-    public function __construct()
+	public function __construct()
     {
         parent::__construct();
         $this->import('BackendUser', 'User');
@@ -2375,11 +2375,18 @@ class CheckPermissionCallback extends Backend
 
     public function checkPermission()
     {
-        // Debug: Aktuelle Aktion und Parameter
+        // Wenn der Benutzer nicht zur eingeschränkten Gruppe gehört, keine Einschränkungen
+        if (!in_array(self::RESTRICTED_GROUP_ID, array_map('intval', $this->User->groups))) {
+            return;
+        }
+
+        $act = Input::get('act');
+        
+        // Debug
         System::log(
             sprintf(
-                'Debug - act: %s, id: %s, pid: %s, mode: %s', 
-                Input::get('act'),
+                'Permission Check - act: %s, id: %s, pid: %s, mode: %s', 
+                $act,
                 Input::get('id'),
                 Input::get('pid'),
                 Input::get('mode')
@@ -2388,14 +2395,7 @@ class CheckPermissionCallback extends Backend
             TL_ERROR
         );
 
-        // Wenn der Benutzer nicht zur eingeschränkten Gruppe gehört, keine Einschränkungen
-        if (!in_array(self::RESTRICTED_GROUP_ID, array_map('intval', $this->User->groups))) {
-            return;
-        }
-
-        $act = Input::get('act');
-        
-        // Setze Grundeinstellungen
+        // Grundeinstellungen
         $GLOBALS['TL_DCA']['tl_bllcase']['config'] = array_merge(
             $GLOBALS['TL_DCA']['tl_bllcase']['config'],
             [
@@ -2407,18 +2407,10 @@ class CheckPermissionCallback extends Backend
             ]
         );
 
-        // Prüfe, ob es sich um einen neuen oder kopierten Eintrag handelt
-        $isNewOrCopy = $act === 'create' || 
-                      $act === 'copy' || 
-                      Input::get('mode') === 'copy' || 
-                      Input::get('pid') || 
-                      !Input::get('id');
-
-        System::log(
-            sprintf('isNewOrCopy: %s', $isNewOrCopy ? 'true' : 'false'),
-            __METHOD__,
-            TL_ERROR
-        );
+        // Behandle nur edit und create Aktionen
+        if (!in_array($act, ['edit', 'create', 'copy'])) {
+            return;
+        }
 
         // Setze Feldberechtigungen
         if (is_array($GLOBALS['TL_DCA']['tl_bllcase']['fields'])) {
@@ -2427,17 +2419,18 @@ class CheckPermissionCallback extends Backend
                     $field['eval'] = [];
                 }
 
-                if ($isNewOrCopy) {
-                    // Bei neuen oder kopierten Einträgen: Alle Einschränkungen entfernen
-                    $field['eval']['readonly'] = false;
-                    $field['eval']['disabled'] = false;
-                    // Optional: Stelle sicher, dass das Feld bearbeitbar ist
-                    $field['eval']['mandatory'] = $field['eval']['mandatory'] ?? false;
-                } else {
-                    // Bei bestehenden Einträgen: Schreibschutz aktivieren
+                // Setze Felder schreibgeschützt nur für bestehende Einträge im Edit-Modus
+                if ($act === 'edit' && Input::get('id') && !Input::get('pid')) {
                     $field['eval']['readonly'] = true;
                     $field['eval']['disabled'] = true;
+                } else {
+                    // Für neue und kopierte Einträge
+                    $field['eval']['readonly'] = false;
+                    $field['eval']['disabled'] = false;
                 }
+
+                // Entferne load_callback
+                unset($field['load_callback']);
             }
         }
     }
@@ -2449,61 +2442,42 @@ class CheckPermissionCallback extends Backend
         }
 
         $act = Input::get('act');
-        $isNewOrCopy = $act === 'create' || 
-                      $act === 'copy' || 
-                      Input::get('mode') === 'copy' || 
-                      Input::get('pid') || 
-                      !Input::get('id');
-
-        if (!$isNewOrCopy) {
+        
+        // Verhindere das Speichern nur bei bestehenden Einträgen im Edit-Modus
+        if ($act === 'edit' && Input::get('id') && !Input::get('pid')) {
             throw new Exception('Sie haben keine Berechtigung, bestehende Einträge zu bearbeiten.');
         }
     }
 
     /**
-     * Feldwert vor dem Speichern überprüfen
+     * Hook für das Laden eines Datensatzes
      */
-    public function save_callback($value, DataContainer $dc)
+    public function loadDataContainer($strTable)
     {
-        if (!in_array(self::RESTRICTED_GROUP_ID, array_map('intval', $this->User->groups))) {
-            return $value;
+        if ($strTable !== 'tl_bllcase') {
+            return;
         }
 
-        $isNewOrCopy = Input::get('act') === 'create' || 
-                      Input::get('act') === 'copy' || 
-                      Input::get('mode') === 'copy' || 
-                      Input::get('pid') || 
-                      !Input::get('id');
-
-        if (!$isNewOrCopy) {
-            throw new Exception('Sie haben keine Berechtigung, bestehende Einträge zu bearbeiten.');
-        }
-
-        return $value;
-    }
-}
-
-
-// Entferne mögliche bestehende Registrierungen unseres Callbacks
-foreach (['onload_callback', 'onsubmit_callback'] as $callbackType) {
-    if (isset($GLOBALS['TL_DCA']['tl_bllcase']['config'][$callbackType]) && is_array($GLOBALS['TL_DCA']['tl_bllcase']['config'][$callbackType])) {
-        $GLOBALS['TL_DCA']['tl_bllcase']['config'][$callbackType] = array_filter(
-            $GLOBALS['TL_DCA']['tl_bllcase']['config'][$callbackType],
-            function($callback) {
-                return $callback[0] !== 'CheckPermissionCallback';
+        // Entferne potentiell störende Callbacks
+        if (isset($GLOBALS['TL_DCA'][$strTable]['fields'])) {
+            foreach ($GLOBALS['TL_DCA'][$strTable]['fields'] as &$field) {
+                unset($field['load_callback']);
             }
-        );
+        }
     }
 }
 
-// Registriere Callbacks neu
-$GLOBALS['TL_DCA']['tl_bllcase']['config']['onload_callback'][] = array('CheckPermissionCallback', 'checkPermission');
-$GLOBALS['TL_DCA']['tl_bllcase']['config']['onsubmit_callback'][] = array('CheckPermissionCallback', 'onsubmit_callback');
 
-// Registriere save_callback für jedes Feld
-foreach ($GLOBALS['TL_DCA']['tl_bllcase']['fields'] as $fieldName => &$field) {
-    if (!isset($field['save_callback']) || !is_array($field['save_callback'])) {
-        $field['save_callback'] = [];
-    }
-    $field['save_callback'][] = array('CheckPermissionCallback', 'save_callback');
-}
+// Registriere die Callbacks
+$GLOBALS['TL_DCA']['tl_bllcase']['config']['onload_callback'] = array_merge(
+    (array) ($GLOBALS['TL_DCA']['tl_bllcase']['config']['onload_callback'] ?? []),
+    [['CheckPermissionCallback', 'checkPermission']]
+);
+
+$GLOBALS['TL_DCA']['tl_bllcase']['config']['onsubmit_callback'] = array_merge(
+    (array) ($GLOBALS['TL_DCA']['tl_bllcase']['config']['onsubmit_callback'] ?? []),
+    [['CheckPermissionCallback', 'onsubmit_callback']]
+);
+
+// Registriere den loadDataContainer Hook
+$GLOBALS['TL_HOOKS']['loadDataContainer'][] = ['CheckPermissionCallback', 'loadDataContainer'];
