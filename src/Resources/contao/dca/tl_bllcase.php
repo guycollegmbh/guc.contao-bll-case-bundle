@@ -17,7 +17,7 @@ $GLOBALS['TL_DCA']['tl_bllcase'] = array
 		'enableVersioning' => true,
 
 		'onload_callback' => array(
-            //array('CheckPermissionCallback', 'checkPermission'),
+            array('CheckPermissionCallback', 'setPermissions');,
 			array('tl_bllcase_functions', 'mkdirectory')
         ),
         //'ondelete_callback' => array(
@@ -66,7 +66,7 @@ $GLOBALS['TL_DCA']['tl_bllcase'] = array
 				'label' => $GLOBALS['TL_LANG']['tl_bllcase']['edit'],
 				'href'  => 'act=edit',
 				'icon'  => 'edit.gif',
-				'button_callback' => array('CheckPermissionCallback', 'checkPermission')
+				'button_callback' => array('CheckPermissionCallback', 'checkEditPermission')
 			),
 			'copy' => array
 			(
@@ -2374,12 +2374,41 @@ class tl_bllcase_getOldFilePaths extends Backend
 class CheckPermissionCallback extends Backend
 {
 
-    public function checkPermission($row, $href, $label, $title, $icon, $attributes)
+     /**
+     * Die Gruppen-ID als Klassenkonstante
+     */
+    const RESTRICTED_GROUP_ID = 5;
+    
+    /**
+     * Setzt die Berechtigungen für die spezifische Benutzergruppe
+     */
+    public function setPermissions(\DataContainer $dc)
     {
         $user = \BackendUser::getInstance();
         
         // Prüfen ob Benutzer zur spezifischen Gruppe gehört
-        if (in_array('5', $user->groups)) {
+        if (in_array(self::RESTRICTED_GROUP_ID, $user->groups)) {
+            // Globale Einstellungen für diese Gruppe
+            $GLOBALS['TL_DCA'][$dc->table]['config']['closed'] = false;
+            $GLOBALS['TL_DCA'][$dc->table]['config']['notDeletable'] = true;
+            
+            // Felder schreibgeschützt machen für bestehende Einträge
+            if ($dc->id > 0) {
+                foreach ($GLOBALS['TL_DCA'][$dc->table]['fields'] as $fieldName => &$fieldConfig) {
+                    $fieldConfig['eval']['readonly'] = true;
+                }
+            }
+        }
+    }
+    
+    /**
+     * Prüft die Bearbeitungsrechte
+     */
+    public function checkEditPermission($row, $href, $label, $title, $icon, $attributes)
+    {
+        $user = \BackendUser::getInstance();
+        
+        if (in_array(self::RESTRICTED_GROUP_ID, $user->groups)) {
             // Nur Ansicht erlauben für bestehende Einträge
             if ($row['id'] > 0) {
                 return '';
@@ -2387,17 +2416,5 @@ class CheckPermissionCallback extends Backend
         }
         
         return '<a href="'.$this->addToUrl($href.'&amp;id='.$row['id']).'" title="'.specialchars($title).'"'.$attributes.'>'.\Image::getHtml($icon, $label).'</a> ';
-    }
-}
-
-// Paletten für die eingeschränkte Ansicht
-$GLOBALS['TL_DCA']['tl_content']['palettes']['__selector__'] = array('type');
-$GLOBALS['TL_DCA']['tl_content']['palettes']['default'] = '{type_legend},type;';
-
-// Felder schreibgeschützt machen
-foreach ($GLOBALS['TL_DCA']['tl_content']['fields'] as $fieldName => &$fieldConfig) {
-    $user = \BackendUser::getInstance();
-    if (in_array('5', $user->groups)) {
-        $fieldConfig['eval']['readonly'] = true;
     }
 }
