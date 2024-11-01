@@ -23,7 +23,7 @@ $GLOBALS['TL_DCA']['tl_bllcase'] = array
         'ondelete_callback' => array(
             array('CheckPermissionCallback', 'checkDeletePermission')
 		),
-		'ondelete_callback' => array(
+		'onsubmit_callback' => array(
             array('CheckPermissionCallback', 'onsubmit_callback')
 		),
 		//'onload_callback' => array(array('tl_bllcase_functions', 'mkdirectory')),
