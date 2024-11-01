@@ -2386,15 +2386,14 @@ class CheckPermissionCallback extends Backend
 
         $act = Input::get('act');
         $id = Input::get('id');
-        $pid = Input::get('pid'); // Parent ID für Kopien
         $mode = Input::get('mode');
 
+        // Debug-Logging
         System::log(
             sprintf(
-                'Permission Check - act: %s, id: %s, pid: %s, mode: %s', 
+                'Permission Check - act: %s, id: %s, mode: %s', 
                 $act,
                 $id,
-                $pid,
                 $mode
             ),
             __METHOD__,
@@ -2416,25 +2415,12 @@ class CheckPermissionCallback extends Backend
         // Prüfe ob es ein bestehender Eintrag ist
         $isExisting = false;
         if ($id && $act === 'edit') {
-            // Bei einer Kopie oder einem neuen Eintrag nicht als bestehend markieren
-            if (!$pid && $mode !== 'copy') {
-                $result = $this->Database->prepare("SELECT initial_save FROM tl_bllcase WHERE id=?")->execute($id);
-                if ($result->numRows) {
-                    $record = $result->row();
-                    $isExisting = !empty($record['initial_save']);
-                }
+            $result = $this->Database->prepare("SELECT initial_save FROM tl_bllcase WHERE id=?")->execute($id);
+            if ($result->numRows) {
+                $record = $result->row();
+                $isExisting = !empty($record['initial_save']);
             }
         }
-
-        System::log(
-            sprintf('Entry check - ID: %s, isExisting: %s, isCopy: %s', 
-                $id, 
-                $isExisting ? 'true' : 'false',
-                ($pid || $mode === 'copy') ? 'true' : 'false'
-            ),
-            __METHOD__,
-            TL_ERROR
-        );
 
         // Setze Feldberechtigungen
         if (is_array($GLOBALS['TL_DCA']['tl_bllcase']['fields'])) {
@@ -2451,10 +2437,25 @@ class CheckPermissionCallback extends Backend
                     $field['eval']['readonly'] = false;
                     System::log('Setting field ' . $fieldName . ' editable', __METHOD__, TL_ERROR);
                 }
-                // Entferne disabled, da es Probleme verursachen könnte
                 unset($field['eval']['disabled']);
             }
         }
+    }
+
+    /**
+     * Wird nach dem Kopieren eines Datensatzes aufgerufen
+     */
+    public function oncopy_callback($insertId, $dc)
+    {
+        // Setze initial_save auf NULL für den neuen (kopierten) Datensatz
+        $this->Database->prepare("UPDATE tl_bllcase SET initial_save=NULL WHERE id=?")
+                      ->execute($insertId);
+                      
+        System::log(
+            sprintf('Reset initial_save for copied record ID: %s', $insertId),
+            __METHOD__,
+            TL_ERROR
+        );
     }
 
     public function onsubmit_callback(DataContainer $dc)
@@ -2465,20 +2466,9 @@ class CheckPermissionCallback extends Backend
 
         $act = Input::get('act');
         $id = Input::get('id');
-        $pid = Input::get('pid');
-        $mode = Input::get('mode');
-
-        // Wenn es eine Kopie ist, setze initial_save zurück
-        if ($pid || $mode === 'copy') {
-            if ($dc->activeRecord && $dc->activeRecord->id) {
-                $this->Database->prepare("UPDATE tl_bllcase SET initial_save=NULL WHERE id=?")
-                              ->execute($dc->activeRecord->id);
-                return;
-            }
-        }
-
-        // Für bestehende Einträge
-        if ($id && !$pid && $mode !== 'copy') {
+        
+        // Prüfe auf bestehenden Eintrag
+        if ($id) {
             $result = $this->Database->prepare("SELECT initial_save FROM tl_bllcase WHERE id=?")->execute($id);
             if ($result->numRows) {
                 $record = $result->row();
@@ -2495,12 +2485,6 @@ class CheckPermissionCallback extends Backend
 
 
 // Registriere die Callbacks
-$GLOBALS['TL_DCA']['tl_bllcase']['config']['onload_callback'] = array_merge(
-    (array) ($GLOBALS['TL_DCA']['tl_bllcase']['config']['onload_callback'] ?? []),
-    [['CheckPermissionCallback', 'checkPermission']]
-);
-
-$GLOBALS['TL_DCA']['tl_bllcase']['config']['onsubmit_callback'] = array_merge(
-    (array) ($GLOBALS['TL_DCA']['tl_bllcase']['config']['onsubmit_callback'] ?? []),
-    [['CheckPermissionCallback', 'onsubmit_callback']]
-);
+$GLOBALS['TL_DCA']['tl_bllcase']['config']['onload_callback'][] = ['CheckPermissionCallback', 'checkPermission'];
+$GLOBALS['TL_DCA']['tl_bllcase']['config']['oncopy_callback'][] = ['CheckPermissionCallback', 'oncopy_callback'];
+$GLOBALS['TL_DCA']['tl_bllcase']['config']['onsubmit_callback'][] = ['CheckPermissionCallback', 'onsubmit_callback'];
