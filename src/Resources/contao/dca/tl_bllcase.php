@@ -17,12 +17,12 @@ $GLOBALS['TL_DCA']['tl_bllcase'] = array
 		'enableVersioning' => true,
 
 		'onload_callback' => array(
-			array('CheckPermissionCallback', 'checkPermission'),
+			//array('CheckPermissionCallback', 'checkPermission'),
 			array('tl_bllcase_functions', 'mkdirectory')
         ),
-		'onsubmit_callback' => array(
-            array('CheckPermissionCallback', 'onsubmit_callback')
-		),
+		//'onsubmit_callback' => array(
+            //array('CheckPermissionCallback', 'onsubmit_callback')
+		//),
 		//'onload_callback' => array(array('tl_bllcase_functions', 'mkdirectory')),
 		//'onsubmit_callback' => array(array('tl_bllcase_notifications', 'newCase')),
 		'sql'              => array
