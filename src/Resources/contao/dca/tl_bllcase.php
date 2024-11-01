@@ -2383,21 +2383,41 @@ class CheckPermissionCallback extends Backend
     {
         $this->import('BackendUser', 'User');
         
-        // Nur fortfahren wenn der Benutzer in der eingeschränkten Gruppe ist
+        // Nur wenn der Benutzer in der eingeschränkten Gruppe ist
         if ($this->isUserRestricted()) {
             $act = Input::get('act');
             
-            // Berechtigungen nur bei bestehenden Einträgen (edit) einschränken
-            if ($act == 'edit' && Input::get('id')) {
-                $this->applyReadOnlyRestrictions();
-            }
-            // Bei neuen Einträgen (new) keine Einschränkungen
-            elseif ($act == 'new') {
-                // Keine Einschränkungen anwenden
+            // Wenn keine Aktion angegeben ist, Listendarstellung erlauben
+            if (!$act) {
+                return;
             }
             
-            // Globale Einschränkungen immer anwenden
-            $this->applyGlobalRestrictions();
+            // Berechtigungen basierend auf der aktuellen Operation
+            switch($act) {
+                case 'edit':
+                    // Bei edit und vorhandenem ID nur read-only setzen
+                    if (Input::get('id')) {
+                        $this->applyReadOnlyRestrictions();
+                    }
+                    break;
+                    
+                case 'new':
+                case 'copy':
+                case 'create':
+                    // Für neue Einträge und Kopien keine Einschränkungen
+                    $this->removeReadOnlyRestrictions();
+                    break;
+                    
+                case 'delete':
+                    // Löschen verbieten
+                    $this->log('Unauthorized delete attempt', __METHOD__, TL_ERROR);
+                    $this->redirect('contao/main.php?act=error');
+                    break;
+                    
+                default:
+                    // Andere Aktionen erlauben
+                    break;
+            }
         }
     }
     
@@ -2410,58 +2430,53 @@ class CheckPermissionCallback extends Backend
     }
     
     /**
-     * Applies read-only restrictions to all fields for existing records
+     * Applies read-only restrictions to fields
      */
     protected function applyReadOnlyRestrictions()
     {
         foreach ($GLOBALS['TL_DCA']['tl_bllcase']['fields'] as $fieldName => $fieldConfig) {
-            // Make fields read-only and disabled
-            $GLOBALS['TL_DCA']['tl_bllcase']['fields'][$fieldName]['eval'] = array_merge(
-                $fieldConfig['eval'] ?? [],
-                [
-                    'readonly' => true,
-                    'disabled' => true
-                ]
-            );
-            
-            // Für Upload-Felder spezielle Einschränkungen
-            if (in_array($fieldConfig['inputType'], ['fileTree', 'fineUploader'])) {
-                $GLOBALS['TL_DCA']['tl_bllcase']['fields'][$fieldName]['eval']['disabled'] = true;
+            if (!isset($GLOBALS['TL_DCA']['tl_bllcase']['fields'][$fieldName]['eval'])) {
+                $GLOBALS['TL_DCA']['tl_bllcase']['fields'][$fieldName]['eval'] = [];
             }
+            
+            $GLOBALS['TL_DCA']['tl_bllcase']['fields'][$fieldName]['eval']['readonly'] = true;
+            $GLOBALS['TL_DCA']['tl_bllcase']['fields'][$fieldName]['eval']['disabled'] = true;
         }
         
-        // Submit-Button verstecken bei bestehenden Einträgen
-        $GLOBALS['TL_DCA']['tl_bllcase']['config']['hideSubmit'] = true;
+        // Speichern-Button deaktivieren
+        $GLOBALS['TL_DCA']['tl_bllcase']['config']['closed'] = true;
     }
     
     /**
-     * Applies global table restrictions
+     * Removes read-only restrictions from fields
      */
-    protected function applyGlobalRestrictions()
+    protected function removeReadOnlyRestrictions()
     {
-        $GLOBALS['TL_DCA']['tl_bllcase']['config'] = array_merge(
-            $GLOBALS['TL_DCA']['tl_bllcase']['config'],
-            [
-                'notDeletable' => true,
-                'notCopyable' => false,
-                'notSortable' => true
-            ]
-        );
+        foreach ($GLOBALS['TL_DCA']['tl_bllcase']['fields'] as $fieldName => $fieldConfig) {
+            if (!isset($GLOBALS['TL_DCA']['tl_bllcase']['fields'][$fieldName]['eval'])) {
+                $GLOBALS['TL_DCA']['tl_bllcase']['fields'][$fieldName]['eval'] = [];
+            }
+            
+            unset($GLOBALS['TL_DCA']['tl_bllcase']['fields'][$fieldName]['eval']['readonly']);
+            unset($GLOBALS['TL_DCA']['tl_bllcase']['fields'][$fieldName]['eval']['disabled']);
+        }
+        
+        // Speichern erlauben
+        $GLOBALS['TL_DCA']['tl_bllcase']['config']['closed'] = false;
     }
     
     /**
-     * Controls visibility and behavior of edit button
+     * Controls edit button visibility and behavior
      */
     public function editButton($row, $href, $label, $title, $icon, $attributes)
     {
         if ($this->isUserRestricted()) {
-            // Bei bestehenden Einträgen nur Ansicht erlauben
             return sprintf(
                 '<a href="%s" title="%s"%s>%s</a> ',
-                $this->addToUrl('act=edit&amp;id='.$row['id']),
+                $this->addToUrl($href.'&amp;id='.$row['id']),
                 specialchars($title),
                 $attributes,
-                $this->generateImage('show.gif', $label) // show.gif für Ansichtsmodus
+                $this->generateImage($icon, $label)
             );
         }
         
@@ -2475,7 +2490,21 @@ class CheckPermissionCallback extends Backend
     }
     
     /**
-     * Controls visibility of delete button
+     * Controls copy button visibility and behavior
+     */
+    public function copyButton($row, $href, $label, $title, $icon, $attributes)
+    {
+        return sprintf(
+            '<a href="%s" title="%s"%s>%s</a> ',
+            $this->addToUrl($href.'&amp;id='.$row['id']),
+            specialchars($title),
+            $attributes,
+            $this->generateImage($icon, $label)
+        );
+    }
+    
+    /**
+     * Controls delete button visibility
      */
     public function deleteButton($row, $href, $label, $title, $icon, $attributes)
     {
@@ -2490,20 +2519,5 @@ class CheckPermissionCallback extends Backend
             $attributes,
             $this->generateImage($icon, $label)
         );
-    }
-    
-    /**
-     * Additional security check for delete operations
-     */
-    public function checkDeletePermission($dc)
-    {
-        if ($this->isUserRestricted()) {
-            $this->log(
-                'Unauthorized delete attempt for record ID ' . Input::get('id'),
-                __METHOD__,
-                TL_ERROR
-            );
-            $this->redirect('contao/main.php?act=error');
-        }
     }
 }
