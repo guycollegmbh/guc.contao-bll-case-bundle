@@ -65,7 +65,8 @@ $GLOBALS['TL_DCA']['tl_bllcase'] = array
 			(
 				'label' => $GLOBALS['TL_LANG']['tl_bllcase']['edit'],
 				'href'  => 'act=edit',
-				'icon'  => 'edit.gif'
+				'icon'  => 'edit.gif',
+				'button_callback' => array('CheckPermissionCallback', 'editButton')
 			),
 			'copy' => array
 			(
@@ -2375,72 +2376,90 @@ class CheckPermissionCallback extends Backend
      // ID der eingeschränkten Benutzergruppe
 	 const RESTRICTED_GROUP_ID = 5; // Hier Ihre Gruppen-ID einsetzen
     
-	 public function checkPermission()
-	 {
-		 $this->import('BackendUser', 'User');
-		 
-		 // Wenn der Benutzer zur eingeschränkten Gruppe gehört
-		 if (in_array(self::RESTRICTED_GROUP_ID, array_map('intval', $this->User->groups)))
-		 {
-			 // Alle Felder readonly machen
-			 foreach ($GLOBALS['TL_DCA']['tl_bllcase']['fields'] as $fieldName => $fieldConfig)
-			 {
-				 $GLOBALS['TL_DCA']['tl_bllcase']['fields'][$fieldName]['eval']['readonly'] = true;
-				 $GLOBALS['TL_DCA']['tl_bllcase']['fields'][$fieldName]['eval']['disabled'] = true;
-				 
-				 // Entfernen der Pflichtfeld-Validierung für readonly Felder
-				 if (isset($GLOBALS['TL_DCA']['tl_bllcase']['fields'][$fieldName]['eval']['mandatory']))
-				 {
-					 unset($GLOBALS['TL_DCA']['tl_bllcase']['fields'][$fieldName]['eval']['mandatory']);
-				 }
-			 }
-			 
-			 // Operationen deaktivieren
-			 $GLOBALS['TL_DCA']['tl_bllcase']['config']['notCreatable'] = false;
-			 $GLOBALS['TL_DCA']['tl_bllcase']['config']['notDeletable'] = true;
-			 $GLOBALS['TL_DCA']['tl_bllcase']['config']['notCopyable'] = false;
-			 $GLOBALS['TL_DCA']['tl_bllcase']['config']['notSortable'] = true;
-			 
-			 // Speichern-Button entfernen
-			 if (Input::get('act') == 'edit')
-			 {
-				 $GLOBALS['TL_DCA']['tl_bllcase']['config']['hideSubmit'] = true;
-			 }
-		 }
-	 }
- 
-	 // Prüft, ob der Delete-Button angezeigt werden soll
-	 public function deleteButton($row, $href, $label, $title, $icon, $attributes)
-	 {
-		 $this->import('BackendUser', 'User');
-		 
-		 // Wenn der Benutzer zur eingeschränkten Gruppe gehört, Delete-Button ausblenden
-		 if (in_array(self::RESTRICTED_GROUP_ID, array_map('intval', $this->User->groups)))
-		 {
-			 return '';
-		 }
-		 
-		 // Standardmäßig Delete-Button anzeigen
-		 return sprintf('<a href="%s" title="%s"%s>%s</a> ',
-			 $this->addToUrl($href.'&amp;id='.$row['id']),
-			 specialchars($title),
-			 $attributes,
-			 $this->generateImage($icon, $label)
-		 );
-	 }
- 
-	 // Zusätzliche Sicherheit: Verhindert das Löschen auch bei direktem URL-Aufruf
-	 public function checkDeletePermission($dc)
-	 {
-		 $this->import('BackendUser', 'User');
-		 
-		 if (in_array(self::RESTRICTED_GROUP_ID, array_map('intval', $this->User->groups)))
-		 {
-			 $this->log('Unauthorized attempt to delete record ID ' . Input::get('id'), 
-					   __METHOD__, 
-					   TL_ERROR);
-			 
-			 $this->redirect('contao/main.php?act=error');
-		 }
-	 }
+	 const RESTRICTED_GROUP_ID = 5; // Hier Ihre Gruppen-ID einsetzen
+    
+    public function checkPermission()
+    {
+        $this->import('BackendUser', 'User');
+        
+        // Wenn der Benutzer zur eingeschränkten Gruppe gehört
+        if (in_array(self::RESTRICTED_GROUP_ID, array_map('intval', $this->User->groups)))
+        {
+            // Nur wenn es sich um einen bestehenden Datensatz handelt
+            if (Input::get('act') == 'edit')
+            {
+                // Alle Felder readonly machen
+                foreach ($GLOBALS['TL_DCA']['tl_example']['fields'] as $fieldName => $fieldConfig)
+                {
+                    $GLOBALS['TL_DCA']['tl_example']['fields'][$fieldName]['eval']['readonly'] = true;
+                    $GLOBALS['TL_DCA']['tl_example']['fields'][$fieldName]['eval']['disabled'] = true;
+                }
+                
+                // Speichern-Button entfernen
+                $GLOBALS['TL_DCA']['tl_example']['config']['hideSubmit'] = true;
+            }
+            
+            // Grundlegende Einschränkungen
+            $GLOBALS['TL_DCA']['tl_example']['config']['notDeletable'] = true;
+            $GLOBALS['TL_DCA']['tl_example']['config']['notCopyable'] = true;
+            $GLOBALS['TL_DCA']['tl_example']['config']['notSortable'] = true;
+        }
+    }
+
+    public function editButton($row, $href, $label, $title, $icon, $attributes)
+    {
+        $this->import('BackendUser', 'User');
+        
+        // Für bestehende Einträge nur anzeigen Button
+        if (in_array(self::RESTRICTED_GROUP_ID, array_map('intval', $this->User->groups)))
+        {
+            return sprintf('<a href="%s" title="%s"%s>%s</a> ',
+                $this->addToUrl('act=show&amp;id='.$row['id']),
+                specialchars($GLOBALS['TL_LANG']['MSC']['showOnly']),
+                $attributes,
+                $this->generateImage('show.gif', $label)
+            );
+        }
+        
+        // Standardmäßig Edit-Button anzeigen
+        return sprintf('<a href="%s" title="%s"%s>%s</a> ',
+            $this->addToUrl($href.'&amp;id='.$row['id']),
+            specialchars($title),
+            $attributes,
+            $this->generateImage($icon, $label)
+        );
+    }
+
+    public function deleteButton($row, $href, $label, $title, $icon, $attributes)
+    {
+        $this->import('BackendUser', 'User');
+        
+        // Delete-Button ausblenden für eingeschränkte Gruppe
+        if (in_array(self::RESTRICTED_GROUP_ID, array_map('intval', $this->User->groups)))
+        {
+            return '';
+        }
+        
+        // Standardmäßig Delete-Button anzeigen
+        return sprintf('<a href="%s" title="%s"%s>%s</a> ',
+            $this->addToUrl($href.'&amp;id='.$row['id']),
+            specialchars($title),
+            $attributes,
+            $this->generateImage($icon, $label)
+        );
+    }
+
+    public function checkDeletePermission($dc)
+    {
+        $this->import('BackendUser', 'User');
+        
+        if (in_array(self::RESTRICTED_GROUP_ID, array_map('intval', $this->User->groups)))
+        {
+            $this->log('Unauthorized attempt to delete record ID ' . Input::get('id'), 
+                      __METHOD__, 
+                      TL_ERROR);
+            
+            $this->redirect('contao/main.php?act=error');
+        }
+    }
 }
