@@ -2385,20 +2385,34 @@ class CheckPermissionCallback extends Backend
             // Nur bei bestehenden Datensätzen im Edit-Modus
             if (Input::get('act') == 'edit' && Input::get('id'))
             {
-                foreach ($GLOBALS['TL_DCA']['tl_example']['fields'] as $fieldName => $fieldConfig)
+                // Alle Felder durchgehen und readonly/disabled setzen
+                foreach ($GLOBALS['TL_DCA']['tl_bllcase']['fields'] as $fieldName => &$fieldConfig)
                 {
-                    $GLOBALS['TL_DCA']['tl_bllcase']['fields'][$fieldName]['eval']['readonly'] = true;
-                    $GLOBALS['TL_DCA']['tl_bllcase']['fields'][$fieldName]['eval']['disabled'] = true;
+                    // Stelle sicher, dass 'eval' ein Array ist
+                    if (!isset($fieldConfig['eval']) || !is_array($fieldConfig['eval'])) {
+                        $fieldConfig['eval'] = [];
+                    }
+                    
+                    // Setze readonly und disabled direkt in der eval-Konfiguration
+                    $fieldConfig['eval']['readonly'] = true;
+                    $fieldConfig['eval']['disabled'] = true;
+                    
+                    // Optional: Eingabewidget auf reinen Text setzen
+                    $fieldConfig['inputType'] = 'text';
                 }
                 
                 // Speichern-Button entfernen
+                $GLOBALS['TL_DCA']['tl_bllcase']['config']['closed'] = true;
                 $GLOBALS['TL_DCA']['tl_bllcase']['config']['hideSubmit'] = true;
+                
+                // Formularbearbeitung deaktivieren
+                $GLOBALS['TL_DCA']['tl_bllcase']['config']['notEditable'] = true;
             }
             
             // Grundlegende Einschränkungen
             $GLOBALS['TL_DCA']['tl_bllcase']['config']['notDeletable'] = true;
-            $GLOBALS['TL_DCA']['tl_bllcase']['config']['notCopyable'] = false;
-            $GLOBALS['TL_DCA']['tl_bllcase']['config']['notSortable'] = false;
+            $GLOBALS['TL_DCA']['tl_bllcase']['config']['notCopyable'] = false; // Kopieren erlaubt
+            $GLOBALS['TL_DCA']['tl_bllcase']['config']['notSortable'] = true;
         }
     }
 
