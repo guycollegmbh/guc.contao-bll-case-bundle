@@ -57,7 +57,8 @@ $GLOBALS['TL_DCA']['tl_bllcase'] = array
 			(
 				'label' => $GLOBALS['TL_LANG']['tl_bllcase']['edit'],
 				'href'  => 'act=edit',
-				'icon'  => 'edit.gif'
+				'icon'  => 'edit.gif',
+				'button_callback' => ['CheckPermissionCallback', 'checkPermission']
 			),
 			'copy' => array
 			(
@@ -2358,4 +2359,26 @@ class tl_bllcase_getOldFilePaths extends Backend
 	{
 		return $dc->activeRecord->upload_cv;
 	}
+}
+
+class CheckPermissionCallback
+{
+    public function checkPermission($row, $href, $label, $title, $icon, $attributes)
+    {
+        $user = \Contao\BackendUser::getInstance();
+        
+        // Prüfen Sie hier die Benutzergruppe
+        if (in_array('BLL :: Super User', $user->groups)) {
+            return '';  // Button nicht anzeigen
+        }
+        
+        // Standardmäßig Button anzeigen
+        return sprintf(
+            '<a href="%s" title="%s"%s>%s</a> ',
+            \Contao\Backend::addToUrl($href . '&amp;id=' . $row['id']),
+            \Contao\StringUtil::specialchars($title),
+            $attributes,
+            \Contao\Image::getHtml($icon, $label)
+        );
+    }
 }
