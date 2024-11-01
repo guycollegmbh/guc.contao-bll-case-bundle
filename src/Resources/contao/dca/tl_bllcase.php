@@ -2396,9 +2396,9 @@ class CheckPermissionCallback extends Backend
 			 }
 			 
 			 // Operationen deaktivieren
-			 $GLOBALS['TL_DCA']['tl_bllcase']['config']['notCreatable'] = true;
+			 $GLOBALS['TL_DCA']['tl_bllcase']['config']['notCreatable'] = false;
 			 $GLOBALS['TL_DCA']['tl_bllcase']['config']['notDeletable'] = true;
-			 $GLOBALS['TL_DCA']['tl_bllcase']['config']['notCopyable'] = true;
+			 $GLOBALS['TL_DCA']['tl_bllcase']['config']['notCopyable'] = false;
 			 $GLOBALS['TL_DCA']['tl_bllcase']['config']['notSortable'] = true;
 			 
 			 // Speichern-Button entfernen
