@@ -2363,12 +2363,17 @@ class tl_bllcase_getOldFilePaths extends Backend
 
 class CheckPermissionCallback extends Backend
 {
+	public function __construct()
+	{
+		parent::__construct();
+		$this->import('Contao\BackendUser', 'User');
+	}
+
     public function checkPermission($row, $href, $label, $title, $icon, $attributes)
     {
-        $user = \Contao\BackendUser::getInstance();
         
         // Prüfen Sie hier die Benutzergruppe
-        if (in_array('BLL :: User', $user->groups)) {
+        if (in_array('BLL :: User', $this->User->groups)) {
             return '';  // Button nicht anzeigen
         }
         
