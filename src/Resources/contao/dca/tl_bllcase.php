@@ -2382,16 +2382,14 @@ class CheckPermissionCallback extends Backend
 
         $act = Input::get('act');
         $id = Input::get('id');
-        
-        // Debug
+
         System::log(
             sprintf(
-                'Permission Check - act: %s, id: %s, pid: %s, mode: %s, session: %s', 
+                'Permission Check - act: %s, id: %s, pid: %s, mode: %s', 
                 $act,
                 $id,
                 Input::get('pid'),
-                Input::get('mode'),
-                Session::getInstance()->get('tl_bllcase_edit_mode')
+                Input::get('mode')
             ),
             __METHOD__,
             TL_ERROR
@@ -2409,40 +2407,41 @@ class CheckPermissionCallback extends Backend
             ]
         );
 
-        // Setze den Edit-Modus in der Session
-        if ($act === 'create' || ($act === 'edit' && Input::get('pid'))) {
-            Session::getInstance()->set('tl_bllcase_edit_mode', 'create');
-        } elseif ($act === 'edit' && $id) {
-            Session::getInstance()->set('tl_bllcase_edit_mode', 'edit');
+        // Prüfe ob es ein bestehender Eintrag ist
+        $isExisting = false;
+        if ($id && $act === 'edit') {
+            $result = $this->Database->prepare("SELECT tstamp FROM tl_bllcase WHERE id=?")->execute($id);
+            if ($result->numRows) {
+                $record = $result->row();
+                // Wenn der Eintrag älter als 5 Minuten ist, gilt er als bestehend
+                $isExisting = ($record['tstamp'] && (time() - $record['tstamp']) > 300);
+            }
         }
 
-        $editMode = Session::getInstance()->get('tl_bllcase_edit_mode');
-        System::log('Current edit mode: ' . $editMode, __METHOD__, TL_ERROR);
+        System::log(
+            sprintf('Entry check - ID: %s, isExisting: %s', $id, $isExisting ? 'true' : 'false'),
+            __METHOD__,
+            TL_ERROR
+        );
 
-        // Setze Feldberechtigungen basierend auf dem Session-Status
+        // Setze Feldberechtigungen
         if (is_array($GLOBALS['TL_DCA']['tl_bllcase']['fields'])) {
             foreach ($GLOBALS['TL_DCA']['tl_bllcase']['fields'] as $fieldName => &$field) {
                 if (!isset($field['eval'])) {
                     $field['eval'] = [];
                 }
 
-                if ($editMode === 'edit') {
-                    // Bestehender Eintrag
+                // Nur bei bestehenden Einträgen readonly setzen
+                if ($isExisting) {
                     $field['eval']['readonly'] = true;
-                    $field['eval']['disabled'] = true;
                     System::log('Setting field ' . $fieldName . ' readonly', __METHOD__, TL_ERROR);
                 } else {
-                    // Neuer oder kopierter Eintrag
                     $field['eval']['readonly'] = false;
-                    $field['eval']['disabled'] = false;
                     System::log('Setting field ' . $fieldName . ' editable', __METHOD__, TL_ERROR);
                 }
+                // Entferne disabled, da es Probleme verursachen könnte
+                unset($field['eval']['disabled']);
             }
-        }
-
-        // Wenn wir den Eintrag speichern, lösche den Session-Status
-        if ($act === 'save') {
-            Session::getInstance()->remove('tl_bllcase_edit_mode');
         }
     }
 
@@ -2452,11 +2451,17 @@ class CheckPermissionCallback extends Backend
             return;
         }
 
-        // Prüfe den Session-Status
-        if (Session::getInstance()->get('tl_bllcase_edit_mode') === 'edit') {
-            throw new Exception('Sie haben keine Berechtigung, bestehende Einträge zu bearbeiten.');
+        $id = Input::get('id');
+        if ($id) {
+            $result = $this->Database->prepare("SELECT tstamp FROM tl_bllcase WHERE id=?")->execute($id);
+            if ($result->numRows) {
+                $record = $result->row();
+                // Wenn der Eintrag älter als 5 Minuten ist, Bearbeitung verhindern
+                if ($record['tstamp'] && (time() - $record['tstamp']) > 300) {
+                    throw new Exception('Sie haben keine Berechtigung, bestehende Einträge zu bearbeiten.');
+                }
+            }
         }
-    }
 }
 
 
