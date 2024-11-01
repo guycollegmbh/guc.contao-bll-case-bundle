@@ -2386,14 +2386,16 @@ class CheckPermissionCallback extends Backend
 
         $act = Input::get('act');
         $id = Input::get('id');
+        $pid = Input::get('pid'); // Parent ID für Kopien
+        $mode = Input::get('mode');
 
         System::log(
             sprintf(
                 'Permission Check - act: %s, id: %s, pid: %s, mode: %s', 
                 $act,
                 $id,
-                Input::get('pid'),
-                Input::get('mode')
+                $pid,
+                $mode
             ),
             __METHOD__,
             TL_ERROR
@@ -2414,16 +2416,22 @@ class CheckPermissionCallback extends Backend
         // Prüfe ob es ein bestehender Eintrag ist
         $isExisting = false;
         if ($id && $act === 'edit') {
-            $result = $this->Database->prepare("SELECT tstamp, initial_save FROM tl_bllcase WHERE id=?")->execute($id);
-            if ($result->numRows) {
-                $record = $result->row();
-                // Ein Eintrag gilt als bestehend, wenn initial_save gesetzt ist
-                $isExisting = !empty($record['initial_save']);
+            // Bei einer Kopie oder einem neuen Eintrag nicht als bestehend markieren
+            if (!$pid && $mode !== 'copy') {
+                $result = $this->Database->prepare("SELECT initial_save FROM tl_bllcase WHERE id=?")->execute($id);
+                if ($result->numRows) {
+                    $record = $result->row();
+                    $isExisting = !empty($record['initial_save']);
+                }
             }
         }
 
         System::log(
-            sprintf('Entry check - ID: %s, isExisting: %s', $id, $isExisting ? 'true' : 'false'),
+            sprintf('Entry check - ID: %s, isExisting: %s, isCopy: %s', 
+                $id, 
+                $isExisting ? 'true' : 'false',
+                ($pid || $mode === 'copy') ? 'true' : 'false'
+            ),
             __METHOD__,
             TL_ERROR
         );
@@ -2455,8 +2463,22 @@ class CheckPermissionCallback extends Backend
             return;
         }
 
+        $act = Input::get('act');
         $id = Input::get('id');
-        if ($id) {
+        $pid = Input::get('pid');
+        $mode = Input::get('mode');
+
+        // Wenn es eine Kopie ist, setze initial_save zurück
+        if ($pid || $mode === 'copy') {
+            if ($dc->activeRecord && $dc->activeRecord->id) {
+                $this->Database->prepare("UPDATE tl_bllcase SET initial_save=NULL WHERE id=?")
+                              ->execute($dc->activeRecord->id);
+                return;
+            }
+        }
+
+        // Für bestehende Einträge
+        if ($id && !$pid && $mode !== 'copy') {
             $result = $this->Database->prepare("SELECT initial_save FROM tl_bllcase WHERE id=?")->execute($id);
             if ($result->numRows) {
                 $record = $result->row();
