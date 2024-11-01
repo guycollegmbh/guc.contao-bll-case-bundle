@@ -255,7 +255,7 @@ $GLOBALS['TL_DCA']['tl_bllcase'] = array
 			'sorting'         => false,
 			'inputType' 			=> 'text',
 			'eval'          	=> array('mandatory'=>false,'tl_class'=>'w50 wizard','rgxp' => 'date','datepicker' => $this->getDatePickerString()),
-			'sql'             => "varchar(255) NOT NULL default ''",
+			'sql'             => "int(10) unsigned NOT NULL default '0'",
 		),
 		'email_adresse'  => array
 		(
@@ -387,7 +387,7 @@ $GLOBALS['TL_DCA']['tl_bllcase'] = array
 			'sorting'         => false,
 			'inputType' 			=> 'text',
 			'eval'          	=> array('mandatory'=>false,'tl_class'=>'w50 wizard','rgxp' => 'date','datepicker' => $this->getDatePickerString()),
-			'sql'             => "varchar(255) NOT NULL default ''",
+			'sql'             => "int(10) unsigned NOT NULL default '0'",
 		),
 		'client_name'  => array
 		(
@@ -552,7 +552,7 @@ $GLOBALS['TL_DCA']['tl_bllcase'] = array
 			'sorting'         => false,
 			'inputType' 			=> 'text',
 			'eval'          	=> array('mandatory'=>false,'tl_class'=>'w50 wizard','rgxp' => 'date','datepicker' => $this->getDatePickerString()),
-			'sql'             => "varchar(255) NOT NULL default ''",
+			'sql'             => "int(10) unsigned NOT NULL default '0'",
 		),
 		'online_days'  => array
 		(
@@ -609,7 +609,7 @@ $GLOBALS['TL_DCA']['tl_bllcase'] = array
 			'sorting'         => false,
 			'inputType' 			=> 'text',
 			'eval'          	=> array('mandatory'=>false,'tl_class'=>'w50 wizard','rgxp' => 'date','datepicker' => $this->getDatePickerString()),
-			'sql'             => "varchar(255) NOT NULL default ''",
+			'sql'             => "int(10) unsigned NOT NULL default '0'",
 		),
 		'roll_off'  => array
 		(
@@ -632,7 +632,7 @@ $GLOBALS['TL_DCA']['tl_bllcase'] = array
 			'inputType' 			=> 'text',
 			'inputType' 			=> 'text',
 			'eval'          	=> array('mandatory'=>false,'tl_class'=>'w50 wizard','rgxp' => 'date','datepicker' => $this->getDatePickerString()),
-			'sql'             => "varchar(255) NOT NULL default ''",
+			'sql'             => "int(10) unsigned NOT NULL default '0'",
 		),
 		'send_sp'  => array
 		(
@@ -643,7 +643,7 @@ $GLOBALS['TL_DCA']['tl_bllcase'] = array
 			'sorting'         => false,
 			'inputType' 			=> 'text',
 			'eval'          	=> array('mandatory'=>false,'tl_class'=>'w50','rgxp' => 'date','readonly'=> true),
-			'sql'             => "varchar(255) NOT NULL default ''",
+			'sql'             => "int(10) unsigned NOT NULL default '0'",
 			'load_callback'	  => array
 			(
 				array('tl_bllcase_functions', 'generateReference_nr')
@@ -658,7 +658,7 @@ $GLOBALS['TL_DCA']['tl_bllcase'] = array
 			'sorting'         => false,
 			'inputType' 			=> 'text',
 			'eval'          	=> array('mandatory'=>false,'tl_class'=>'w50 wizard','rgxp' => 'date','datepicker' => $this->getDatePickerString()),
-			'sql'             => "varchar(255) NOT NULL default ''",
+			'sql'             => "int(10) unsigned NOT NULL default '0'",
 		),
 		'send_awa'  => array
 		(
@@ -669,7 +669,7 @@ $GLOBALS['TL_DCA']['tl_bllcase'] = array
 			'sorting'         => false,
 			'inputType' 			=> 'text',
 			'eval'          	=> array('mandatory'=>false,'tl_class'=>'w50 wizard','rgxp' => 'date','datepicker' => $this->getDatePickerString()),
-			'sql'             => "varchar(255) NOT NULL default ''",
+			'sql'             => "int(10) unsigned NOT NULL default '0'",
 		),
 		'awa_approval'  => array
 		(
@@ -702,7 +702,7 @@ $GLOBALS['TL_DCA']['tl_bllcase'] = array
 			'sorting'         => false,
 			'inputType' 			=> 'text',
 			'eval'          	=> array('mandatory'=>false,'tl_class'=>'w50 wizard','rgxp' => 'date','datepicker' => $this->getDatePickerString()),
-			'sql'             => "varchar(255) NOT NULL default ''",
+			'sql'             => "int(10) unsigned NOT NULL default '0'",
 		),
 		'relevant_approval_date'  => array
 		(
@@ -713,7 +713,7 @@ $GLOBALS['TL_DCA']['tl_bllcase'] = array
 			'sorting'         => false,
 			'inputType' 			=> 'text',
 			'eval'          	=> array('mandatory'=>false,'tl_class'=>'w50 wizard','rgxp' => 'date','datepicker' => $this->getDatePickerString()),
-			'sql'             => "varchar(255) NOT NULL default ''",
+			'sql'             => "int(10) unsigned NOT NULL default '0'",
 		),
 		'cancelled_rejected_date'  => array
 		(
@@ -724,7 +724,7 @@ $GLOBALS['TL_DCA']['tl_bllcase'] = array
 			'sorting'         => false,
 			'inputType' 			=> 'text',
 			'eval'          	=> array('mandatory'=>false,'tl_class'=>'w50 wizard','rgxp' => 'date','datepicker' => $this->getDatePickerString()),
-			'sql'             => "varchar(255) NOT NULL default ''",
+			'sql'             => "int(10) unsigned NOT NULL default '0'",
 		),
 		'accenture_actions'  => array
 		(
@@ -789,7 +789,7 @@ $GLOBALS['TL_DCA']['tl_bllcase'] = array
 			'sorting'         => false,
 			'inputType' 			=> 'text',
 			'eval'          	=> array('mandatory'=>false,'tl_class'=>'w50 wizard','rgxp' => 'date','datepicker' => $this->getDatePickerString()),
-			'sql'             => "varchar(255) NOT NULL default ''",
+			'sql'             => "int(10) unsigned NOT NULL default '0'",
 		),
 		'registered_switzerland'  => array
 		(
@@ -822,7 +822,7 @@ $GLOBALS['TL_DCA']['tl_bllcase'] = array
 			'sorting'         => false,
 			'inputType' 			=> 'text',
 			'eval'          	=> array('mandatory'=>false,'tl_class'=>'w50 wizard','rgxp' => 'date','datepicker' => $this->getDatePickerString()),
-			'sql'             => "varchar(255) NOT NULL default ''",
+			'sql'             => "int(10) unsigned NOT NULL default '0'",
 		),
 		'permit_valid_until'  => array
 		(
@@ -834,7 +834,7 @@ $GLOBALS['TL_DCA']['tl_bllcase'] = array
 			'flag'  			=> 6,
 			'inputType' 			=> 'text',
 			'eval'          	=> array('mandatory'=>false,'tl_class'=>'w50 wizard','rgxp' => 'date','datepicker' => $this->getDatePickerString()),
-			'sql'             => "varchar(255) NOT NULL default ''",
+			'sql'             => "int(10) unsigned NOT NULL default '0'",
 		),
 		'followup_date'  => array
 		(
@@ -845,7 +845,7 @@ $GLOBALS['TL_DCA']['tl_bllcase'] = array
 			'sorting'         => false,
 			'inputType' 			=> 'text',
 			'eval'          	=> array('mandatory'=>false,'tl_class'=>'w50 wizard','rgxp' => 'date','datepicker' => $this->getDatePickerString()),
-			'sql'             => "varchar(255) NOT NULL default ''",
+			'sql'             => "int(10) unsigned NOT NULL default '0'",
 		),
 		'invoice_month'  => array
 		(
@@ -856,7 +856,7 @@ $GLOBALS['TL_DCA']['tl_bllcase'] = array
 			'sorting'         => false,
 			'inputType' 			=> 'text',
 			'eval'          	=> array('mandatory'=>false,'tl_class'=>'w50 wizard','rgxp' => 'date','datepicker' => $this->getDatePickerString()),
-			'sql'             => "varchar(255) NOT NULL default ''",
+			'sql'             => "int(10) unsigned NOT NULL default '0'",
 		),
 		'comment_sla'  => array
 		(
@@ -2476,71 +2476,3 @@ class CheckPermissionCallback extends Backend
 $GLOBALS['TL_DCA']['tl_bllcase']['config']['onload_callback'][] = ['CheckPermissionCallback', 'checkPermission'];
 $GLOBALS['TL_DCA']['tl_bllcase']['config']['oncopy_callback'][] = ['CheckPermissionCallback', 'oncopy_callback'];
 $GLOBALS['TL_DCA']['tl_bllcase']['config']['onsubmit_callback'][] = ['CheckPermissionCallback', 'onsubmit_callback'];
-
-
-class DateHandlerCallback extends Backend
-{
-    public function __construct()
-    {
-        parent::__construct();
-    }
-
-    /**
-     * Konvertiert Timestamps in Datumsformat beim Laden
-     */
-    public function loadDate($value, DataContainer $dc)
-    {
-        if (empty($value)) {
-            return '';
-        }
-
-        // Wenn es bereits ein formatiertes Datum ist
-        if (preg_match('/^\d{4}-\d{2}-\d{2}$/', $value)) {
-            return $value;
-        }
-
-        // Konvertiere den Wert zu einem Integer, falls es ein Timestamp ist
-        $timestamp = is_numeric($value) ? intval($value) : strtotime($value);
-        
-        // Wenn die Konvertierung fehlschlägt, gib den Originalwert zurück
-        if ($timestamp === false) {
-            return $value;
-        }
-
-        return date('Y-m-d', $timestamp);
-    }
-
-    /**
-     * Konvertiert Datum in Timestamps beim Speichern
-     */
-    public function saveDate($value, DataContainer $dc)
-    {
-        if (empty($value)) {
-            return '';
-        }
-
-        // Wenn es bereits ein Timestamp ist
-        if (is_numeric($value)) {
-            return $value;
-        }
-
-        // Versuche das Datum zu parsen
-        $timestamp = strtotime($value);
-        
-        // Wenn die Konvertierung fehlschlägt, gib den Originalwert zurück
-        if ($timestamp === false) {
-            return $value;
-        }
-
-        return $timestamp;
-    }
-}
-
-
-// Registriere den DateHandler für alle Datumsfelder
-foreach ($GLOBALS['TL_DCA']['tl_bllcase']['fields'] as $fieldName => &$field) {
-    if (isset($field['eval']['rgxp']) && $field['eval']['rgxp'] === 'date') {
-        $field['load_callback'][] = array('DateHandlerCallback', 'loadDate');
-        $field['save_callback'][] = array('DateHandlerCallback', 'saveDate');
-    }
-}
