@@ -1834,7 +1834,7 @@ class tl_bllcase_notifications extends Backend
 
 			//Expected Start Date als Datum ausgeben
 			//$expectedstardate = date('Y-m-d', strtotime($dc->activeRecord->expected_star_date));
-			$expectedstardate = $dc->activeRecord->expected_star_date;
+			$expectedstardate = \Input::post('expected_star_date');
 
 
 			$test = $dc->activeRecord->location_canton;
