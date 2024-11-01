@@ -1833,7 +1833,6 @@ class tl_bllcase_notifications extends Backend
 			$timestamp = date('Y-m-d H:i:s', $RefNr);
 
 			//Expected Start Date als Datum ausgeben
-			//$expectedstardate = date('Y-m-d', strtotime($dc->activeRecord->expected_star_date));
 			$expectedstardate = \Input::post('expected_star_date');
 
 
