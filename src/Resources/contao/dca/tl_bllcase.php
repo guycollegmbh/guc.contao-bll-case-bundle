@@ -2388,17 +2388,6 @@ class CheckPermissionCallback extends Backend
         $id = Input::get('id');
         $mode = Input::get('mode');
 
-        System::log(
-            sprintf(
-                'Permission Check - act: %s, id: %s, mode: %s', 
-                $act,
-                $id,
-                $mode
-            ),
-            __METHOD__,
-            TL_ERROR
-        );
-
         // Grundeinstellungen
         $GLOBALS['TL_DCA']['tl_bllcase']['config'] = array_merge(
             $GLOBALS['TL_DCA']['tl_bllcase']['config'],
@@ -2431,10 +2420,8 @@ class CheckPermissionCallback extends Backend
                 // Nur bei bestehenden Einträgen readonly setzen
                 if ($isExisting) {
                     $field['eval']['readonly'] = true;
-                    System::log('Setting field ' . $fieldName . ' readonly', __METHOD__, TL_ERROR);
                 } else {
                     $field['eval']['readonly'] = false;
-                    System::log('Setting field ' . $fieldName . ' editable', __METHOD__, TL_ERROR);
                 }
                 unset($field['eval']['disabled']);
             }
@@ -2449,12 +2436,6 @@ class CheckPermissionCallback extends Backend
         // Setze initial_save auf 0 für den neuen (kopierten) Datensatz
         $this->Database->prepare("UPDATE tl_bllcase SET initial_save=0 WHERE id=?")
                       ->execute($insertId);
-                      
-        System::log(
-            sprintf('Reset initial_save for copied record ID: %s', $insertId),
-            __METHOD__,
-            TL_ERROR
-        );
     }
 
     public function onsubmit_callback(DataContainer $dc)
