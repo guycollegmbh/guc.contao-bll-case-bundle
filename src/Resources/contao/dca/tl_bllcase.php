@@ -2363,27 +2363,37 @@ class tl_bllcase_getOldFilePaths extends Backend
 
 class CheckPermissionCallback extends Backend
 {
-	public function __construct()
-	{
-		parent::__construct();
-		$this->import('Contao\BackendUser', 'User');
-	}
 
-    public function checkPermission($row, $href, $label, $title, $icon, $attributes)
+    // ID der eingeschränkten Benutzergruppe
+    const RESTRICTED_GROUP_ID = 5; // Hier Ihre Gruppen-ID einsetzen
+    
+    public function checkPermission()
     {
+        $this->import('BackendUser', 'User');
         
-        // Prüfen Sie hier die Benutzergruppe
-        if (in_array('BLL :: User', $this->User->groups)) {
-            return '';  // Button nicht anzeigen
+        // Wenn der Benutzer zur eingeschränkten Gruppe gehört
+        if (in_array(self::RESTRICTED_GROUP_ID, array_map('intval', $this->User->groups)))
+        {
+            $GLOBALS['TL_DCA']['tl_example']['config']['closed'] = true;
+            $GLOBALS['TL_DCA']['tl_example']['config']['notEditable'] = true;
+        }
+    }
+    
+    public function editButton($row, $href, $label, $title, $icon, $attributes)
+    {
+        $this->import('BackendUser', 'User');
+        
+        // Wenn der Benutzer zur eingeschränkten Gruppe gehört
+        if (in_array(self::RESTRICTED_GROUP_ID, array_map('intval', $this->User->groups)))
+        {
+            return '';
         }
         
-        // Standardmäßig Button anzeigen
-        return sprintf(
-            '<a href="%s" title="%s"%s>%s</a> ',
-            \Contao\Backend::addToUrl($href . '&amp;id=' . $row['id']),
-            \Contao\StringUtil::specialchars($title),
+        return sprintf('<a href="%s" title="%s"%s>%s</a> ',
+            $this->addToUrl($href.'&amp;id='.$row['id']),
+            specialchars($title),
             $attributes,
-            \Contao\Image::getHtml($icon, $label)
+            $this->generateImage($icon, $label)
         );
     }
 }
