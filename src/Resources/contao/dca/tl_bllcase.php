@@ -2462,6 +2462,7 @@ class CheckPermissionCallback extends Backend
                 }
             }
         }
+	}
 }
 
 
