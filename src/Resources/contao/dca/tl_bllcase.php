@@ -2406,7 +2406,8 @@ class CheckPermissionCallback extends Backend
             $result = $this->Database->prepare("SELECT initial_save FROM tl_bllcase WHERE id=?")->execute($id);
             if ($result->numRows) {
                 $record = $result->row();
-                $isExisting = !empty($record['initial_save']) && $record['initial_save'] > 0;
+                // Stelle sicher, dass initial_save als Integer verglichen wird
+                $isExisting = !empty($record['initial_save']) && intval($record['initial_save']) > 0;
             }
         }
 
@@ -2433,6 +2434,9 @@ class CheckPermissionCallback extends Backend
      */
     public function oncopy_callback($insertId, $dc)
     {
+        // Stelle sicher, dass insertId ein Integer ist
+        $insertId = intval($insertId);
+        
         // Setze initial_save auf 0 für den neuen (kopierten) Datensatz
         $this->Database->prepare("UPDATE tl_bllcase SET initial_save=0 WHERE id=?")
                       ->execute($insertId);
@@ -2444,21 +2448,28 @@ class CheckPermissionCallback extends Backend
             return;
         }
 
-        $act = Input::get('act');
         $id = Input::get('id');
         
-        // Prüfe auf bestehenden Eintrag
+        // Stelle sicher, dass id ein Integer ist
         if ($id) {
-            $result = $this->Database->prepare("SELECT initial_save FROM tl_bllcase WHERE id=?")->execute($id);
+            $id = intval($id);
+            
+            $result = $this->Database->prepare("SELECT initial_save FROM tl_bllcase WHERE id=?")
+                                   ->execute($id);
+            
             if ($result->numRows) {
                 $record = $result->row();
-                if (!empty($record['initial_save']) && $record['initial_save'] > 0) {
+                // Stelle sicher, dass initial_save als Integer verglichen wird
+                if (!empty($record['initial_save']) && intval($record['initial_save']) > 0) {
                     throw new Exception('Sie haben keine Berechtigung, bestehende Einträge zu bearbeiten.');
                 }
             }
+            
             // Setze initial_save nach dem ersten Speichern
+            // Stelle sicher, dass time() als Integer übergeben wird
+            $currentTime = intval(time());
             $this->Database->prepare("UPDATE tl_bllcase SET initial_save=? WHERE id=?")
-                          ->execute(time(), $id);
+                          ->execute($currentTime, $id);
         }
     }
 }
