@@ -17,12 +17,13 @@ $GLOBALS['TL_DCA']['tl_bllcase'] = array
 		'enableVersioning' => true,
 
 		'onload_callback' => array(
-            array('CheckPermissionCallback', 'checkPermission'),
+			array('CheckPermissionCallback', 'checkPermission'),
+           //array('CheckPermissionCallback', 'checkPermission'),
 			array('tl_bllcase_functions', 'mkdirectory')
         ),
-        'ondelete_callback' => array(
-            array('CheckPermissionCallback', 'checkDeletePermission')
-		),
+        //'ondelete_callback' => array(
+            //array('CheckPermissionCallback', 'checkDeletePermission')
+		//),
 		'onsubmit_callback' => array(
             array('CheckPermissionCallback', 'onsubmit_callback')
 		),
@@ -2379,115 +2380,63 @@ class CheckPermissionCallback extends Backend
     // ID der eingeschränkten Benutzergruppe
 	const RESTRICTED_GROUP_ID = 5; // Hier Ihre Gruppen-ID einsetzen
     
+	public function __construct()
+    {
+        parent::__construct();
+        $this->import('BackendUser', 'User');
+    }
+
     public function checkPermission()
     {
-        $this->import('BackendUser', 'User');
+        // Prüfe ob der Benutzer zur eingeschränkten Gruppe gehört
+        if (!in_array(self::RESTRICTED_GROUP_ID, array_map('intval', $this->User->groups))) {
+            return; // Wenn nicht in der eingeschränkten Gruppe, keine Einschränkungen
+        }
+
+        $act = Input::get('act');
         
-        if (in_array(self::RESTRICTED_GROUP_ID, array_map('intval', $this->User->groups)))
+        // Bei bestehenden Einträgen im Edit-Modus
+        if ($act === 'edit')
         {
-            // Nur bei bestehenden Datensätzen im Edit-Modus
-            // Prüfe ob es sich um einen bestehenden Eintrag handelt (nicht neu und nicht kopiert)
-            if (Input::get('act') == 'edit' 
-                && Input::get('id') 
-                && !Input::get('pid') // kein Parent ID = kein Kopiervorgang
-                && !Input::get('mode') // kein Modus = kein "create" Vorgang
-            ) {
-                // Alle Felder durchgehen und readonly/disabled setzen
-                foreach ($GLOBALS['TL_DCA']['tl_bllcase']['fields'] as $fieldName => &$fieldConfig)
-                {
-                    // Stelle sicher, dass 'eval' ein Array ist
-                    if (!isset($fieldConfig['eval']) || !is_array($fieldConfig['eval'])) {
-                        $fieldConfig['eval'] = [];
-                    }
-                    
-                    // Setze readonly und disabled direkt in der eval-Konfiguration
-                    $fieldConfig['eval']['readonly'] = true;
-                    $fieldConfig['eval']['disabled'] = true;
+            $currentId = Input::get('id');
+            if ($currentId && !Input::get('pid')) // Bestehender Eintrag (keine Kopie)
+            {
+                $this->makeFieldsReadonly();
+            }
+        }
+        
+        // Grundlegende Einschränkungen
+        $GLOBALS['TL_DCA']['tl_bllcase']['config']['notDeletable'] = true;
+        $GLOBALS['TL_DCA']['tl_bllcase']['config']['notCopyable'] = false;
+        $GLOBALS['TL_DCA']['tl_bllcase']['config']['notSortable'] = true;
+    }
+
+    protected function makeFieldsReadonly()
+    {
+        if (isset($GLOBALS['TL_DCA']['tl_bllcase']['fields']) && is_array($GLOBALS['TL_DCA']['tl_bllcase']['fields']))
+        {
+            foreach ($GLOBALS['TL_DCA']['tl_bllcase']['fields'] as $fieldName => &$fieldConfig)
+            {
+                if (!isset($fieldConfig['eval'])) {
+                    $fieldConfig['eval'] = [];
                 }
                 
-                // Speichern-Button ausblenden
-                $GLOBALS['TL_DCA']['tl_bllcase']['config']['hideSubmit'] = true;
+                $fieldConfig['eval']['readonly'] = true;
             }
-            
-            // Grundlegende Einschränkungen
-            $GLOBALS['TL_DCA']['tl_bllcase']['config']['notDeletable'] = true;
-            $GLOBALS['TL_DCA']['tl_bllcase']['config']['notCopyable'] = false; // Kopieren erlaubt
-            $GLOBALS['TL_DCA']['tl_bllcase']['config']['notSortable'] = true;
         }
     }
 
     public function onsubmit_callback(DataContainer $dc)
     {
-        $this->import('BackendUser', 'User');
-        
         // Prüfe ob der Benutzer zur eingeschränkten Gruppe gehört
-        if (in_array(self::RESTRICTED_GROUP_ID, array_map('intval', $this->User->groups)))
-        {
-            // Erlaube das Speichern nur bei neuen Einträgen oder Kopien
-            if ($dc->activeRecord && $dc->activeRecord->id 
-                && !Input::get('pid') // kein Parent ID = kein Kopiervorgang
-                && !Input::get('mode') // kein Modus = kein "create" Vorgang
-            ) {
-                throw new Exception('Sie haben keine Berechtigung, bestehende Einträge zu bearbeiten.');
-            }
+        if (!in_array(self::RESTRICTED_GROUP_ID, array_map('intval', $this->User->groups))) {
+            return;
         }
-    }
 
-    public function editButton($row, $href, $label, $title, $icon, $attributes)
-    {
-        $this->import('BackendUser', 'User');
-        
-        if (in_array(self::RESTRICTED_GROUP_ID, array_map('intval', $this->User->groups)))
+        $currentId = Input::get('id');
+        if ($currentId && !Input::get('pid') && $dc->activeRecord && $dc->activeRecord->id) 
         {
-            // Wenn es ein bestehender Eintrag ist, zeige den View-Button
-            if ($row['id'])
-            {
-                return sprintf('<a href="%s" title="%s"%s>%s</a> ',
-                    $this->addToUrl('act=edit&amp;id='.$row['id']),
-                    specialchars($title),
-                    $attributes,
-                    $this->generateImage($icon, $label)
-                );
-            }
-        }
-        
-        // Standardmäßig Edit-Button anzeigen
-        return sprintf('<a href="%s" title="%s"%s>%s</a> ',
-            $this->addToUrl($href.'&amp;id='.$row['id']),
-            specialchars($title),
-            $attributes,
-            $this->generateImage($icon, $label)
-        );
-    }
-
-    public function deleteButton($row, $href, $label, $title, $icon, $attributes)
-    {
-        $this->import('BackendUser', 'User');
-        
-        if (in_array(self::RESTRICTED_GROUP_ID, array_map('intval', $this->User->groups)))
-        {
-            return '';
-        }
-        
-        return sprintf('<a href="%s" title="%s"%s>%s</a> ',
-            $this->addToUrl($href.'&amp;id='.$row['id']),
-            specialchars($title),
-            $attributes,
-            $this->generateImage($icon, $label)
-        );
-    }
-
-    public function checkDeletePermission($dc)
-    {
-        $this->import('BackendUser', 'User');
-        
-        if (in_array(self::RESTRICTED_GROUP_ID, array_map('intval', $this->User->groups)))
-        {
-            $this->log('Unauthorized attempt to delete record ID ' . Input::get('id'), 
-                      __METHOD__, 
-                      TL_ERROR);
-            
-            $this->redirect('contao/main.php?act=error');
+            throw new Exception('Sie haben keine Berechtigung, bestehende Einträge zu bearbeiten.');
         }
     }
 }
