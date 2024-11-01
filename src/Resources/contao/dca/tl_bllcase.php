@@ -2381,15 +2381,17 @@ class CheckPermissionCallback extends Backend
         }
 
         $act = Input::get('act');
+        $id = Input::get('id');
         
         // Debug
         System::log(
             sprintf(
-                'Permission Check - act: %s, id: %s, pid: %s, mode: %s', 
+                'Permission Check - act: %s, id: %s, pid: %s, mode: %s, session: %s', 
                 $act,
-                Input::get('id'),
+                $id,
                 Input::get('pid'),
-                Input::get('mode')
+                Input::get('mode'),
+                Session::getInstance()->get('tl_bllcase_edit_mode')
             ),
             __METHOD__,
             TL_ERROR
@@ -2407,39 +2409,40 @@ class CheckPermissionCallback extends Backend
             ]
         );
 
-        // Entferne alle bestehenden Einschränkungen von den Feldern
+        // Setze den Edit-Modus in der Session
+        if ($act === 'create' || ($act === 'edit' && Input::get('pid'))) {
+            Session::getInstance()->set('tl_bllcase_edit_mode', 'create');
+        } elseif ($act === 'edit' && $id) {
+            Session::getInstance()->set('tl_bllcase_edit_mode', 'edit');
+        }
+
+        $editMode = Session::getInstance()->get('tl_bllcase_edit_mode');
+        System::log('Current edit mode: ' . $editMode, __METHOD__, TL_ERROR);
+
+        // Setze Feldberechtigungen basierend auf dem Session-Status
         if (is_array($GLOBALS['TL_DCA']['tl_bllcase']['fields'])) {
             foreach ($GLOBALS['TL_DCA']['tl_bllcase']['fields'] as $fieldName => &$field) {
                 if (!isset($field['eval'])) {
                     $field['eval'] = [];
                 }
-                $field['eval']['readonly'] = false;
-                $field['eval']['disabled'] = false;
-                
-                // Entferne möglicherweise störende Callbacks
-                unset($field['load_callback']);
-                unset($field['save_callback']);
+
+                if ($editMode === 'edit') {
+                    // Bestehender Eintrag
+                    $field['eval']['readonly'] = true;
+                    $field['eval']['disabled'] = true;
+                    System::log('Setting field ' . $fieldName . ' readonly', __METHOD__, TL_ERROR);
+                } else {
+                    // Neuer oder kopierter Eintrag
+                    $field['eval']['readonly'] = false;
+                    $field['eval']['disabled'] = false;
+                    System::log('Setting field ' . $fieldName . ' editable', __METHOD__, TL_ERROR);
+                }
             }
         }
 
-        // Setze Einschränkungen nur für bestehende Einträge im Edit-Modus
-        if ($act === 'edit' && Input::get('id') && !Input::get('pid')) {
-            foreach ($GLOBALS['TL_DCA']['tl_bllcase']['fields'] as $fieldName => &$field) {
-                $field['eval']['readonly'] = true;
-                $field['eval']['disabled'] = true;
-            }
-            
-            System::log(
-                'Setting fields readonly for existing entry',
-                __METHOD__,
-                TL_ERROR
-            );
-        } else {
-            System::log(
-                'Allowing edit for new/copied entry',
-                __METHOD__,
-                TL_ERROR
-            );
+        // Wenn wir den Eintrag speichern, lösche den Session-Status
+        if ($act === 'save') {
+            Session::getInstance()->remove('tl_bllcase_edit_mode');
         }
     }
 
@@ -2449,10 +2452,8 @@ class CheckPermissionCallback extends Backend
             return;
         }
 
-        $act = Input::get('act');
-        
-        // Verhindere das Speichern nur bei bestehenden Einträgen im Edit-Modus
-        if ($act === 'edit' && Input::get('id') && !Input::get('pid')) {
+        // Prüfe den Session-Status
+        if (Session::getInstance()->get('tl_bllcase_edit_mode') === 'edit') {
             throw new Exception('Sie haben keine Berechtigung, bestehende Einträge zu bearbeiten.');
         }
     }
