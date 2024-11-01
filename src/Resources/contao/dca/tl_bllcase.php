@@ -107,6 +107,10 @@ $GLOBALS['TL_DCA']['tl_bllcase'] = array
 		(
 			'sql' => "int(10) unsigned NOT NULL default '0'"
 		),
+		'initial_save' => array
+		(
+			'sql' => "int(10) unsigned NOT NULL default '0'"
+		), 
 		'reference_nr'  => array
 		(
 			'label'     	  => $GLOBALS['TL_LANG']['tl_bllcase']['reference_nr'],
@@ -2410,11 +2414,11 @@ class CheckPermissionCallback extends Backend
         // Prüfe ob es ein bestehender Eintrag ist
         $isExisting = false;
         if ($id && $act === 'edit') {
-            $result = $this->Database->prepare("SELECT tstamp FROM tl_bllcase WHERE id=?")->execute($id);
+            $result = $this->Database->prepare("SELECT tstamp, initial_save FROM tl_bllcase WHERE id=?")->execute($id);
             if ($result->numRows) {
                 $record = $result->row();
-                // Wenn der Eintrag älter als 5 Minuten ist, gilt er als bestehend
-                $isExisting = ($record['tstamp'] && (time() - $record['tstamp']) > 300);
+                // Ein Eintrag gilt als bestehend, wenn initial_save gesetzt ist
+                $isExisting = !empty($record['initial_save']);
             }
         }
 
@@ -2453,16 +2457,18 @@ class CheckPermissionCallback extends Backend
 
         $id = Input::get('id');
         if ($id) {
-            $result = $this->Database->prepare("SELECT tstamp FROM tl_bllcase WHERE id=?")->execute($id);
+            $result = $this->Database->prepare("SELECT initial_save FROM tl_bllcase WHERE id=?")->execute($id);
             if ($result->numRows) {
                 $record = $result->row();
-                // Wenn der Eintrag älter als 5 Minuten ist, Bearbeitung verhindern
-                if ($record['tstamp'] && (time() - $record['tstamp']) > 300) {
+                if (!empty($record['initial_save'])) {
                     throw new Exception('Sie haben keine Berechtigung, bestehende Einträge zu bearbeiten.');
                 }
             }
+            // Setze initial_save nach dem ersten Speichern
+            $this->Database->prepare("UPDATE tl_bllcase SET initial_save=? WHERE id=?")
+                          ->execute(time(), $id);
         }
-	}
+    }
 }
 
 
