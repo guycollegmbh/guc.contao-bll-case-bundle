@@ -15,16 +15,9 @@ $GLOBALS['TL_DCA']['tl_bllcase'] = array
 	(
 		'dataContainer'    => 'Table',
 		'enableVersioning' => true,
-
 		'onload_callback' => array(
-			//array('CheckPermissionCallback', 'checkPermission'),
 			array('tl_bllcase_functions', 'mkdirectory')
         ),
-		//'onsubmit_callback' => array(
-            //array('CheckPermissionCallback', 'onsubmit_callback')
-		//),
-		//'onload_callback' => array(array('tl_bllcase_functions', 'mkdirectory')),
-		//'onsubmit_callback' => array(array('tl_bllcase_notifications', 'newCase')),
 		'sql'              => array
 		(
 			'keys' => array
@@ -66,7 +59,6 @@ $GLOBALS['TL_DCA']['tl_bllcase'] = array
 				'label' => $GLOBALS['TL_LANG']['tl_bllcase']['edit'],
 				'href'  => 'act=edit',
 				'icon'  => 'edit.gif',
-				//'button_callback' => array('CheckPermissionCallback', 'editButton')
 			),
 			'copy' => array
 			(
@@ -79,7 +71,6 @@ $GLOBALS['TL_DCA']['tl_bllcase'] = array
 				'href'       => 'act=delete',
 				'icon'       => 'delete.gif',
 				'attributes' => 'onclick="if(!confirm(\'' . $GLOBALS['TL_LANG']['MSC']['deleteConfirm'] . '\'))return false;Backend.getScrollOffset()"',
-				//'button_callback' => array('CheckPermissionCallback', 'deleteButton')
 			),
 			'show'   => array
 			(
