@@ -2386,8 +2386,12 @@ class CheckPermissionCallback extends Backend
         if (in_array(self::RESTRICTED_GROUP_ID, array_map('intval', $this->User->groups)))
         {
             // Nur bei bestehenden Datensätzen im Edit-Modus
-            if (Input::get('act') == 'edit' && Input::get('id'))
-            {
+            // Prüfe ob es sich um einen bestehenden Eintrag handelt (nicht neu und nicht kopiert)
+            if (Input::get('act') == 'edit' 
+                && Input::get('id') 
+                && !Input::get('pid') // kein Parent ID = kein Kopiervorgang
+                && !Input::get('mode') // kein Modus = kein "create" Vorgang
+            ) {
                 // Alle Felder durchgehen und readonly/disabled setzen
                 foreach ($GLOBALS['TL_DCA']['tl_bllcase']['fields'] as $fieldName => &$fieldConfig)
                 {
@@ -2414,10 +2418,18 @@ class CheckPermissionCallback extends Backend
 
     public function onsubmit_callback(DataContainer $dc)
     {
-        // Verhindere das Speichern für eingeschränkte Benutzer
+        $this->import('BackendUser', 'User');
+        
+        // Prüfe ob der Benutzer zur eingeschränkten Gruppe gehört
         if (in_array(self::RESTRICTED_GROUP_ID, array_map('intval', $this->User->groups)))
         {
-            throw new Exception('Sie haben keine Berechtigung, diese Änderungen zu speichern.');
+            // Erlaube das Speichern nur bei neuen Einträgen oder Kopien
+            if ($dc->activeRecord && $dc->activeRecord->id 
+                && !Input::get('pid') // kein Parent ID = kein Kopiervorgang
+                && !Input::get('mode') // kein Modus = kein "create" Vorgang
+            ) {
+                throw new Exception('Sie haben keine Berechtigung, bestehende Einträge zu bearbeiten.');
+            }
         }
     }
 
