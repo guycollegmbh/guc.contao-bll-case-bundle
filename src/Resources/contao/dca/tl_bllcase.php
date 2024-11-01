@@ -1829,7 +1829,9 @@ class tl_bllcase_notifications extends Backend
 		if (!$dc->activeRecord->tstamp)
 		{
 			//Referenznummer
-			$RefNr = \Input::post('reference_nr');
+			$RefNr = is_numeric(\Input::post('reference_nr')) 
+			? (int)\Input::post('reference_nr') 
+			: time();
 			//Referenznummer als Datum ausgeben
 			$timestamp = date('Y-m-d H:i:s', $RefNr);
 			//Expected Start Date als Datum ausgeben
