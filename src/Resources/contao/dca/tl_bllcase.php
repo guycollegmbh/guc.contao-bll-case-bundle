@@ -2397,7 +2397,7 @@ $GLOBALS['TL_DCA']['tl_content']['palettes']['default'] = '{type_legend},type;';
 // Felder schreibgeschützt machen
 foreach ($GLOBALS['TL_DCA']['tl_content']['fields'] as $fieldName => &$fieldConfig) {
     $user = \BackendUser::getInstance();
-    if (in_array('IHRE_GRUPPEN_ID', $user->groups)) {
+    if (in_array('5', $user->groups)) {
         $fieldConfig['eval']['readonly'] = true;
     }
 }
