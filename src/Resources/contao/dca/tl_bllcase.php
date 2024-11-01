@@ -2376,8 +2376,7 @@ class CheckPermissionCallback extends Backend
     // ID der eingeschränkten Benutzergruppe
 	const RESTRICTED_GROUP_ID = 5; // Hier Ihre Gruppen-ID einsetzen
     
-	
-    public function __construct()
+	public function __construct()
     {
         parent::__construct();
         $this->import('BackendUser', 'User');
@@ -2408,11 +2407,6 @@ class CheckPermissionCallback extends Backend
         if ($act === 'edit' && Input::get('id') && !Input::get('pid')) {
             if (is_array($GLOBALS['TL_DCA']['tl_bllcase']['fields'])) {
                 foreach ($GLOBALS['TL_DCA']['tl_bllcase']['fields'] as $fieldName => &$field) {
-                    // Speichere originalen Feldtyp
-                    $field['originalType'] = $field['inputType'];
-                    // Verwende text als Eingabetyp
-                    $field['inputType'] = 'text';
-                    // Setze readonly
                     if (!isset($field['eval'])) {
                         $field['eval'] = [];
                     }
@@ -2421,15 +2415,40 @@ class CheckPermissionCallback extends Backend
                 }
             }
         } else {
-            // Bei neuen oder kopierten Einträgen: Entferne alle Einschränkungen
+            // Explizit alle Einschränkungen für neue/kopierte Einträge entfernen
             if (is_array($GLOBALS['TL_DCA']['tl_bllcase']['fields'])) {
-                foreach ($GLOBALS['TL_DCA']['tl_bllcase']['fields'] as &$field) {
-                    if (isset($field['eval'])) {
-                        unset($field['eval']['readonly']);
-                        unset($field['eval']['disabled']);
+                foreach ($GLOBALS['TL_DCA']['tl_bllcase']['fields'] as $fieldName => &$field) {
+                    // Stelle sicher, dass eval existiert
+                    if (!isset($field['eval'])) {
+                        $field['eval'] = [];
+                    }
+                    // Explizit auf false setzen statt unset
+                    $field['eval']['readonly'] = false;
+                    $field['eval']['disabled'] = false;
+                    
+                    // Stelle sicher, dass save_callback existiert
+                    if (!isset($field['save_callback']) || !is_array($field['save_callback'])) {
+                        $field['save_callback'] = [];
                     }
                 }
             }
+        }
+
+        // Debug-Ausgabe für einen bestimmten Feldnamen (z.B. das erste Feld)
+        if ($firstField = array_key_first($GLOBALS['TL_DCA']['tl_bllcase']['fields'])) {
+            System::log(
+                sprintf(
+                    'Field %s settings - readonly: %s, disabled: %s, act: %s, id: %s, pid: %s', 
+                    $firstField,
+                    $GLOBALS['TL_DCA']['tl_bllcase']['fields'][$firstField]['eval']['readonly'] ? 'true' : 'false',
+                    $GLOBALS['TL_DCA']['tl_bllcase']['fields'][$firstField]['eval']['disabled'] ? 'true' : 'false',
+                    $act,
+                    Input::get('id'),
+                    Input::get('pid')
+                ),
+                __METHOD__,
+                TL_ERROR
+            );
         }
     }
 
@@ -2447,3 +2466,18 @@ class CheckPermissionCallback extends Backend
         }
     }
 }
+
+
+// Entferne zuerst mögliche bestehende Registrierungen unseres Callbacks
+if (isset($GLOBALS['TL_DCA']['tl_bllcase']['config']['onload_callback']) && is_array($GLOBALS['TL_DCA']['tl_bllcase']['config']['onload_callback'])) {
+    $GLOBALS['TL_DCA']['tl_bllcase']['config']['onload_callback'] = array_filter(
+        $GLOBALS['TL_DCA']['tl_bllcase']['config']['onload_callback'],
+        function($callback) {
+            return $callback[0] !== 'CheckPermissionCallback' || $callback[1] !== 'checkPermission';
+        }
+    );
+}
+
+// Füge unseren Callback als letztes hinzu
+$GLOBALS['TL_DCA']['tl_bllcase']['config']['onload_callback'][] = array('CheckPermissionCallback', 'checkPermission');
+$GLOBALS['TL_DCA']['tl_bllcase']['config']['onsubmit_callback'][] = array('CheckPermissionCallback', 'onsubmit_callback');
