@@ -2382,16 +2382,14 @@ class CheckPermissionCallback extends Backend
 
         $act = Input::get('act');
         $id = Input::get('id');
-        $pid = Input::get('pid');
-        $mode = Input::get('mode');
 
         System::log(
             sprintf(
                 'Permission Check - act: %s, id: %s, pid: %s, mode: %s', 
                 $act,
                 $id,
-                $pid,
-                $mode
+                Input::get('pid'),
+                Input::get('mode')
             ),
             __METHOD__,
             TL_ERROR
@@ -2409,11 +2407,19 @@ class CheckPermissionCallback extends Backend
             ]
         );
 
-        // Prüfe ob es ein neuer oder kopierter Eintrag ist
-        $isNewOrCopy = ($act === 'create' || $mode === 'copy' || $pid);
-        
+        // Prüfe ob es ein bestehender Eintrag ist
+        $isExisting = false;
+        if ($id && $act === 'edit') {
+            $result = $this->Database->prepare("SELECT tstamp FROM tl_bllcase WHERE id=?")->execute($id);
+            if ($result->numRows) {
+                $record = $result->row();
+                // Wenn der Eintrag älter als 5 Minuten ist, gilt er als bestehend
+                $isExisting = ($record['tstamp'] && (time() - $record['tstamp']) > 300);
+            }
+        }
+
         System::log(
-            sprintf('Entry check - ID: %s, isNewOrCopy: %s', $id, $isNewOrCopy ? 'true' : 'false'),
+            sprintf('Entry check - ID: %s, isExisting: %s', $id, $isExisting ? 'true' : 'false'),
             __METHOD__,
             TL_ERROR
         );
@@ -2425,14 +2431,15 @@ class CheckPermissionCallback extends Backend
                     $field['eval'] = [];
                 }
 
-                // Nur bei neuen/kopierten Einträgen editierbar
-                if ($isNewOrCopy) {
-                    $field['eval']['readonly'] = false;
-                    System::log('Setting field ' . $fieldName . ' editable', __METHOD__, TL_ERROR);
-                } else {
+                // Nur bei bestehenden Einträgen readonly setzen
+                if ($isExisting) {
                     $field['eval']['readonly'] = true;
                     System::log('Setting field ' . $fieldName . ' readonly', __METHOD__, TL_ERROR);
+                } else {
+                    $field['eval']['readonly'] = false;
+                    System::log('Setting field ' . $fieldName . ' editable', __METHOD__, TL_ERROR);
                 }
+                // Entferne disabled, da es Probleme verursachen könnte
                 unset($field['eval']['disabled']);
             }
         }
@@ -2444,45 +2451,18 @@ class CheckPermissionCallback extends Backend
             return;
         }
 
-        $act = Input::get('act');
         $id = Input::get('id');
-        $pid = Input::get('pid');
-        $mode = Input::get('mode');
-
-        // Erlaube Speichern nur bei ganz neuen oder kopierten Einträgen
-        $isNewOrCopy = ($act === 'create' || $mode === 'copy' || $pid);
-        
-        if (!$isNewOrCopy) {
-            throw new Exception('Sie haben keine Berechtigung, bestehende Einträge zu bearbeiten.');
+        if ($id) {
+            $result = $this->Database->prepare("SELECT tstamp FROM tl_bllcase WHERE id=?")->execute($id);
+            if ($result->numRows) {
+                $record = $result->row();
+                // Wenn der Eintrag älter als 5 Minuten ist, Bearbeitung verhindern
+                if ($record['tstamp'] && (time() - $record['tstamp']) > 300) {
+                    throw new Exception('Sie haben keine Berechtigung, bestehende Einträge zu bearbeiten.');
+                }
+            }
         }
-    }
-
-    /**
-     * Hook für die Backend-Navigation
-     */
-    public function modifyDcaList($dc)
-    {
-        if (!in_array(self::RESTRICTED_GROUP_ID, array_map('intval', $this->User->groups))) {
-            return;
-        }
-
-        // Editier-Button für die Listenansicht anpassen
-        $GLOBALS['TL_DCA']['tl_bllcase']['list']['operations']['edit']['button_callback'] = array($this, 'editButtonCallback');
-    }
-
-    public function editButtonCallback($row, $href, $label, $title, $icon, $attributes)
-    {
-        $pid = Input::get('pid');
-        $mode = Input::get('mode');
-        
-        // Bei bestehenden Einträgen: Editier-Button entfernen oder als "Anzeigen" darstellen
-        return sprintf('<a href="%s" title="%s"%s>%s</a> ',
-            $this->addToUrl($href.'&amp;id='.$row['id']),
-            specialchars($title),
-            $attributes,
-            $this->generateImage($icon, $label)
-        );
-    }
+	}
 }
 
 
@@ -2496,6 +2476,3 @@ $GLOBALS['TL_DCA']['tl_bllcase']['config']['onsubmit_callback'] = array_merge(
     (array) ($GLOBALS['TL_DCA']['tl_bllcase']['config']['onsubmit_callback'] ?? []),
     [['CheckPermissionCallback', 'onsubmit_callback']]
 );
-
-// Modifizierung der Listenansicht
-$GLOBALS['TL_DCA']['tl_bllcase']['list']['operations']['edit']['button_callback'] = array('CheckPermissionCallback', 'editButtonCallback');
