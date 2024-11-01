@@ -2374,88 +2374,135 @@ class CheckPermissionCallback extends Backend
 {
 
     // ID der eingeschränkten Benutzergruppe
-	const RESTRICTED_GROUP_ID = 5; // Hier Ihre Gruppen-ID einsetzen
+	const RESTRICTED_GROUP_ID = 5;
     
+    /**
+     * Main permission check that runs when loading the form
+     */
     public function checkPermission()
     {
         $this->import('BackendUser', 'User');
         
-        if (in_array(self::RESTRICTED_GROUP_ID, array_map('intval', $this->User->groups)))
-        {
-            // Nur bei bestehenden Datensätzen im Edit-Modus
-            if (Input::get('act') == 'edit' && Input::get('id'))
-            {
-                foreach ($GLOBALS['TL_DCA']['tl_bllcase']['fields'] as $fieldName => $fieldConfig)
-                {
-                    $GLOBALS['TL_DCA']['tl_bllcase']['fields'][$fieldName]['eval']['readonly'] = true;
-                    $GLOBALS['TL_DCA']['tl_bllcase']['fields'][$fieldName]['eval']['disabled'] = true;
-                }
-                
-                // Speichern-Button entfernen
-                $GLOBALS['TL_DCA']['tl_example']['config']['hideSubmit'] = true;
+        // Nur fortfahren wenn der Benutzer in der eingeschränkten Gruppe ist
+        if ($this->isUserRestricted()) {
+            $act = Input::get('act');
+            
+            // Berechtigungen nur bei bestehenden Einträgen (edit) einschränken
+            if ($act == 'edit' && Input::get('id')) {
+                $this->applyReadOnlyRestrictions();
+            }
+            // Bei neuen Einträgen (new) keine Einschränkungen
+            elseif ($act == 'new') {
+                // Keine Einschränkungen anwenden
             }
             
-            // Grundlegende Einschränkungen
-            $GLOBALS['TL_DCA']['tl_bllcase']['config']['notDeletable'] = true;
-            $GLOBALS['TL_DCA']['tl_bllcase']['config']['notCopyable'] = true;
-            $GLOBALS['TL_DCA']['tl_bllcase']['config']['notSortable'] = true;
+            // Globale Einschränkungen immer anwenden
+            $this->applyGlobalRestrictions();
         }
     }
-
-    public function editButton($row, $href, $label, $title, $icon, $attributes)
+    
+    /**
+     * Helper method to check if user is in restricted group
+     */
+    protected function isUserRestricted()
     {
-        $this->import('BackendUser', 'User');
-        
-        if (in_array(self::RESTRICTED_GROUP_ID, array_map('intval', $this->User->groups)))
-        {
-            // Wenn es ein bestehender Eintrag ist, zeige den View-Button
-            if ($row['id'])
-            {
-                return sprintf('<a href="%s" title="%s"%s>%s</a> ',
-                    $this->addToUrl('act=edit&amp;id='.$row['id']),
-                    specialchars($title),
-                    $attributes,
-                    $this->generateImage($icon, $label)
-                );
+        return in_array(self::RESTRICTED_GROUP_ID, array_map('intval', $this->User->groups));
+    }
+    
+    /**
+     * Applies read-only restrictions to all fields for existing records
+     */
+    protected function applyReadOnlyRestrictions()
+    {
+        foreach ($GLOBALS['TL_DCA']['tl_bllcase']['fields'] as $fieldName => $fieldConfig) {
+            // Make fields read-only and disabled
+            $GLOBALS['TL_DCA']['tl_bllcase']['fields'][$fieldName]['eval'] = array_merge(
+                $fieldConfig['eval'] ?? [],
+                [
+                    'readonly' => true,
+                    'disabled' => true
+                ]
+            );
+            
+            // Für Upload-Felder spezielle Einschränkungen
+            if (in_array($fieldConfig['inputType'], ['fileTree', 'fineUploader'])) {
+                $GLOBALS['TL_DCA']['tl_bllcase']['fields'][$fieldName]['eval']['disabled'] = true;
             }
         }
         
-        // Standardmäßig Edit-Button anzeigen
-        return sprintf('<a href="%s" title="%s"%s>%s</a> ',
+        // Submit-Button verstecken bei bestehenden Einträgen
+        $GLOBALS['TL_DCA']['tl_bllcase']['config']['hideSubmit'] = true;
+    }
+    
+    /**
+     * Applies global table restrictions
+     */
+    protected function applyGlobalRestrictions()
+    {
+        $GLOBALS['TL_DCA']['tl_bllcase']['config'] = array_merge(
+            $GLOBALS['TL_DCA']['tl_bllcase']['config'],
+            [
+                'notDeletable' => true,
+                'notCopyable' => false,
+                'notSortable' => true
+            ]
+        );
+    }
+    
+    /**
+     * Controls visibility and behavior of edit button
+     */
+    public function editButton($row, $href, $label, $title, $icon, $attributes)
+    {
+        if ($this->isUserRestricted()) {
+            // Bei bestehenden Einträgen nur Ansicht erlauben
+            return sprintf(
+                '<a href="%s" title="%s"%s>%s</a> ',
+                $this->addToUrl('act=edit&amp;id='.$row['id']),
+                specialchars($title),
+                $attributes,
+                $this->generateImage('show.gif', $label) // show.gif für Ansichtsmodus
+            );
+        }
+        
+        return sprintf(
+            '<a href="%s" title="%s"%s>%s</a> ',
             $this->addToUrl($href.'&amp;id='.$row['id']),
             specialchars($title),
             $attributes,
             $this->generateImage($icon, $label)
         );
     }
-
+    
+    /**
+     * Controls visibility of delete button
+     */
     public function deleteButton($row, $href, $label, $title, $icon, $attributes)
     {
-        $this->import('BackendUser', 'User');
-        
-        if (in_array(self::RESTRICTED_GROUP_ID, array_map('intval', $this->User->groups)))
-        {
+        if ($this->isUserRestricted()) {
             return '';
         }
         
-        return sprintf('<a href="%s" title="%s"%s>%s</a> ',
+        return sprintf(
+            '<a href="%s" title="%s"%s>%s</a> ',
             $this->addToUrl($href.'&amp;id='.$row['id']),
             specialchars($title),
             $attributes,
             $this->generateImage($icon, $label)
         );
     }
-
+    
+    /**
+     * Additional security check for delete operations
+     */
     public function checkDeletePermission($dc)
     {
-        $this->import('BackendUser', 'User');
-        
-        if (in_array(self::RESTRICTED_GROUP_ID, array_map('intval', $this->User->groups)))
-        {
-            $this->log('Unauthorized attempt to delete record ID ' . Input::get('id'), 
-                      __METHOD__, 
-                      TL_ERROR);
-            
+        if ($this->isUserRestricted()) {
+            $this->log(
+                'Unauthorized delete attempt for record ID ' . Input::get('id'),
+                __METHOD__,
+                TL_ERROR
+            );
             $this->redirect('contao/main.php?act=error');
         }
     }
