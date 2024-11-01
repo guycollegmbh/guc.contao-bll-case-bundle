@@ -23,6 +23,9 @@ $GLOBALS['TL_DCA']['tl_bllcase'] = array
         'ondelete_callback' => array(
             array('CheckPermissionCallback', 'checkDeletePermission')
 		),
+		'ondelete_callback' => array(
+            array('CheckPermissionCallback', 'onsubmit_callback')
+		),
 		//'onload_callback' => array(array('tl_bllcase_functions', 'mkdirectory')),
 		//'onsubmit_callback' => array(array('tl_bllcase_notifications', 'newCase')),
 		'sql'              => array
@@ -2396,23 +2399,25 @@ class CheckPermissionCallback extends Backend
                     // Setze readonly und disabled direkt in der eval-Konfiguration
                     $fieldConfig['eval']['readonly'] = true;
                     $fieldConfig['eval']['disabled'] = true;
-                    
-                    // Optional: Eingabewidget auf reinen Text setzen
-                    $fieldConfig['inputType'] = 'text';
                 }
                 
-                // Speichern-Button entfernen
-                $GLOBALS['TL_DCA']['tl_bllcase']['config']['closed'] = true;
+                // Speichern-Button ausblenden
                 $GLOBALS['TL_DCA']['tl_bllcase']['config']['hideSubmit'] = true;
-                
-                // Formularbearbeitung deaktivieren
-                $GLOBALS['TL_DCA']['tl_bllcase']['config']['notEditable'] = true;
             }
             
             // Grundlegende Einschränkungen
             $GLOBALS['TL_DCA']['tl_bllcase']['config']['notDeletable'] = true;
             $GLOBALS['TL_DCA']['tl_bllcase']['config']['notCopyable'] = false; // Kopieren erlaubt
             $GLOBALS['TL_DCA']['tl_bllcase']['config']['notSortable'] = true;
+        }
+    }
+
+    public function onsubmit_callback(DataContainer $dc)
+    {
+        // Verhindere das Speichern für eingeschränkte Benutzer
+        if (in_array(self::RESTRICTED_GROUP_ID, array_map('intval', $this->User->groups)))
+        {
+            throw new Exception('Sie haben keine Berechtigung, diese Änderungen zu speichern.');
         }
     }
 
