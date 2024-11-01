@@ -2376,8 +2376,6 @@ class CheckPermissionCallback extends Backend
      // ID der eingeschränkten Benutzergruppe
 	 const RESTRICTED_GROUP_ID = 5; // Hier Ihre Gruppen-ID einsetzen
     
-	 const RESTRICTED_GROUP_ID = 5; // Hier Ihre Gruppen-ID einsetzen
-    
     public function checkPermission()
     {
         $this->import('BackendUser', 'User');
