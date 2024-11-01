@@ -1828,13 +1828,16 @@ class tl_bllcase_notifications extends Backend
     {
 		if (!$dc->activeRecord->tstamp)
 		{
-			//Referenznummer
-			$RefNr = \Input::post('reference_nr');
 			//Referenznummer als Datum ausgeben
+			$RefNr = \Input::post('reference_nr');
 			$timestamp = date('Y-m-d H:i:s', $RefNr);
+
+
+
 			//Expected Start Date als Datum ausgeben
-			//BLÖD$expectedstardate = date('Y-m-d', $dc->activeRecord->expected_star_date);
-			$expectedstardate = '';
+			$expectedstardate = date('Y-m-d', strtotime($dc->activeRecord->expected_star_date));
+
+			/*$expectedstardate = '';
 			if ($dc->activeRecord->expected_star_date) {
 				// Wenn es ein String-Datum ist, konvertieren wir es zuerst in einen Timestamp
 				if (!is_numeric($dc->activeRecord->expected_star_date)) {
@@ -1847,7 +1850,7 @@ class tl_bllcase_notifications extends Backend
 				if ($timestamp !== false) {
 					$expectedstardate = date('Y-m-d', $timestamp);
 				}
-			}
+			}*/
 
 
 			$test = $dc->activeRecord->location_canton;
