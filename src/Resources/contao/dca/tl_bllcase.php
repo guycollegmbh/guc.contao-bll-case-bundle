@@ -17,7 +17,7 @@ $GLOBALS['TL_DCA']['tl_bllcase'] = array
 		'enableVersioning' => true,
 
 		'onload_callback' => array(
-            array('CheckPermissionCallback', 'setPermissions');,
+            array('CheckPermissionCallback', 'setPermissions'),
 			array('tl_bllcase_functions', 'mkdirectory')
         ),
         //'ondelete_callback' => array(
