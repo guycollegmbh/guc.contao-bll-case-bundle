@@ -1831,7 +1831,7 @@ class tl_bllcase_notifications extends Backend
 			//Referenznummer
 			$RefNr = \Input::post('reference_nr');
 			//Referenznummer als Datum ausgeben
-			$timestamp = date('Y-m-d H:i:s', $RefNr);
+			//$timestamp = date('Y-m-d H:i:s', $RefNr);
 			//Expected Start Date als Datum ausgeben
 			$expectedstardate = date('Y-m-d', $dc->activeRecord->expected_star_date);
 
@@ -2438,8 +2438,7 @@ class CheckPermissionCallback extends Backend
         $insertId = intval($insertId);
         
         // Setze initial_save auf 0 für den neuen (kopierten) Datensatz
-        $this->Database->prepare("UPDATE tl_bllcase SET initial_save=0 WHERE id=?")
-                      ->execute($insertId);
+        $this->Database->prepare("UPDATE tl_bllcase SET initial_save=0 WHERE id=?")->execute($insertId);
     }
 
     public function onsubmit_callback(DataContainer $dc)
@@ -2454,8 +2453,7 @@ class CheckPermissionCallback extends Backend
         if ($id) {
             $id = intval($id);
             
-            $result = $this->Database->prepare("SELECT initial_save FROM tl_bllcase WHERE id=?")
-                                   ->execute($id);
+            $result = $this->Database->prepare("SELECT initial_save FROM tl_bllcase WHERE id=?")->execute($id);
             
             if ($result->numRows) {
                 $record = $result->row();
@@ -2468,8 +2466,7 @@ class CheckPermissionCallback extends Backend
             // Setze initial_save nach dem ersten Speichern
             // Stelle sicher, dass time() als Integer übergeben wird
             $currentTime = intval(time());
-            $this->Database->prepare("UPDATE tl_bllcase SET initial_save=? WHERE id=?")
-                          ->execute($currentTime, $id);
+            $this->Database->prepare("UPDATE tl_bllcase SET initial_save=? WHERE id=?")->execute($currentTime, $id);
         }
     }
 }
