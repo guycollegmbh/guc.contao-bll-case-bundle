@@ -2373,24 +2373,22 @@ class tl_bllcase_getOldFilePaths extends Backend
 class CheckPermissionCallback extends Backend
 {
 
-     // ID der eingeschränkten Benutzergruppe
-	 const RESTRICTED_GROUP_ID = 5; // Hier Ihre Gruppen-ID einsetzen
+    // ID der eingeschränkten Benutzergruppe
+	const RESTRICTED_GROUP_ID = 5; // Hier Ihre Gruppen-ID einsetzen
     
     public function checkPermission()
     {
         $this->import('BackendUser', 'User');
         
-        // Wenn der Benutzer zur eingeschränkten Gruppe gehört
         if (in_array(self::RESTRICTED_GROUP_ID, array_map('intval', $this->User->groups)))
         {
-            // Nur wenn es sich um einen bestehenden Datensatz handelt
-            if (Input::get('act') == 'edit')
+            // Nur bei bestehenden Datensätzen im Edit-Modus
+            if (Input::get('act') == 'edit' && Input::get('id'))
             {
-                // Alle Felder readonly machen
-                foreach ($GLOBALS['TL_DCA']['tl_example']['fields'] as $fieldName => $fieldConfig)
+                foreach ($GLOBALS['TL_DCA']['tl_bllcase']['fields'] as $fieldName => $fieldConfig)
                 {
-                    $GLOBALS['TL_DCA']['tl_example']['fields'][$fieldName]['eval']['readonly'] = true;
-                    $GLOBALS['TL_DCA']['tl_example']['fields'][$fieldName]['eval']['disabled'] = true;
+                    $GLOBALS['TL_DCA']['tl_bllcase']['fields'][$fieldName]['eval']['readonly'] = true;
+                    $GLOBALS['TL_DCA']['tl_bllcase']['fields'][$fieldName]['eval']['disabled'] = true;
                 }
                 
                 // Speichern-Button entfernen
@@ -2398,9 +2396,9 @@ class CheckPermissionCallback extends Backend
             }
             
             // Grundlegende Einschränkungen
-            $GLOBALS['TL_DCA']['tl_example']['config']['notDeletable'] = true;
-            $GLOBALS['TL_DCA']['tl_example']['config']['notCopyable'] = true;
-            $GLOBALS['TL_DCA']['tl_example']['config']['notSortable'] = true;
+            $GLOBALS['TL_DCA']['tl_bllcase']['config']['notDeletable'] = true;
+            $GLOBALS['TL_DCA']['tl_bllcase']['config']['notCopyable'] = true;
+            $GLOBALS['TL_DCA']['tl_bllcase']['config']['notSortable'] = true;
         }
     }
 
@@ -2408,15 +2406,18 @@ class CheckPermissionCallback extends Backend
     {
         $this->import('BackendUser', 'User');
         
-        // Für bestehende Einträge nur anzeigen Button
         if (in_array(self::RESTRICTED_GROUP_ID, array_map('intval', $this->User->groups)))
         {
-            return sprintf('<a href="%s" title="%s"%s>%s</a> ',
-                $this->addToUrl('act=show&amp;id='.$row['id']),
-                specialchars($GLOBALS['TL_LANG']['MSC']['showOnly']),
-                $attributes,
-                $this->generateImage('show.gif', $label)
-            );
+            // Wenn es ein bestehender Eintrag ist, zeige den View-Button
+            if ($row['id'])
+            {
+                return sprintf('<a href="%s" title="%s"%s>%s</a> ',
+                    $this->addToUrl('act=edit&amp;id='.$row['id']),
+                    specialchars($title),
+                    $attributes,
+                    $this->generateImage($icon, $label)
+                );
+            }
         }
         
         // Standardmäßig Edit-Button anzeigen
@@ -2432,13 +2433,11 @@ class CheckPermissionCallback extends Backend
     {
         $this->import('BackendUser', 'User');
         
-        // Delete-Button ausblenden für eingeschränkte Gruppe
         if (in_array(self::RESTRICTED_GROUP_ID, array_map('intval', $this->User->groups)))
         {
             return '';
         }
         
-        // Standardmäßig Delete-Button anzeigen
         return sprintf('<a href="%s" title="%s"%s>%s</a> ',
             $this->addToUrl($href.'&amp;id='.$row['id']),
             specialchars($title),
