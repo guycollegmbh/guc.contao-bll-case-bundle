@@ -17,12 +17,12 @@ $GLOBALS['TL_DCA']['tl_bllcase'] = array
 		'enableVersioning' => true,
 
 		'onload_callback' => array(
-            array('CheckPermissionCallback', 'checkPermission'),
+            //array('CheckPermissionCallback', 'checkPermission'),
 			array('tl_bllcase_functions', 'mkdirectory')
         ),
-        'ondelete_callback' => array(
-            array('CheckPermissionCallback', 'checkDeletePermission')
-		),
+        //'ondelete_callback' => array(
+            //array('CheckPermissionCallback', 'checkDeletePermission')
+		//),
 		//'onload_callback' => array(array('tl_bllcase_functions', 'mkdirectory')),
 		//'onsubmit_callback' => array(array('tl_bllcase_notifications', 'newCase')),
 		'sql'              => array
@@ -66,12 +66,13 @@ $GLOBALS['TL_DCA']['tl_bllcase'] = array
 				'label' => $GLOBALS['TL_LANG']['tl_bllcase']['edit'],
 				'href'  => 'act=edit',
 				'icon'  => 'edit.gif',
-				'button_callback' => array('CheckPermissionCallback', 'editButton')
+				'button_callback' => array('CheckPermissionCallback', 'checkPermission')
 			),
 			'copy' => array
 			(
 				'href'	=> 'act=copy',
-				'icon'	=> 'copy.svg'
+				'icon'	=> 'copy.svg',
+				//'button_callback' => array('CheckPermissionCallback', 'copyButton')
 			),
 			'delete' => array
 			(
@@ -79,7 +80,7 @@ $GLOBALS['TL_DCA']['tl_bllcase'] = array
 				'href'       => 'act=delete',
 				'icon'       => 'delete.gif',
 				'attributes' => 'onclick="if(!confirm(\'' . $GLOBALS['TL_LANG']['MSC']['deleteConfirm'] . '\'))return false;Backend.getScrollOffset()"',
-				'button_callback' => array('CheckPermissionCallback', 'deleteButton')
+				//'button_callback' => array('CheckPermissionCallback', 'deleteButton')
 			),
 			'show'   => array
 			(
@@ -2373,151 +2374,30 @@ class tl_bllcase_getOldFilePaths extends Backend
 class CheckPermissionCallback extends Backend
 {
 
-    // ID der eingeschränkten Benutzergruppe
-	const RESTRICTED_GROUP_ID = 5;
-    
-    /**
-     * Main permission check that runs when loading the form
-     */
-    public function checkPermission()
+    public function checkPermission($row, $href, $label, $title, $icon, $attributes)
     {
-        $this->import('BackendUser', 'User');
+        $user = \BackendUser::getInstance();
         
-        // Nur wenn der Benutzer in der eingeschränkten Gruppe ist
-        if ($this->isUserRestricted()) {
-            $act = Input::get('act');
-            
-            // Wenn keine Aktion angegeben ist, Listendarstellung erlauben
-            if (!$act) {
-                return;
-            }
-            
-            // Berechtigungen basierend auf der aktuellen Operation
-            switch($act) {
-                case 'edit':
-                    // Bei edit und vorhandenem ID nur read-only setzen
-                    if (Input::get('id')) {
-                        $this->applyReadOnlyRestrictions();
-                    }
-                    break;
-                    
-                case 'new':
-                case 'copy':
-                case 'create':
-                    // Für neue Einträge und Kopien keine Einschränkungen
-                    $this->removeReadOnlyRestrictions();
-                    break;
-                    
-                case 'delete':
-                    // Löschen verbieten
-                    $this->log('Unauthorized delete attempt', __METHOD__, TL_ERROR);
-                    $this->redirect('contao/main.php?act=error');
-                    break;
-                    
-                default:
-                    // Andere Aktionen erlauben
-                    break;
+        // Prüfen ob Benutzer zur spezifischen Gruppe gehört
+        if (in_array('5', $user->groups)) {
+            // Nur Ansicht erlauben für bestehende Einträge
+            if ($row['id'] > 0) {
+                return '';
             }
         }
-    }
-    
-    /**
-     * Helper method to check if user is in restricted group
-     */
-    protected function isUserRestricted()
-    {
-        return in_array(self::RESTRICTED_GROUP_ID, array_map('intval', $this->User->groups));
-    }
-    
-    /**
-     * Applies read-only restrictions to fields
-     */
-    protected function applyReadOnlyRestrictions()
-    {
-        foreach ($GLOBALS['TL_DCA']['tl_bllcase']['fields'] as $fieldName => $fieldConfig) {
-            if (!isset($GLOBALS['TL_DCA']['tl_bllcase']['fields'][$fieldName]['eval'])) {
-                $GLOBALS['TL_DCA']['tl_bllcase']['fields'][$fieldName]['eval'] = [];
-            }
-            
-            $GLOBALS['TL_DCA']['tl_bllcase']['fields'][$fieldName]['eval']['readonly'] = true;
-            $GLOBALS['TL_DCA']['tl_bllcase']['fields'][$fieldName]['eval']['disabled'] = true;
-        }
         
-        // Speichern-Button deaktivieren
-        $GLOBALS['TL_DCA']['tl_bllcase']['config']['closed'] = true;
+        return '<a href="'.$this->addToUrl($href.'&amp;id='.$row['id']).'" title="'.specialchars($title).'"'.$attributes.'>'.\Image::getHtml($icon, $label).'</a> ';
     }
-    
-    /**
-     * Removes read-only restrictions from fields
-     */
-    protected function removeReadOnlyRestrictions()
-    {
-        foreach ($GLOBALS['TL_DCA']['tl_bllcase']['fields'] as $fieldName => $fieldConfig) {
-            if (!isset($GLOBALS['TL_DCA']['tl_bllcase']['fields'][$fieldName]['eval'])) {
-                $GLOBALS['TL_DCA']['tl_bllcase']['fields'][$fieldName]['eval'] = [];
-            }
-            
-            unset($GLOBALS['TL_DCA']['tl_bllcase']['fields'][$fieldName]['eval']['readonly']);
-            unset($GLOBALS['TL_DCA']['tl_bllcase']['fields'][$fieldName]['eval']['disabled']);
-        }
-        
-        // Speichern erlauben
-        $GLOBALS['TL_DCA']['tl_bllcase']['config']['closed'] = false;
-    }
-    
-    /**
-     * Controls edit button visibility and behavior
-     */
-    public function editButton($row, $href, $label, $title, $icon, $attributes)
-    {
-        if ($this->isUserRestricted()) {
-            return sprintf(
-                '<a href="%s" title="%s"%s>%s</a> ',
-                $this->addToUrl($href.'&amp;id='.$row['id']),
-                specialchars($title),
-                $attributes,
-                $this->generateImage($icon, $label)
-            );
-        }
-        
-        return sprintf(
-            '<a href="%s" title="%s"%s>%s</a> ',
-            $this->addToUrl($href.'&amp;id='.$row['id']),
-            specialchars($title),
-            $attributes,
-            $this->generateImage($icon, $label)
-        );
-    }
-    
-    /**
-     * Controls copy button visibility and behavior
-     */
-    public function copyButton($row, $href, $label, $title, $icon, $attributes)
-    {
-        return sprintf(
-            '<a href="%s" title="%s"%s>%s</a> ',
-            $this->addToUrl($href.'&amp;id='.$row['id']),
-            specialchars($title),
-            $attributes,
-            $this->generateImage($icon, $label)
-        );
-    }
-    
-    /**
-     * Controls delete button visibility
-     */
-    public function deleteButton($row, $href, $label, $title, $icon, $attributes)
-    {
-        if ($this->isUserRestricted()) {
-            return '';
-        }
-        
-        return sprintf(
-            '<a href="%s" title="%s"%s>%s</a> ',
-            $this->addToUrl($href.'&amp;id='.$row['id']),
-            specialchars($title),
-            $attributes,
-            $this->generateImage($icon, $label)
-        );
+}
+
+// Paletten für die eingeschränkte Ansicht
+$GLOBALS['TL_DCA']['tl_content']['palettes']['__selector__'] = array('type');
+$GLOBALS['TL_DCA']['tl_content']['palettes']['default'] = '{type_legend},type;';
+
+// Felder schreibgeschützt machen
+foreach ($GLOBALS['TL_DCA']['tl_content']['fields'] as $fieldName => &$fieldConfig) {
+    $user = \BackendUser::getInstance();
+    if (in_array('IHRE_GRUPPEN_ID', $user->groups)) {
+        $fieldConfig['eval']['readonly'] = true;
     }
 }
