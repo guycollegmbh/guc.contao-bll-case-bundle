@@ -2387,18 +2387,18 @@ class CheckPermissionCallback extends Backend
             {
                 foreach ($GLOBALS['TL_DCA']['tl_example']['fields'] as $fieldName => $fieldConfig)
                 {
-                    $GLOBALS['TL_DCA']['tl_example']['fields'][$fieldName]['eval']['readonly'] = true;
-                    $GLOBALS['TL_DCA']['tl_example']['fields'][$fieldName]['eval']['disabled'] = true;
+                    $GLOBALS['TL_DCA']['tl_bllcase']['fields'][$fieldName]['eval']['readonly'] = true;
+                    $GLOBALS['TL_DCA']['tl_bllcase']['fields'][$fieldName]['eval']['disabled'] = true;
                 }
                 
                 // Speichern-Button entfernen
-                $GLOBALS['TL_DCA']['tl_example']['config']['hideSubmit'] = true;
+                $GLOBALS['TL_DCA']['tl_bllcase']['config']['hideSubmit'] = true;
             }
             
             // Grundlegende Einschränkungen
-            $GLOBALS['TL_DCA']['tl_example']['config']['notDeletable'] = true;
-            $GLOBALS['TL_DCA']['tl_example']['config']['notCopyable'] = true;
-            $GLOBALS['TL_DCA']['tl_example']['config']['notSortable'] = true;
+            $GLOBALS['TL_DCA']['tl_bllcase']['config']['notDeletable'] = true;
+            $GLOBALS['TL_DCA']['tl_bllcase']['config']['notCopyable'] = true;
+            $GLOBALS['TL_DCA']['tl_bllcase']['config']['notSortable'] = true;
         }
     }
 
