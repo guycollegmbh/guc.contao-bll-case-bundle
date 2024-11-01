@@ -70,7 +70,7 @@ $GLOBALS['TL_DCA']['tl_bllcase'] = array
 				'label' => $GLOBALS['TL_LANG']['tl_bllcase']['edit'],
 				'href'  => 'act=edit',
 				'icon'  => 'edit.gif',
-				//'button_callback' => array('CheckPermissionCallback', 'editButton')
+				'button_callback' => array('CheckPermissionCallback', 'editButton')
 			),
 			'copy' => array
 			(
@@ -2390,53 +2390,78 @@ class CheckPermissionCallback extends Backend
     {
         // Prüfe ob der Benutzer zur eingeschränkten Gruppe gehört
         if (!in_array(self::RESTRICTED_GROUP_ID, array_map('intval', $this->User->groups))) {
-            return; // Wenn nicht in der eingeschränkten Gruppe, keine Einschränkungen
+            return;
         }
 
         $act = Input::get('act');
+        $id = Input::get('id');
         
-        // Bei bestehenden Einträgen im Edit-Modus
-        if ($act === 'edit')
-        {
-            $currentId = Input::get('id');
-            if ($currentId && !Input::get('pid')) // Bestehender Eintrag (keine Kopie)
-            {
-                $this->makeFieldsReadonly();
-            }
+        // Wenn es sich um einen neuen Eintrag handelt (create, copy)
+        if ($act === 'create' || $act === 'copy' || Input::get('mode') === 'copy') {
+            return; // Keine Einschränkungen bei neuen Einträgen
         }
         
+        // Wenn es sich um einen bestehenden Eintrag im Edit-Modus handelt
+        if ($act === 'edit' && $id) {
+            foreach ($GLOBALS['TL_DCA']['tl_bllcase']['fields'] as $fieldName => &$field) {
+                if (!is_array($field['eval'])) {
+                    $field['eval'] = array();
+                }
+                $field['eval']['readonly'] = true;
+                // Entferne disabled, da es möglicherweise Probleme verursacht
+                unset($field['eval']['disabled']);
+            }
+        }
+
         // Grundlegende Einschränkungen
         $GLOBALS['TL_DCA']['tl_bllcase']['config']['notDeletable'] = true;
         $GLOBALS['TL_DCA']['tl_bllcase']['config']['notCopyable'] = false;
         $GLOBALS['TL_DCA']['tl_bllcase']['config']['notSortable'] = true;
     }
 
-    protected function makeFieldsReadonly()
-    {
-        if (isset($GLOBALS['TL_DCA']['tl_bllcase']['fields']) && is_array($GLOBALS['TL_DCA']['tl_bllcase']['fields']))
-        {
-            foreach ($GLOBALS['TL_DCA']['tl_bllcase']['fields'] as $fieldName => &$fieldConfig)
-            {
-                if (!isset($fieldConfig['eval'])) {
-                    $fieldConfig['eval'] = [];
-                }
-                
-                $fieldConfig['eval']['readonly'] = true;
-            }
-        }
-    }
-
+    /**
+     * Verhindert das Speichern von bestehenden Einträgen
+     */
     public function onsubmit_callback(DataContainer $dc)
     {
-        // Prüfe ob der Benutzer zur eingeschränkten Gruppe gehört
         if (!in_array(self::RESTRICTED_GROUP_ID, array_map('intval', $this->User->groups))) {
             return;
         }
 
-        $currentId = Input::get('id');
-        if ($currentId && !Input::get('pid') && $dc->activeRecord && $dc->activeRecord->id) 
-        {
+        $act = Input::get('act');
+        $id = Input::get('id');
+
+        // Erlaube das Speichern, wenn es sich um einen neuen oder kopierten Eintrag handelt
+        if ($act === 'create' || $act === 'copy' || Input::get('mode') === 'copy') {
+            return;
+        }
+
+        // Verhindere das Speichern bei bestehenden Einträgen
+        if ($act === 'edit' && $id) {
             throw new Exception('Sie haben keine Berechtigung, bestehende Einträge zu bearbeiten.');
         }
+    }
+
+    /**
+     * Modifiziert den Edit-Button
+     */
+    public function editButton($row, $href, $label, $title, $icon, $attributes)
+    {
+        if (!in_array(self::RESTRICTED_GROUP_ID, array_map('intval', $this->User->groups))) {
+            return sprintf('<a href="%s" title="%s"%s>%s</a> ',
+                $this->addToUrl($href.'&amp;id='.$row['id']),
+                specialchars($title),
+                $attributes,
+                $this->generateImage($icon, $label)
+            );
+        }
+
+        // Für eingeschränkte Benutzer: Nur Ansicht-Modus
+        return sprintf('<a href="%s" title="%s"%s>%s</a> ',
+            $this->addToUrl('act=edit&amp;id='.$row['id']),
+            specialchars($title),
+            $attributes,
+            $this->generateImage($icon, $label)
+        );
     }
 }
