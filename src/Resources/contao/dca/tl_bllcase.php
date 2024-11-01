@@ -2374,8 +2374,8 @@ class CheckPermissionCallback extends Backend
         // Wenn der Benutzer zur eingeschränkten Gruppe gehört
         if (in_array(self::RESTRICTED_GROUP_ID, array_map('intval', $this->User->groups)))
         {
-            $GLOBALS['TL_DCA']['tl_example']['config']['closed'] = true;
-            $GLOBALS['TL_DCA']['tl_example']['config']['notEditable'] = true;
+            $GLOBALS['TL_DCA']['tl_bllcase']['config']['closed'] = true;
+            $GLOBALS['TL_DCA']['tl_bllcase']['config']['notEditable'] = true;
         }
     }
     
