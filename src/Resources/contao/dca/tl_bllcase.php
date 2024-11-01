@@ -1832,29 +1832,12 @@ class tl_bllcase_notifications extends Backend
 			$RefNr = \Input::post('reference_nr');
 			$timestamp = date('Y-m-d H:i:s', $RefNr);
 
-
-
 			//Expected Start Date als Datum ausgeben
-			$expectedstardate = date('Y-m-d', strtotime($dc->activeRecord->expected_star_date));
-
-			/*$expectedstardate = '';
-			if ($dc->activeRecord->expected_star_date) {
-				// Wenn es ein String-Datum ist, konvertieren wir es zuerst in einen Timestamp
-				if (!is_numeric($dc->activeRecord->expected_star_date)) {
-					$timestamp = strtotime($dc->activeRecord->expected_star_date);
-				} else {
-					// Wenn es bereits ein Timestamp ist
-					$timestamp = (int)$dc->activeRecord->expected_star_date;
-				}
-				
-				if ($timestamp !== false) {
-					$expectedstardate = date('Y-m-d', $timestamp);
-				}
-			}*/
+			//$expectedstardate = date('Y-m-d', strtotime($dc->activeRecord->expected_star_date));
+			$expectedstardate = $dc->activeRecord->expected_star_date;
 
 
 			$test = $dc->activeRecord->location_canton;
-
 			//20241009
 			//$canton = $GLOBALS['TL_MYDATA']['db_result'];
 
@@ -1863,7 +1846,6 @@ class tl_bllcase_notifications extends Backend
 			$objEmail->subject = 'PAZPERTOUT: NEW CASE';
 			$objEmail->from = 'dev@guycolle.com';
 			$objEmail->fromName = 'PazPerTout';
-			//$objEmail->text = 'New Case has been opened'."\n".'Case ID:'.$RefNr."\n".'First Name: '.$dc->activeRecord->first_name."\n".'Last Name: '.$dc->activeRecord->last_name;
 			$objEmail->text = 'Case ID: '.$RefNr."\n".'Timestamp: '.$timestamp."\n".'Initiator: '.$dc->activeRecord->initiator_name."\n".'First Name: '.$dc->activeRecord->first_name."\n".'Last Name: '.$dc->activeRecord->last_name."\n".'Employee ID: '.$dc->activeRecord->personal_nr."\n".'Employer Request: '.$dc->activeRecord->permit_type."\n".'Request Type: '.$dc->activeRecord->service_to_be_provided."\n".'Client name: '.$dc->activeRecord->client_name."\n".'Project name: '.$dc->activeRecord->project_name."\n".'Canton: '.$canton."\n".'Expected start date: '.$expectedstardate;
 			$objEmail->sendTo('dev@guycolle.com');
 		}
