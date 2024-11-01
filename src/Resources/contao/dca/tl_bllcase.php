@@ -18,12 +18,8 @@ $GLOBALS['TL_DCA']['tl_bllcase'] = array
 
 		'onload_callback' => array(
 			array('CheckPermissionCallback', 'checkPermission'),
-           //array('CheckPermissionCallback', 'checkPermission'),
 			array('tl_bllcase_functions', 'mkdirectory')
         ),
-        //'ondelete_callback' => array(
-            //array('CheckPermissionCallback', 'checkDeletePermission')
-		//),
 		'onsubmit_callback' => array(
             array('CheckPermissionCallback', 'onsubmit_callback')
 		),
@@ -2380,7 +2376,8 @@ class CheckPermissionCallback extends Backend
     // ID der eingeschränkten Benutzergruppe
 	const RESTRICTED_GROUP_ID = 5; // Hier Ihre Gruppen-ID einsetzen
     
-	public function __construct()
+	
+    public function __construct()
     {
         parent::__construct();
         $this->import('BackendUser', 'User');
@@ -2407,38 +2404,33 @@ class CheckPermissionCallback extends Backend
             ]
         );
 
-        // Entferne alle readonly/disabled Eigenschaften von den Feldern
-        if (is_array($GLOBALS['TL_DCA']['tl_bllcase']['fields'])) {
-            foreach ($GLOBALS['TL_DCA']['tl_bllcase']['fields'] as &$field) {
-                if (isset($field['eval'])) {
-                    unset($field['eval']['readonly']);
-                    unset($field['eval']['disabled']);
-                }
-            }
-        }
-
         // Bei bestehenden Einträgen im Edit-Modus
         if ($act === 'edit' && Input::get('id') && !Input::get('pid')) {
             if (is_array($GLOBALS['TL_DCA']['tl_bllcase']['fields'])) {
                 foreach ($GLOBALS['TL_DCA']['tl_bllcase']['fields'] as $fieldName => &$field) {
-                    // Setze 'input_field_callback' für jedes Feld
-                    $field['input_field_callback'] = array('CheckPermissionCallback', 'renderReadOnlyField');
+                    // Speichere originalen Feldtyp
+                    $field['originalType'] = $field['inputType'];
+                    // Verwende text als Eingabetyp
+                    $field['inputType'] = 'text';
+                    // Setze readonly
+                    if (!isset($field['eval'])) {
+                        $field['eval'] = [];
+                    }
+                    $field['eval']['readonly'] = true;
+                    $field['eval']['disabled'] = true;
+                }
+            }
+        } else {
+            // Bei neuen oder kopierten Einträgen: Entferne alle Einschränkungen
+            if (is_array($GLOBALS['TL_DCA']['tl_bllcase']['fields'])) {
+                foreach ($GLOBALS['TL_DCA']['tl_bllcase']['fields'] as &$field) {
+                    if (isset($field['eval'])) {
+                        unset($field['eval']['readonly']);
+                        unset($field['eval']['disabled']);
+                    }
                 }
             }
         }
-    }
-
-    public function renderReadOnlyField($dc, $label, $field)
-    {
-        $value = $dc->activeRecord->{$field};
-        return sprintf(
-            '<div class="widget">
-                <h3>%s</h3>
-                <div class="tl_text readonly">%s</div>
-            </div>',
-            $label,
-            specialchars($value)
-        );
     }
 
     public function onsubmit_callback(DataContainer $dc)
