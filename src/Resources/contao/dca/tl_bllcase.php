@@ -1877,7 +1877,7 @@ class tl_bllcase_notifications extends Backend
 			.'First Name: '.$dc->activeRecord->first_name."\n"
 			.'Last Name: '.$dc->activeRecord->last_name."\n"
 			.'Employee ID: '.$dc->activeRecord->personal_nr."\n"
-			.'Employer Request: '.$dc->activeRecord->permit_typeName."\n"
+			.'Employer Request: '.$permit_typeName."\n"
 			.'Request Type: '.$dc->activeRecord->service_to_be_provided."\n"
 			.'Client name: '.$dc->activeRecord->client_name."\n"
 			.'Project name: '.$dc->activeRecord->project_name."\n"
