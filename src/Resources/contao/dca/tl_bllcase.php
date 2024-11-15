@@ -1329,32 +1329,20 @@ $GLOBALS['TL_DCA']['tl_bllcase'] = array
 			'eval' 			  => array('fieldType' => 'checkbox','filesOnly' => true,'extensions' => 'jpg,jpeg,gif,png,pdf,doc,docx,xls,xlsx,ppt,pptx,zip'),
 			'sql'             => "blob NULL"
 		),
-		'upload_cv' => array(
-		// ... bestehende Konfiguration ...
-		'label_callback' => function($row, $label, DataContainer $dc) {
-			$cvFields = ['upload_cv', 'upload_cv_0', 'upload_cv_1', 'upload_cv_2'];
-			$html = '<div class="file-links">';
-			
-			foreach ($cvFields as $field) {
-				$files = deserialize($row[$field]);
-				if (!$files || !is_array($files)) {
-					continue;
-				}
-				
-				foreach ($files as $file) {
-					if (file_exists(TL_ROOT . '/' . $file)) {
-						$html .= sprintf(
-							'<div><a href="%s" target="_blank">%s (%s)</a></div>',
-							$file,
-							basename($file),
-							$field
-						);
-					}
-				}
-			}
-			$html .= '</div>';
-			return $html;
-			}
+		'upload_cv' => array
+		(
+			'label'           => $GLOBALS['TL_LANG']['tl_bllcase']['upload_cv'],
+			'filter'          => false,
+			'search'          => false,
+			'exclude'         => true,
+			'sorting'         => false,
+			'inputType' 	  => 'filelink',
+			'save_callback' => array
+			(
+				array('tl_bllcase_getOldFilePaths', 'getCv')
+			),
+			'eval' 			  => array('fieldType' => 'checkbox','filesOnly' => true,'extensions' => 'jpg,jpeg,gif,png,pdf,doc,docx,xls,xlsx,ppt,pptx,zip'),
+			'sql'             => "blob NULL"
 		),
 		'upload_cv_0' => array
 		(
