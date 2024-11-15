@@ -1841,7 +1841,7 @@ class tl_bllcase_notifications extends Backend
 			if ($cantonId)
 			{
 				$cantonObj = \Database::getInstance()
-					->prepare("SELECT canton FROM tl_canton WHERE id=?")
+					->prepare("SELECT canton FROM tl_bllcanton WHERE id=?")
 					->execute($cantonId);
 	
 				if ($cantonObj->numRows)
@@ -1854,7 +1854,18 @@ class tl_bllcase_notifications extends Backend
 			$objEmail->subject = 'PAZPERTOUT: NEW CASE';
 			$objEmail->from = 'dev@guycolle.com';
 			$objEmail->fromName = 'PazPerTout';
-			$objEmail->text = 'Case ID: '.$RefNr."\n".'Timestamp: '.$timestamp."\n".'Initiator: '.$dc->activeRecord->initiator_name."\n".'First Name: '.$dc->activeRecord->first_name."\n".'Last Name: '.$dc->activeRecord->last_name."\n".'Employee ID: '.$dc->activeRecord->personal_nr."\n".'Employer Request: '.$dc->activeRecord->permit_type."\n".'Request Type: '.$dc->activeRecord->service_to_be_provided."\n".'Client name: '.$dc->activeRecord->client_name."\n".'Project name: '.$dc->activeRecord->project_name."\n".'Canton: '.$cantonName."\n".'Expected start date: '.$expectedstardate;
+			$objEmail->text = 'Case ID: '.$RefNr."\n"
+			.'Timestamp: '.$timestamp."\n"
+			.'Initiator: '.$dc->activeRecord->initiator_name."\n"
+			.'First Name: '.$dc->activeRecord->first_name."\n"
+			.'Last Name: '.$dc->activeRecord->last_name."\n"
+			.'Employee ID: '.$dc->activeRecord->personal_nr."\n"
+			.'Employer Request: '.$dc->activeRecord->permit_type."\n"
+			.'Request Type: '.$dc->activeRecord->service_to_be_provided."\n"
+			.'Client name: '.$dc->activeRecord->client_name."\n"
+			.'Project name: '.$dc->activeRecord->project_name."\n"
+			.'Canton: '.$cantonName."\n"
+			.'Expected start date: '.$expectedstardate;
 			$objEmail->sendTo('dev@guycolle.com');
 		}
     }
