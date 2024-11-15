@@ -1835,7 +1835,6 @@ class tl_bllcase_notifications extends Backend
 			$expectedstardate = \Input::post('expected_star_date');
 
 			//Kanton aus Hilfstabelle tl_bllcanton auslesen
-			//$cantonId = $dc->activeRecord->location_canton;
 			$cantonId = \Input::post('location_canton');
 			$cantonName = '';
 
@@ -1849,7 +1848,6 @@ class tl_bllcase_notifications extends Backend
 			}
 
 			//permittype aus Hilfstabelle tl_bllpermittype auslesen
-			//$permit_typeId = $dc->activeRecord->permit_type;
 			$permit_typeId = \Input::post('permit_type');
 			$permit_typeName = '';
 			
@@ -1863,7 +1861,6 @@ class tl_bllcase_notifications extends Backend
 			}
 
 			//service_to_be_provided aus Hilfstabelle tl_bllpermittype auslesen
-			//$service_to_be_providedId = $dc->activeRecord->service_to_be_provided;
 			$service_to_be_providedId = \Input::post('service_to_be_provided');
 			$service_to_be_providedName = '';
 			
