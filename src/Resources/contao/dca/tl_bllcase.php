@@ -2322,20 +2322,21 @@ class tl_bllcase_functions extends Backend
 
 	public function saveupload_degree($varValue, DataContainer $dc)
 	{
+		$idusrfolder = \Input::get('id');
+		$casePath = 'files/assets/cases/'.$idusrfolder;
+		
 		$uploadedFiles = \Input::post('upload_degree');
 		if (!$uploadedFiles) {
 			return '';
 		}
 
-		// Convert array to string if needed
 		if (is_array($uploadedFiles)) {
 			$uploadedFiles = serialize($uploadedFiles);
 		}
 
-		// Replace temporary paths with final paths
 		$uploadedFiles = str_replace(
 			'system/tmp/',
-			$casePath . '/', // Use your final upload folder path
+			$casePath . '/',
 			$uploadedFiles
 		);
 
