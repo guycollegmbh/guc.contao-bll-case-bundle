@@ -1894,7 +1894,6 @@ class tl_bllcase_notifications extends Backend
 		}
     }
 	
-
 	public function newComment_accenture_actions($varValue, DataContainer $dc)
     {
 		if ($dc->activeRecord->accenture_actions != \Input::post('accenture_actions'))
@@ -1906,9 +1905,10 @@ class tl_bllcase_notifications extends Backend
 			$objEmail->subject = 'Case ID:'.$dc->activeRecord->reference_nr.' New Comment (Client Actions)';
 			$objEmail->from = 'dev@guycolle.com';
 			$objEmail->fromName = 'PazPerTout';
-			$objEmail->text = 'Case ID: '.$dc->activeRecord->reference_nr."\n".'New Comment: '.$NEWaccenture_actions."\n".'Old Comment: '.$OLDaccenture_actions;
+			$objEmail->text = 'Case ID: '.$dc->activeRecord->reference_nr."\n"
+			.'New Comment: '.$NEWaccenture_actions."\n"
+			.'Old Comment: '.$OLDaccenture_actions;
 			$objEmail->sendTo('dev@guycolle.com');
-
 		}
     }
 
@@ -1923,8 +1923,9 @@ class tl_bllcase_notifications extends Backend
 			$objEmail->subject = 'Case ID:'.$dc->activeRecord->reference_nr.' New Comment (Employer Comments)';
 			$objEmail->from = 'dev@guycolle.com';
 			$objEmail->fromName = 'PazPerTout';
-			$objEmail->text = 'Case ID: '.$dc->activeRecord->reference_nr."\n".'New Comment: '.$NEWcomment_ac."\n".'Old Comment: '.$OLDcomment_ac;
-			$objEmail->sendTo('dev@guycolle.com');
+			$objEmail->text = 'Case ID: '.$dc->activeRecord->reference_nr."\n"
+			.'New Comment: '.$NEWcomment_ac."\n"
+			.'Old Comment: '.$OLDcomment_ac;			$objEmail->sendTo('dev@guycolle.com');
 
 		}
     }
