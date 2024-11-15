@@ -1849,53 +1849,7 @@ class tl_bllcase_notifications extends Backend
 			$objEmail->sendTo('dev@guycolle.com');
 		}
     }
-
-	public function newCase($varValue, DataContainer $dc)
-{
-    if (!$dc->activeRecord->tstamp)
-    {
-        //Referenznummer als Datum ausgeben
-        $RefNr = \Input::post('reference_nr');
-        $timestamp = date('Y-m-d H:i:s', $RefNr);
-
-        //Expected Start Date als Datum ausgeben
-        $expectedstardate = \Input::post('expected_star_date');
-
-        // Hole den Kantonsnamen aus der Hilfstabelle
-        $cantonId = $dc->activeRecord->location_canton; // Annahme, dass dies die Canton-ID ist
-        $cantonName = '';
-        
-        if ($cantonId)
-        {
-            $cantonObj = \Database::getInstance()
-                ->prepare("SELECT kanton FROM tl_canton WHERE id=?")
-                ->execute($cantonId);
-
-            if ($cantonObj->numRows)
-            {
-                $cantonName = $cantonObj->kanton;
-            }
-        }
-
-        $objEmail = new Email();
-        $objEmail->subject = 'PAZPERTOUT: NEW CASE';
-        $objEmail->from = 'dev@guycolle.com';
-        $objEmail->fromName = 'PazPerTout';
-        $objEmail->text = 'Case ID: '.$RefNr."\n"
-            .'Timestamp: '.$timestamp."\n"
-            .'Initiator: '.$dc->activeRecord->initiator_name."\n"
-            .'First Name: '.$dc->activeRecord->first_name."\n"
-            .'Last Name: '.$dc->activeRecord->last_name."\n"
-            .'Employee ID: '.$dc->activeRecord->personal_nr."\n"
-            .'Employer Request: '.$dc->activeRecord->permit_type."\n"
-            .'Request Type: '.$dc->activeRecord->service_to_be_provided."\n"
-            .'Client name: '.$dc->activeRecord->client_name."\n"
-            .'Project name: '.$dc->activeRecord->project_name."\n"
-            .'Canton: '.$cantonName."\n"
-            .'Expected start date: '.$expectedstardate;
-        $objEmail->sendTo('dev@guycolle.com');
-    }
-}
+	
 
 	public function newComment_accenture_actions($varValue, DataContainer $dc)
     {
