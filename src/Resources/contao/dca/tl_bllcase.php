@@ -1216,7 +1216,7 @@ $GLOBALS['TL_DCA']['tl_bllcase'] = array
 			'save_callback'   => array
 			(
 				array('tl_bllcase_notifications', 'newUpload_degree'),
-				array('tl_bllcase_functions', 'saveupload_degree')
+				//array('tl_bllcase_functions', 'saveupload_degree')
 			),
 			'sql' => "blob NULL"
 		),
@@ -2320,7 +2320,7 @@ class tl_bllcase_functions extends Backend
 		}
 	}
 
-	public function saveupload_degree($varValue, DataContainer $dc)
+	/*public function saveupload_degree($varValue, DataContainer $dc)
 	{
 		$idusrfolder = \Input::get('id');
 		$casePath = 'files/assets/cases/'.$idusrfolder;
@@ -2342,7 +2342,7 @@ class tl_bllcase_functions extends Backend
 
 		return $uploadedFiles;
 	}
-}
+}*/
 
 //UPDATE LATEST USER
 class tl_bllupdateuser extends Backend
