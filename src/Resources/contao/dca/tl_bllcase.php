@@ -1835,17 +1835,26 @@ class tl_bllcase_notifications extends Backend
 			//Expected Start Date als Datum ausgeben
 			$expectedstardate = \Input::post('expected_star_date');
 
-
-			$test = $dc->activeRecord->location_canton;
-			//20241009
-			//$canton = $GLOBALS['TL_MYDATA']['db_result'];
-
+			$cantonId = $dc->activeRecord->location_canton; // Annahme, dass dies die Canton-ID ist
+			$cantonName = '';
+			
+			if ($cantonId)
+			{
+				$cantonObj = \Database::getInstance()
+					->prepare("SELECT canton FROM tl_canton WHERE id=?")
+					->execute($cantonId);
+	
+				if ($cantonObj->numRows)
+				{
+					$cantonName = $cantonObj->canton;
+				}
+			}
 
 			$objEmail = new Email();
 			$objEmail->subject = 'PAZPERTOUT: NEW CASE';
 			$objEmail->from = 'dev@guycolle.com';
 			$objEmail->fromName = 'PazPerTout';
-			$objEmail->text = 'Case ID: '.$RefNr."\n".'Timestamp: '.$timestamp."\n".'Initiator: '.$dc->activeRecord->initiator_name."\n".'First Name: '.$dc->activeRecord->first_name."\n".'Last Name: '.$dc->activeRecord->last_name."\n".'Employee ID: '.$dc->activeRecord->personal_nr."\n".'Employer Request: '.$dc->activeRecord->permit_type."\n".'Request Type: '.$dc->activeRecord->service_to_be_provided."\n".'Client name: '.$dc->activeRecord->client_name."\n".'Project name: '.$dc->activeRecord->project_name."\n".'Canton: '.$canton."\n".'Expected start date: '.$expectedstardate;
+			$objEmail->text = 'Case ID: '.$RefNr."\n".'Timestamp: '.$timestamp."\n".'Initiator: '.$dc->activeRecord->initiator_name."\n".'First Name: '.$dc->activeRecord->first_name."\n".'Last Name: '.$dc->activeRecord->last_name."\n".'Employee ID: '.$dc->activeRecord->personal_nr."\n".'Employer Request: '.$dc->activeRecord->permit_type."\n".'Request Type: '.$dc->activeRecord->service_to_be_provided."\n".'Client name: '.$dc->activeRecord->client_name."\n".'Project name: '.$dc->activeRecord->project_name."\n".'Canton: '.$cantonName."\n".'Expected start date: '.$expectedstardate;
 			$objEmail->sendTo('dev@guycolle.com');
 		}
     }
