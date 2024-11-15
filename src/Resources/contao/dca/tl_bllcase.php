@@ -1835,7 +1835,8 @@ class tl_bllcase_notifications extends Backend
 			//Expected Start Date als Datum ausgeben
 			$expectedstardate = \Input::post('expected_star_date');
 
-			$cantonId = $dc->activeRecord->location_canton; // Annahme, dass dies die Canton-ID ist
+			//Kanton aus Hilfstabelle tl_bllcanton auslesen
+			$cantonId = $dc->activeRecord->location_canton;
 			$cantonName = '';
 			
 			if ($cantonId)
@@ -1850,6 +1851,22 @@ class tl_bllcase_notifications extends Backend
 				}
 			}
 
+			//permittype aus Hilfstabelle tl_bllpermittype auslesen
+			$permit_typeId = $dc->activeRecord->permit_type;
+			$permit_typeName = '';
+			
+			if ($permit_typeId)
+			{
+				$permit_typeObj = \Database::getInstance()
+					->prepare("SELECT permittype FROM tl_bllpermittype WHERE id=?")
+					->execute($permit_typeId);
+	
+				if ($permit_typeObj->numRows)
+				{
+					$permit_typeName = $permit_typeObj->permittype;
+				}
+			}
+
 			$objEmail = new Email();
 			$objEmail->subject = 'PAZPERTOUT: NEW CASE';
 			$objEmail->from = 'dev@guycolle.com';
@@ -1860,7 +1877,7 @@ class tl_bllcase_notifications extends Backend
 			.'First Name: '.$dc->activeRecord->first_name."\n"
 			.'Last Name: '.$dc->activeRecord->last_name."\n"
 			.'Employee ID: '.$dc->activeRecord->personal_nr."\n"
-			.'Employer Request: '.$dc->activeRecord->permit_type."\n"
+			.'Employer Request: '.$dc->activeRecord->permit_typeName."\n"
 			.'Request Type: '.$dc->activeRecord->service_to_be_provided."\n"
 			.'Client name: '.$dc->activeRecord->client_name."\n"
 			.'Project name: '.$dc->activeRecord->project_name."\n"
@@ -1929,46 +1946,6 @@ class tl_bllcase_functions extends Backend
 		parent::__construct();
 		$this->import('Contao\BackendUser', 'User');
 	}
-
-
-
-	//20241009
-	/*public function meineSaveCallbackMethode($dc)
-    {
-        // Stellen Sie sicher, dass das Contao-Framework initialisiert ist
-        $this->framework->initialize();
-
-        // ID des aktuellen Datensatzes
-        $currentId = $dc->activeRecord->location_canton;
-
-        // Führen Sie die Datenbankabfrage durch
-        $stmt = $this->database->executeQuery(
-            "SELECT canton FROM tl_bllcanton WHERE id = ?",[$currentId]);
-
-        $result = $stmt->fetchOne();
-
-        if ($result !== false) {
-            // Speichern Sie das Ergebnis in einer globalen Variable
-            $GLOBALS['TL_MYDATA']['db_result'] = $result;
-
-            // Verwenden Sie den ausgelesenen Wert
-            // Hier ein Beispiel, wie Sie den Wert manipulieren könnten
-            $varValue = $varValue . ' - ' . $result;
-        } else {
-            // Fehlerbehandlung, wenn kein Ergebnis gefunden wurde
-            $GLOBALS['TL_MYDATA']['db_result'] = null;
-            throw new \Exception('Kein Datensatz mit der ID ' . $currentId . ' gefunden.');
-        }
-
-        return $varValue;
-    }*/
-
-
-
-
-
-
-
 
 	public function getAssignee_status($dc)
 	{
