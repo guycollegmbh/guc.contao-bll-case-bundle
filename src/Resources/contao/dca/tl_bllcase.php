@@ -1850,7 +1850,7 @@ class tl_bllcase_notifications extends Backend
 
 			//permittype aus Hilfstabelle tl_bllpermittype auslesen
 			//$permit_typeId = $dc->activeRecord->permit_type;
-			$permit_typeId = \Input::post('expected_star_date');
+			$permit_typeId = \Input::post('permit_type');
 			$permit_typeName = '';
 			
 			if ($permit_typeId)
