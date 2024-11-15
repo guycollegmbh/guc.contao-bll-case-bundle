@@ -2322,14 +2322,24 @@ class tl_bllcase_functions extends Backend
 
 	public function saveupload_degree($varValue, DataContainer $dc)
 	{
-		if ($dc->activeRecord->upload_degree != \Input::post('upload_degree'))
-		{
-			return \Input::post('upload_degree');
+		$uploadedFiles = \Input::post('upload_degree');
+		if (!$uploadedFiles) {
+			return '';
 		}
-		else
-		{
-			return \Input::post('upload_degree');
+
+		// Convert array to string if needed
+		if (is_array($uploadedFiles)) {
+			$uploadedFiles = serialize($uploadedFiles);
 		}
+
+		// Replace temporary paths with final paths
+		$uploadedFiles = str_replace(
+			'system/tmp/',
+			$casePath . '/', // Use your final upload folder path
+			$uploadedFiles
+		);
+
+		return $uploadedFiles;
 	}
 }
 
