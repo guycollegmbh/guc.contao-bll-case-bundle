@@ -2341,8 +2341,8 @@ class tl_bllcase_functions extends Backend
 		);
 
 		return $uploadedFiles;
-	}
-}*/
+	}*/
+}
 
 //UPDATE LATEST USER
 class tl_bllupdateuser extends Backend
