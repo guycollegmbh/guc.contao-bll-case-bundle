@@ -1838,13 +1838,10 @@ class tl_bllcase_notifications extends Backend
 			//Kanton aus Hilfstabelle tl_bllcanton auslesen
 			$cantonId = $dc->activeRecord->location_canton;
 			$cantonName = '';
-			
+
 			if ($cantonId)
 			{
-				$cantonObj = \Database::getInstance()
-					->prepare("SELECT canton FROM tl_bllcanton WHERE id=?")
-					->execute($cantonId);
-	
+				$cantonObj = \Database::getInstance()->prepare("SELECT canton FROM tl_bllcanton WHERE id=?")->execute($cantonId);
 				if ($cantonObj->numRows)
 				{
 					$cantonName = $cantonObj->canton;
@@ -1857,13 +1854,23 @@ class tl_bllcase_notifications extends Backend
 			
 			if ($permit_typeId)
 			{
-				$permit_typeObj = \Database::getInstance()
-					->prepare("SELECT permittype FROM tl_bllpermittype WHERE id=?")
-					->execute($permit_typeId);
-	
+				$permit_typeObj = \Database::getInstance()->prepare("SELECT permittype FROM tl_bllpermittype WHERE id=?")->execute($permit_typeId);
 				if ($permit_typeObj->numRows)
 				{
 					$permit_typeName = $permit_typeObj->permittype;
+				}
+			}
+
+			//service_to_be_provided aus Hilfstabelle tl_bllpermittype auslesen
+			$service_to_be_providedId = $dc->activeRecord->service_to_be_provided;
+			$service_to_be_providedName = '';
+			
+			if ($service_to_be_providedId)
+			{
+				$service_to_be_providedObj = \Database::getInstance()->prepare("SELECT servicetobeprovided FROM tl_bllservicetobeprovided WHERE id=?")->execute($service_to_be_providedId);
+				if ($service_to_be_providedObj->numRows)
+				{
+					$service_to_be_providedName = $service_to_be_providedObj->servicetobeprovided;
 				}
 			}
 
@@ -1878,7 +1885,7 @@ class tl_bllcase_notifications extends Backend
 			.'Last Name: '.$dc->activeRecord->last_name."\n"
 			.'Employee ID: '.$dc->activeRecord->personal_nr."\n"
 			.'Employer Request: '.$permit_typeName."\n"
-			.'Request Type: '.$dc->activeRecord->service_to_be_provided."\n"
+			.'Request Type: '.$service_to_be_providedName."\n"
 			.'Client name: '.$dc->activeRecord->client_name."\n"
 			.'Project name: '.$dc->activeRecord->project_name."\n"
 			.'Canton: '.$cantonName."\n"
