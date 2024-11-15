@@ -1213,11 +1213,11 @@ $GLOBALS['TL_DCA']['tl_bllcase'] = array
 				'maxlength'         => 2048000000     // Maximum file size (ignored if you use chunking!
 			],
 			// Notification Fileupload
-			'save_callback'   => array
+			/*'save_callback'   => array
 			(
 				array('tl_bllcase_notifications', 'newUpload_degree'),
 				//array('tl_bllcase_functions', 'saveupload_degree')
-			),
+			),*/
 			'sql' => "blob NULL"
 		),
 		'upload_degree_0' => array
