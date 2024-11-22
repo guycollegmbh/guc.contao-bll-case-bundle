@@ -1329,17 +1329,20 @@ $GLOBALS['TL_DCA']['tl_bllcase'] = array
 			'eval' 			  => array('fieldType' => 'checkbox','filesOnly' => true,'extensions' => 'jpg,jpeg,gif,png,pdf,doc,docx,xls,xlsx,ppt,pptx,zip'),
 			'sql'             => "blob NULL"
 		),
-		'upload_cv' => array
-		(
-			'label'           => $GLOBALS['TL_LANG']['tl_bllcase']['upload_cv'],
-			'exclude'         => true,
-			'inputType' 	  => 'filelink',
-			'save_callback' => array
-			(
-				array('tl_bllcase_getOldFilePaths', 'getCv')
-			),
-			'sql'             => "blob NULL"
-		),
+	
+		foreach (range(0, 9) as $i) {
+			$fieldName = $i === 0 ? 'upload_cv' : "upload_cv_$i";
+			
+			$GLOBALS['TL_DCA']['tl_bllcase']['fields'][$fieldName] = array(
+				'label'        => $GLOBALS['TL_LANG']['tl_bllcase'][$fieldName],
+				'exclude'      => true,
+				'inputType'    => 'filelink',
+				'save_callback' => array(
+					array('tl_bllcase_getOldFilePaths', 'getCv' . ($i ?: ''))
+				),
+				'sql'          => "blob NULL"
+			);
+		 },
 		'upload_employment_contract' => array
 		(
 			'label'           => $GLOBALS['TL_LANG']['tl_bllcase']['upload_employment_contract'],
@@ -2258,18 +2261,47 @@ class tl_bllupdateuser extends Backend
 //Alle Dateien
 class tl_bllcase_getOldFilePaths extends Backend
 {
-   public function getCv($varValue, DataContainer $dc)
-   {
-       $file = $dc->activeRecord->upload_cv;
-       $fileName = pathinfo($file, PATHINFO_FILENAME);
-	   
-       $link = sprintf(
-           '<div><a href="%s" target="_blank">%s</a></div>',
-           $file,
-           $fileName
-       );
-       return $link;
-   }
+    protected function createLink($field, $dc)
+    {
+        $file = $dc->activeRecord->$field;
+        $fileName = pathinfo($file, PATHINFO_FILENAME);
+        
+        return sprintf(
+            '<div><a href="%s" target="_blank">%s</a></div>',
+            $file,
+            $fileName
+        );
+    }
+
+    public function getCv($varValue, DataContainer $dc)
+    {
+        return $this->createLink('upload_cv', $dc);
+    }
+
+    public function getCv0($varValue, DataContainer $dc)
+    {
+        return $this->createLink('upload_cv_0', $dc);
+    }
+
+    public function getCv1($varValue, DataContainer $dc)
+    {
+        return $this->createLink('upload_cv_1', $dc);
+    }
+
+    public function getCv2($varValue, DataContainer $dc)
+    {
+        return $this->createLink('upload_cv_2', $dc);
+    }
+
+    public function getCv3($varValue, DataContainer $dc)
+    {
+        return $this->createLink('upload_cv_3', $dc);
+    }
+
+    public function getCv4($varValue, DataContainer $dc)
+    {
+        return $this->createLink('upload_cv_4', $dc);
+    }
 }
 
 class CheckPermissionCallback extends Backend
