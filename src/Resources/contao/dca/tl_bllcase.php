@@ -2502,17 +2502,19 @@ $GLOBALS['TL_DCA']['tl_bllcase']['config']['oncopy_callback'][] = ['CheckPermiss
 $GLOBALS['TL_DCA']['tl_bllcase']['config']['onsubmit_callback'][] = ['CheckPermissionCallback', 'onsubmit_callback'];
 
 
-// Am Anfang der Datei definieren
 $cvFields = ['upload_cv', 'upload_cv_0', 'upload_cv_1', 'upload_cv_2', 'upload_cv_3'];
 $fields = array();
 
-// Loop über alle Felder
 foreach ($cvFields as $field) {
    $fields[$field] = array(
        'label'           => $GLOBALS['TL_LANG']['tl_bllcase'][$field],
        'exclude'         => true,
+       'input_type'      => 'text', // Hinzugefügt
        'label_callback'  => function($row, $label, DataContainer $dc) use ($field) {
-           $file = $row[$field];
+           // Debug
+           var_dump($row[$field]);
+           
+           $file = deserialize($row[$field]); // Deserialisierung hinzugefügt
            if (!$file || !file_exists(TL_ROOT . '/' . $file)) {
                return $label;
            }
@@ -2524,11 +2526,12 @@ foreach ($cvFields as $field) {
                end($filename)
            );
        },
-       'sql'            => "blob NULL"
+       'sql'            => "blob NULL",
+       'eval'           => array('readonly' => true) // Optional, um das Feld schreibgeschützt zu machen
    );
 }
 
-// Am Ende der DCA-Konfiguration
+// Bestehende DCA-Felder mit den neuen Feldern zusammenführen
 $GLOBALS['TL_DCA']['tl_bllcase']['fields'] = array_merge(
    $GLOBALS['TL_DCA']['tl_bllcase']['fields'],
    $fields
