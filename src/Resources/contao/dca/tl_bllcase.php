@@ -1329,20 +1329,127 @@ $GLOBALS['TL_DCA']['tl_bllcase'] = array
 			'eval' 			  => array('fieldType' => 'checkbox','filesOnly' => true,'extensions' => 'jpg,jpeg,gif,png,pdf,doc,docx,xls,xlsx,ppt,pptx,zip'),
 			'sql'             => "blob NULL"
 		),
-	
-		foreach (range(0, 9) as $i) {
-			$fieldName = $i === 0 ? 'upload_cv' : "upload_cv_$i";
-			
-			$GLOBALS['TL_DCA']['tl_bllcase']['fields'][$fieldName] = array(
-				'label'        => $GLOBALS['TL_LANG']['tl_bllcase'][$fieldName],
-				'exclude'      => true,
-				'inputType'    => 'filelink',
-				'save_callback' => array(
-					array('tl_bllcase_getOldFilePaths', 'getCv' . ($i ?: ''))
-				),
-				'sql'          => "blob NULL"
-			);
-		 },
+		'upload_cv' => array
+		(
+			'label'           => $GLOBALS['TL_LANG']['tl_bllcase']['upload_cv'],
+			'exclude'         => true,
+			'inputType' 	  => 'filelink',
+			'save_callback' => array
+			(
+				array('tl_bllcase_getOldFilePaths', 'getCv')
+			),
+			'sql'             => "blob NULL"
+		),
+		'upload_cv_0' => array
+		(
+			'label'           => $GLOBALS['TL_LANG']['tl_bllcase']['upload_cv_0'],
+			'exclude'         => true,
+			'inputType' 	  => 'filelink',
+			'save_callback' => array
+			(
+				array('tl_bllcase_getOldFilePaths', 'getCv0')
+			),
+			'sql'             => "blob NULL"
+		),
+		'upload_cv_1' => array
+		(
+			'label'           => $GLOBALS['TL_LANG']['tl_bllcase']['upload_cv_1'],
+			'exclude'         => true,
+			'inputType' 	  => 'filelink',
+			'save_callback' => array
+			(
+				array('tl_bllcase_getOldFilePaths', 'getCv1')
+			),
+			'sql'             => "blob NULL"
+		),
+		'upload_cv_2' => array
+		(
+			'label'           => $GLOBALS['TL_LANG']['tl_bllcase']['upload_cv_2'],
+			'exclude'         => true,
+			'inputType' 	  => 'filelink',
+			'save_callback' => array
+			(
+				array('tl_bllcase_getOldFilePaths', 'getCv2')
+			),
+			'sql'             => "blob NULL"
+		),
+		'upload_cv_3' => array
+		(
+			'label'           => $GLOBALS['TL_LANG']['tl_bllcase']['upload_cv_3'],
+			'exclude'         => true,
+			'inputType' 	  => 'filelink',
+			'save_callback' => array
+			(
+				array('tl_bllcase_getOldFilePaths', 'getCv3')
+			),
+			'sql'             => "blob NULL"
+		),
+		'upload_cv_4' => array
+		(
+			'label'           => $GLOBALS['TL_LANG']['tl_bllcase']['upload_cv_4'],
+			'exclude'         => true,
+			'inputType' 	  => 'filelink',
+			'save_callback' => array
+			(
+				array('tl_bllcase_getOldFilePaths', 'getCv4')
+			),
+			'sql'             => "blob NULL"
+		),
+		'upload_cv_5' => array
+		(
+			'label'           => $GLOBALS['TL_LANG']['tl_bllcase']['upload_cv_5'],
+			'exclude'         => true,
+			'inputType' 	  => 'filelink',
+			'save_callback' => array
+			(
+				array('tl_bllcase_getOldFilePaths', 'getCv5')
+			),
+			'sql'             => "blob NULL"
+		),
+		'upload_cv_6' => array
+		(
+			'label'           => $GLOBALS['TL_LANG']['tl_bllcase']['upload_cv_6'],
+			'exclude'         => true,
+			'inputType' 	  => 'filelink',
+			'save_callback' => array
+			(
+				array('tl_bllcase_getOldFilePaths', 'getCv6')
+			),
+			'sql'             => "blob NULL"
+		),
+		'upload_cv_7' => array
+		(
+			'label'           => $GLOBALS['TL_LANG']['tl_bllcase']['upload_cv_7'],
+			'exclude'         => true,
+			'inputType' 	  => 'filelink',
+			'save_callback' => array
+			(
+				array('tl_bllcase_getOldFilePaths', 'getCv7')
+			),
+			'sql'             => "blob NULL"
+		),
+		'upload_cv_8' => array
+		(
+			'label'           => $GLOBALS['TL_LANG']['tl_bllcase']['upload_cv_8'],
+			'exclude'         => true,
+			'inputType' 	  => 'filelink',
+			'save_callback' => array
+			(
+				array('tl_bllcase_getOldFilePaths', 'getCv8')
+			),
+			'sql'             => "blob NULL"
+		),
+		'upload_cv_9' => array
+		(
+			'label'           => $GLOBALS['TL_LANG']['tl_bllcase']['upload_cv_9'],
+			'exclude'         => true,
+			'inputType' 	  => 'filelink',
+			'save_callback' => array
+			(
+				array('tl_bllcase_getOldFilePaths', 'getCv9')
+			),
+			'sql'             => "blob NULL"
+		),
 		'upload_employment_contract' => array
 		(
 			'label'           => $GLOBALS['TL_LANG']['tl_bllcase']['upload_employment_contract'],
@@ -2301,6 +2408,31 @@ class tl_bllcase_getOldFilePaths extends Backend
     public function getCv4($varValue, DataContainer $dc)
     {
         return $this->createLink('upload_cv_4', $dc);
+    }
+
+	public function getCv5($varValue, DataContainer $dc)
+    {
+        return $this->createLink('upload_cv_5', $dc);
+    }
+
+	public function getCv6($varValue, DataContainer $dc)
+    {
+        return $this->createLink('upload_cv_6', $dc);
+    }
+
+	public function getCv7($varValue, DataContainer $dc)
+    {
+        return $this->createLink('upload_cv_7', $dc);
+    }
+
+	public function getCv8($varValue, DataContainer $dc)
+    {
+        return $this->createLink('upload_cv_8', $dc);
+    }
+
+	public function getCv9($varValue, DataContainer $dc)
+    {
+        return $this->createLink('upload_cv_9', $dc);
     }
 }
 
