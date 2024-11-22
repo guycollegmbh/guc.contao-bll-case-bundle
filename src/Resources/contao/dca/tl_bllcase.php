@@ -1344,17 +1344,23 @@ $GLOBALS['TL_DCA']['tl_bllcase'] = array
 			'eval' 			  => array('fieldType' => 'checkbox','filesOnly' => true,'extensions' => 'jpg,jpeg,gif,png,pdf,doc,docx,xls,xlsx,ppt,pptx,zip'),
 			'sql'             => "blob NULL"
 		),
-		'upload_cv_0' => array
-		(
-			'label'           => $GLOBALS['TL_LANG']['tl_bllcase']['upload_cv_0'],
-			'filter'          => false,
-			'search'          => false,
-			'exclude'         => true,
-			'sorting'         => false,
-			'inputType' 	  => 'fileTree',
-			'eval' 			  => array('fieldType' => 'checkbox','filesOnly' => true,'extensions' => 'jpg,jpeg,gif,png,pdf,doc,docx,xls,xlsx,ppt,pptx,zip'),
-			'sql'             => "blob NULL"
-		),
+		'upload_cv_0' => array(
+		'label'           => $GLOBALS['TL_LANG']['tl_bllcase']['upload_cv_0'],
+		'exclude'         => true,
+		'label_callback'  => function($row, $label, DataContainer $dc) {
+			$file = $row['upload_cv_0'];  // direktes Auslesen des Pfads
+			if (!$file || !file_exists(TL_ROOT . '/' . $file)) {
+				return $label;
+			}
+
+			return sprintf(
+				'<div><a href="%s" target="_blank">%s</a></div>',
+				$file,
+				basename($file)
+			);
+		},
+		'sql'            => "blob NULL"
+		)
 		'upload_cv_1' => array
 		(
 			'label'           => $GLOBALS['TL_LANG']['tl_bllcase']['upload_cv_1'],
