@@ -2262,16 +2262,13 @@ class tl_bllcase_getOldFilePaths extends Backend
     {
         $file = $dc->activeRecord->upload_cv;
         
-        // Debug
-        var_dump($file);
-        
-        // Nur den Dateinamen extrahieren
-        $fileName = basename($file);  // oder alternativ pathinfo($file, PATHINFO_BASENAME)
+        // Dateinamen aus dem Pfad extrahieren
+        $fileName = preg_match('/[^\/]+$/', $file, $matches) ? $matches[0] : $file;
         
         $link = sprintf(
             '<div><a href="%s" target="_blank">%s</a></div>',
-            $file,    // vollständiger Pfad für den Link
-            $fileName // nur der Dateiname für den Anzeigetext
+            $file,
+            $fileName
         );
         return $link;
     }
