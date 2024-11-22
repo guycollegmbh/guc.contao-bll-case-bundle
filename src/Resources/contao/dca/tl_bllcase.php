@@ -5,7 +5,6 @@ $userBE = $this->User->name;
 $idusrfolder = \Input::get('id');
 $casePath= 'files/assets/cases/'.$idusrfolder;
 
-
 // Zuerst die cvFields definieren
 $cvFields = ['upload_cv', 'upload_cv_0', 'upload_cv_1', 'upload_cv_2', 'upload_cv_3', 'upload_cv_4'];
 
