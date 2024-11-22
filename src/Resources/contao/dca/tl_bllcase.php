@@ -4,7 +4,7 @@ $userBE = $this->User->name;
 //ID USER FOLDER
 $idusrfolder = \Input::get('id');
 $casePath= 'files/assets/cases/'.$idusrfolder;
-
+$cvFields = ['upload_cv', 'upload_cv_0', 'upload_cv_1', 'upload_cv_2', 'upload_cv_3', 'upload_cv_4'];
 /**
  * Table tl_bllcase
  */
@@ -1344,7 +1344,7 @@ $GLOBALS['TL_DCA']['tl_bllcase'] = array
 			'eval' 			  => array('fieldType' => 'checkbox','filesOnly' => true,'extensions' => 'jpg,jpeg,gif,png,pdf,doc,docx,xls,xlsx,ppt,pptx,zip'),
 			'sql'             => "blob NULL"
 		),*/
-		$cvFields = ['upload_cv', 'upload_cv_0', 'upload_cv_1', 'upload_cv_2', 'upload_cv_3', 'upload_cv_4'];
+		
 		foreach ($cvFields as $field) {
 			$GLOBALS['TL_DCA']['tl_bllcase']['fields'][$field] = array(
 				'label'         => $GLOBALS['TL_LANG']['tl_bllcase'][$field],
