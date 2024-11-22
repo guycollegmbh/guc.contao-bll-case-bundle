@@ -1462,7 +1462,7 @@ $GLOBALS['TL_DCA']['tl_bllcase'] = array
 				),
 				'sql'             => "blob NULL"
 			),
-		}
+		},
 		'upload_employment_contract' => array
 		(
 			'label'           => $GLOBALS['TL_LANG']['tl_bllcase']['upload_employment_contract'],
