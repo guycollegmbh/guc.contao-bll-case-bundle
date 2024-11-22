@@ -85,7 +85,7 @@ $GLOBALS['TL_DCA']['tl_bllcase'] = array
 	'palettes' => array
 	(
 		'__selector__'  => array('checkbox_salary_request'),
-		'default'       => '{legend_personal_data},personal_nr,zemis_no,first_name,middle_name,last_name,date_of_birth,email_adresse,martial_status,nationality,religion,eu,country_of_residence,parent_information;{legend_request_data},reference_nr,checkbox_salary_request,initiator_name,location_country,location_canton,employment_ch,permit_type,service_to_be_provided,request,contact_person,expected_star_date,declared_gross_salary;{legend_comments},accenture_actions,comment_sp,comment_ac,internal_comments;{legend_application_data},application_status,assignee_status,send_sp,case_complete,send_awa,awa_approval,bfm_approval,migrationsamt_approval,relevant_approval_date,cancelled_rejected_date,visa_received,permit_received,immirgation_completed,permit_valid_until,followup_date,registered_switzerland,roll_of_date;{legend_files},upload_degree,upload_cv,upload_cv_0,upload_cv_1,upload_cv_2,upload_cv_3,upload_cv_4,upload_cv_5,upload_cv_6,upload_cv_7,upload_cv_8,upload_cv_9;{legend_employment_data},company,employment_eu,employment_branch,date_of_hire,online_days;{legend_internal_data},original_request,comment_sla,invoice_month,last_update_user;{legend_project_data},client_name,client_group_name,project_name,project_group_name,project_address,wbs,billing_entity'
+		'default'       => '{legend_personal_data},personal_nr,zemis_no,first_name,middle_name,last_name,date_of_birth,email_adresse,martial_status,nationality,religion,eu,country_of_residence,parent_information;{legend_request_data},reference_nr,checkbox_salary_request,initiator_name,location_country,location_canton,employment_ch,permit_type,service_to_be_provided,request,contact_person,expected_star_date,declared_gross_salary;{legend_comments},accenture_actions,comment_sp,comment_ac,internal_comments;{legend_application_data},application_status,assignee_status,send_sp,case_complete,send_awa,awa_approval,bfm_approval,migrationsamt_approval,relevant_approval_date,cancelled_rejected_date,visa_received,permit_received,immirgation_completed,permit_valid_until,followup_date,registered_switzerland,roll_of_date;{legend_files},upload_degree,upload_cv;{legend_employment_data},company,employment_eu,employment_branch,date_of_hire,online_days;{legend_internal_data},original_request,comment_sla,invoice_month,last_update_user;{legend_project_data},client_name,client_group_name,project_name,project_group_name,project_address,wbs,billing_entity'
 	),
 	// Subpalettes
 	'subpalettes' => array
@@ -1332,121 +1332,12 @@ $GLOBALS['TL_DCA']['tl_bllcase'] = array
 		'upload_cv' => array
 		(
 			'label'           => $GLOBALS['TL_LANG']['tl_bllcase']['upload_cv'],
+			'search'          => false,
 			'exclude'         => true,
 			'inputType' 	  => 'filelink',
 			'save_callback' => array
 			(
 				array('tl_bllcase_getOldFilePaths', 'getCv')
-			),
-			'sql'             => "blob NULL"
-		),
-		'upload_cv_0' => array
-		(
-			'label'           => $GLOBALS['TL_LANG']['tl_bllcase']['upload_cv_0'],
-			'exclude'         => true,
-			'inputType' 	  => 'filelink',
-			'save_callback' => array
-			(
-				array('tl_bllcase_getOldFilePaths', 'getCv0')
-			),
-			'sql'             => "blob NULL"
-		),
-		'upload_cv_1' => array
-		(
-			'label'           => $GLOBALS['TL_LANG']['tl_bllcase']['upload_cv_1'],
-			'exclude'         => true,
-			'inputType' 	  => 'filelink',
-			'save_callback' => array
-			(
-				array('tl_bllcase_getOldFilePaths', 'getCv1')
-			),
-			'sql'             => "blob NULL"
-		),
-		'upload_cv_2' => array
-		(
-			'label'           => $GLOBALS['TL_LANG']['tl_bllcase']['upload_cv_2'],
-			'exclude'         => true,
-			'inputType' 	  => 'filelink',
-			'save_callback' => array
-			(
-				array('tl_bllcase_getOldFilePaths', 'getCv2')
-			),
-			'sql'             => "blob NULL"
-		),
-		'upload_cv_3' => array
-		(
-			'label'           => $GLOBALS['TL_LANG']['tl_bllcase']['upload_cv_3'],
-			'exclude'         => true,
-			'inputType' 	  => 'filelink',
-			'save_callback' => array
-			(
-				array('tl_bllcase_getOldFilePaths', 'getCv3')
-			),
-			'sql'             => "blob NULL"
-		),
-		'upload_cv_4' => array
-		(
-			'label'           => $GLOBALS['TL_LANG']['tl_bllcase']['upload_cv_4'],
-			'exclude'         => true,
-			'inputType' 	  => 'filelink',
-			'save_callback' => array
-			(
-				array('tl_bllcase_getOldFilePaths', 'getCv4')
-			),
-			'sql'             => "blob NULL"
-		),
-		'upload_cv_5' => array
-		(
-			'label'           => $GLOBALS['TL_LANG']['tl_bllcase']['upload_cv_5'],
-			'exclude'         => true,
-			'inputType' 	  => 'filelink',
-			'save_callback' => array
-			(
-				array('tl_bllcase_getOldFilePaths', 'getCv5')
-			),
-			'sql'             => "blob NULL"
-		),
-		'upload_cv_6' => array
-		(
-			'label'           => $GLOBALS['TL_LANG']['tl_bllcase']['upload_cv_6'],
-			'exclude'         => true,
-			'inputType' 	  => 'filelink',
-			'save_callback' => array
-			(
-				array('tl_bllcase_getOldFilePaths', 'getCv6')
-			),
-			'sql'             => "blob NULL"
-		),
-		'upload_cv_7' => array
-		(
-			'label'           => $GLOBALS['TL_LANG']['tl_bllcase']['upload_cv_7'],
-			'exclude'         => true,
-			'inputType' 	  => 'filelink',
-			'save_callback' => array
-			(
-				array('tl_bllcase_getOldFilePaths', 'getCv7')
-			),
-			'sql'             => "blob NULL"
-		),
-		'upload_cv_8' => array
-		(
-			'label'           => $GLOBALS['TL_LANG']['tl_bllcase']['upload_cv_8'],
-			'exclude'         => true,
-			'inputType' 	  => 'filelink',
-			'save_callback' => array
-			(
-				array('tl_bllcase_getOldFilePaths', 'getCv8')
-			),
-			'sql'             => "blob NULL"
-		),
-		'upload_cv_9' => array
-		(
-			'label'           => $GLOBALS['TL_LANG']['tl_bllcase']['upload_cv_9'],
-			'exclude'         => true,
-			'inputType' 	  => 'filelink',
-			'save_callback' => array
-			(
-				array('tl_bllcase_getOldFilePaths', 'getCv9')
 			),
 			'sql'             => "blob NULL"
 		),
@@ -2368,72 +2259,11 @@ class tl_bllupdateuser extends Backend
 //Alle Dateien
 class tl_bllcase_getOldFilePaths extends Backend
 {
-    protected function createLink($field, $dc)
-    {
-        $file = $dc->activeRecord->$field;
-        $fileName = pathinfo($file, PATHINFO_FILENAME);
-        
-        return sprintf(
-            '<div><a href="%s" target="_blank">%s</a></div>',
-            $file,
-            $fileName
-        );
-    }
-
-    public function getCv($varValue, DataContainer $dc)
-    {
-        return $this->createLink('upload_cv', $dc);
-    }
-
-    public function getCv0($varValue, DataContainer $dc)
-    {
-        return $this->createLink('upload_cv_0', $dc);
-    }
-
-    public function getCv1($varValue, DataContainer $dc)
-    {
-        return $this->createLink('upload_cv_1', $dc);
-    }
-
-    public function getCv2($varValue, DataContainer $dc)
-    {
-        return $this->createLink('upload_cv_2', $dc);
-    }
-
-    public function getCv3($varValue, DataContainer $dc)
-    {
-        return $this->createLink('upload_cv_3', $dc);
-    }
-
-    public function getCv4($varValue, DataContainer $dc)
-    {
-        return $this->createLink('upload_cv_4', $dc);
-    }
-
-	public function getCv5($varValue, DataContainer $dc)
-    {
-        return $this->createLink('upload_cv_5', $dc);
-    }
-
-	public function getCv6($varValue, DataContainer $dc)
-    {
-        return $this->createLink('upload_cv_6', $dc);
-    }
-
-	public function getCv7($varValue, DataContainer $dc)
-    {
-        return $this->createLink('upload_cv_7', $dc);
-    }
-
-	public function getCv8($varValue, DataContainer $dc)
-    {
-        return $this->createLink('upload_cv_8', $dc);
-    }
-
-	public function getCv9($varValue, DataContainer $dc)
-    {
-        return $this->createLink('upload_cv_9', $dc);
-    }
+	//Speichern der bestehenden Files (Pfade) in den Datenbanktabellen
+	public function getCv($varValue, DataContainer $dc)
+	{
+		return $dc->activeRecord->upload_cv;
+	}
 }
 
 class CheckPermissionCallback extends Backend
