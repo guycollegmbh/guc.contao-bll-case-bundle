@@ -2258,20 +2258,18 @@ class tl_bllupdateuser extends Backend
 //Alle Dateien
 class tl_bllcase_getOldFilePaths extends Backend
 {
-    public function getCv($varValue, DataContainer $dc)
-    {
-        $file = $dc->activeRecord->upload_cv;
-        
-        // Dateinamen aus dem Pfad extrahieren
-        $fileName = preg_match('/[^\/]+$/', $file, $matches) ? $matches[0] : $file;
-        
-        $link = sprintf(
-            '<div><a href="%s" target="_blank">%s</a></div>',
-            $file,
-            $fileName
-        );
-        return $link;
-    }
+   public function getCv($varValue, DataContainer $dc)
+   {
+       $file = $dc->activeRecord->upload_cv;
+       $fileName = pathinfo($file, PATHINFO_FILENAME);
+	   
+       $link = sprintf(
+           '<div><a href="%s" target="_blank">%s</a></div>',
+           $file,
+           $fileName
+       );
+       return $link;
+   }
 }
 
 class CheckPermissionCallback extends Backend
