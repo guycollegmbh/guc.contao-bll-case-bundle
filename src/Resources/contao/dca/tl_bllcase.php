@@ -1329,7 +1329,7 @@ $GLOBALS['TL_DCA']['tl_bllcase'] = array
 			'eval' 			  => array('fieldType' => 'checkbox','filesOnly' => true,'extensions' => 'jpg,jpeg,gif,png,pdf,doc,docx,xls,xlsx,ppt,pptx,zip'),
 			'sql'             => "blob NULL"
 		),
-		/*'upload_cv' => array
+		'upload_cv' => array
 		(
 			'label'           => $GLOBALS['TL_LANG']['tl_bllcase']['upload_cv'],
 			'filter'          => false,
@@ -1463,7 +1463,7 @@ $GLOBALS['TL_DCA']['tl_bllcase'] = array
 			'inputType' 	  => 'fileTree',
 			'eval' 			  => array('fieldType' => 'checkbox','filesOnly' => true,'extensions' => 'jpg,jpeg,gif,png,pdf,doc,docx,xls,xlsx,ppt,pptx,zip'),
 			'sql'             => "blob NULL"
-		),*/
+		),
 		'upload_employment_contract' => array
 		(
 			'label'           => $GLOBALS['TL_LANG']['tl_bllcase']['upload_employment_contract'],
@@ -2500,39 +2500,3 @@ class CheckPermissionCallback extends Backend
 $GLOBALS['TL_DCA']['tl_bllcase']['config']['onload_callback'][] = ['CheckPermissionCallback', 'checkPermission'];
 $GLOBALS['TL_DCA']['tl_bllcase']['config']['oncopy_callback'][] = ['CheckPermissionCallback', 'oncopy_callback'];
 $GLOBALS['TL_DCA']['tl_bllcase']['config']['onsubmit_callback'][] = ['CheckPermissionCallback', 'onsubmit_callback'];
-
-
-$cvFields = ['upload_cv', 'upload_cv_0', 'upload_cv_1', 'upload_cv_2', 'upload_cv_3'];
-$fields = array();
-
-foreach ($cvFields as $field) {
-   $fields[$field] = array(
-       'label'           => $GLOBALS['TL_LANG']['tl_bllcase'][$field],
-       'exclude'         => true,
-       'input_type'      => 'text', // Hinzugefügt
-       'label_callback'  => function($row, $label, DataContainer $dc) use ($field) {
-           // Debug
-           var_dump($row[$field]);
-           
-           $file = deserialize($row[$field]); // Deserialisierung hinzugefügt
-           if (!$file || !file_exists(TL_ROOT . '/' . $file)) {
-               return $label;
-           }
-
-           $filename = explode('/', $file);
-           return sprintf(
-               '<div><a href="%s" target="_blank">%s</a></div>',
-               $file,
-               end($filename)
-           );
-       },
-       'sql'            => "blob NULL",
-       'eval'           => array('readonly' => true) // Optional, um das Feld schreibgeschützt zu machen
-   );
-}
-
-// Bestehende DCA-Felder mit den neuen Feldern zusammenführen
-$GLOBALS['TL_DCA']['tl_bllcase']['fields'] = array_merge(
-   $GLOBALS['TL_DCA']['tl_bllcase']['fields'],
-   $fields
-);
