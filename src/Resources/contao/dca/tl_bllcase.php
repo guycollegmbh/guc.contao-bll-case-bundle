@@ -1329,7 +1329,7 @@ $GLOBALS['TL_DCA']['tl_bllcase'] = array
 			'eval' 			  => array('fieldType' => 'checkbox','filesOnly' => true,'extensions' => 'jpg,jpeg,gif,png,pdf,doc,docx,xls,xlsx,ppt,pptx,zip'),
 			'sql'             => "blob NULL"
 		),
-		'upload_cv' => array
+		/*'upload_cv' => array
 		(
 			'label'           => $GLOBALS['TL_LANG']['tl_bllcase']['upload_cv'],
 			'exclude'         => true,
@@ -1449,7 +1449,20 @@ $GLOBALS['TL_DCA']['tl_bllcase'] = array
 				array('tl_bllcase_getOldFilePaths', 'getCv9')
 			),
 			'sql'             => "blob NULL"
-		),
+		),*/
+		foreach (range(0, 9) as $i) {
+			$fieldName = $i === 0 ? 'upload_cv' : "upload_cv_$i";
+			
+			$fieldName => array(
+				'label'           => $GLOBALS['TL_LANG']['tl_bllcase'][$fieldName],
+				'exclude'         => true,
+				'inputType'       => 'filelink',
+				'save_callback'   => array(
+					array('tl_bllcase_getOldFilePaths', 'getCv' . ($i ?: ''))
+				),
+				'sql'             => "blob NULL"
+			),
+		}
 		'upload_employment_contract' => array
 		(
 			'label'           => $GLOBALS['TL_LANG']['tl_bllcase']['upload_employment_contract'],
