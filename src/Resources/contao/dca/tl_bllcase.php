@@ -1329,141 +1329,17 @@ $GLOBALS['TL_DCA']['tl_bllcase'] = array
 			'eval' 			  => array('fieldType' => 'checkbox','filesOnly' => true,'extensions' => 'jpg,jpeg,gif,png,pdf,doc,docx,xls,xlsx,ppt,pptx,zip'),
 			'sql'             => "blob NULL"
 		),
-		/*'upload_cv' => array
+		'upload_cv' => array
 		(
 			'label'           => $GLOBALS['TL_LANG']['tl_bllcase']['upload_cv'],
-			'filter'          => false,
-			'search'          => false,
 			'exclude'         => true,
-			'sorting'         => false,
 			'inputType' 	  => 'filelink',
 			'save_callback' => array
 			(
 				array('tl_bllcase_getOldFilePaths', 'getCv')
 			),
-			'eval' 			  => array('fieldType' => 'checkbox','filesOnly' => true,'extensions' => 'jpg,jpeg,gif,png,pdf,doc,docx,xls,xlsx,ppt,pptx,zip'),
 			'sql'             => "blob NULL"
 		),
-		'upload_cv_0' => array(
-			'label'           => $GLOBALS['TL_LANG']['tl_bllcase']['upload_cv_0'],
-			'exclude'         => true,
-			'label_callback'  => function($row, $label, DataContainer $dc) {
-				$file = $row['upload_cv_0'];
-				if (!$file || !file_exists(TL_ROOT . '/' . $file)) {
-					return $label;
-				}
-				
-				// Debug-Ausgabe
-				echo "Kompletter Pfad: " . $file . "<br>";
-				echo "Basename: " . basename($file) . "<br>";
-				
-				return sprintf(
-					'<div><a href="%s" target="_blank">%s</a></div>',
-					$file,
-					pathinfo($file, PATHINFO_BASENAME)  // Alternative zu basename()
-				);
-			},
-			'sql'            => "blob NULL"
-		),
-		'upload_cv_1' => array
-		(
-			'label'           => $GLOBALS['TL_LANG']['tl_bllcase']['upload_cv_1'],
-			'filter'          => false,
-			'search'          => false,
-			'exclude'         => true,
-			'sorting'         => false,
-			'inputType' 	  => 'fileTree',
-			'eval' 			  => array('fieldType' => 'checkbox','filesOnly' => true,'extensions' => 'jpg,jpeg,gif,png,pdf,doc,docx,xls,xlsx,ppt,pptx,zip'),
-			'sql'             => "blob NULL"
-		),
-		'upload_cv_2' => array
-		(
-			'label'           => $GLOBALS['TL_LANG']['tl_bllcase']['upload_cv_2'],
-			'filter'          => false,
-			'search'          => false,
-			'exclude'         => true,
-			'sorting'         => false,
-			'inputType' 	  => 'fileTree',
-			'eval' 			  => array('fieldType' => 'checkbox','filesOnly' => true,'extensions' => 'jpg,jpeg,gif,png,pdf,doc,docx,xls,xlsx,ppt,pptx,zip'),
-			'sql'             => "blob NULL"
-		),
-		'upload_cv_3' => array
-		(
-			'label'           => $GLOBALS['TL_LANG']['tl_bllcase']['upload_cv_3'],
-			'filter'          => false,
-			'search'          => false,
-			'exclude'         => true,
-			'sorting'         => false,
-			'inputType' 	  => 'fileTree',
-			'eval' 			  => array('fieldType' => 'checkbox','filesOnly' => true,'extensions' => 'jpg,jpeg,gif,png,pdf,doc,docx,xls,xlsx,ppt,pptx,zip'),
-			'sql'             => "blob NULL"
-		),
-		'upload_cv_4' => array
-		(
-			'label'           => $GLOBALS['TL_LANG']['tl_bllcase']['upload_cv_4'],
-			'filter'          => false,
-			'search'          => false,
-			'exclude'         => true,
-			'sorting'         => false,
-			'inputType' 	  => 'fileTree',
-			'eval' 			  => array('fieldType' => 'checkbox','filesOnly' => true,'extensions' => 'jpg,jpeg,gif,png,pdf,doc,docx,xls,xlsx,ppt,pptx,zip'),
-			'sql'             => "blob NULL"
-		),
-		'upload_cv_5' => array
-		(
-			'label'           => $GLOBALS['TL_LANG']['tl_bllcase']['upload_cv_5'],
-			'filter'          => false,
-			'search'          => false,
-			'exclude'         => true,
-			'sorting'         => false,
-			'inputType' 	  => 'fileTree',
-			'eval' 			  => array('fieldType' => 'checkbox','filesOnly' => true,'extensions' => 'jpg,jpeg,gif,png,pdf,doc,docx,xls,xlsx,ppt,pptx,zip'),
-			'sql'             => "blob NULL"
-		),
-		'upload_cv_6' => array
-		(
-			'label'           => $GLOBALS['TL_LANG']['tl_bllcase']['upload_cv_6'],
-			'filter'          => false,
-			'search'          => false,
-			'exclude'         => true,
-			'sorting'         => false,
-			'inputType' 	  => 'fileTree',
-			'eval' 			  => array('fieldType' => 'checkbox','filesOnly' => true,'extensions' => 'jpg,jpeg,gif,png,pdf,doc,docx,xls,xlsx,ppt,pptx,zip'),
-			'sql'             => "blob NULL"
-		),
-		'upload_cv_7' => array
-		(
-			'label'           => $GLOBALS['TL_LANG']['tl_bllcase']['upload_cv_7'],
-			'filter'          => false,
-			'search'          => false,
-			'exclude'         => true,
-			'sorting'         => false,
-			'inputType' 	  => 'fileTree',
-			'eval' 			  => array('fieldType' => 'checkbox','filesOnly' => true,'extensions' => 'jpg,jpeg,gif,png,pdf,doc,docx,xls,xlsx,ppt,pptx,zip'),
-			'sql'             => "blob NULL"
-		),
-		'upload_cv_8' => array
-		(
-			'label'           => $GLOBALS['TL_LANG']['tl_bllcase']['upload_cv_8'],
-			'filter'          => false,
-			'search'          => false,
-			'exclude'         => true,
-			'sorting'         => false,
-			'inputType' 	  => 'fileTree',
-			'eval' 			  => array('fieldType' => 'checkbox','filesOnly' => true,'extensions' => 'jpg,jpeg,gif,png,pdf,doc,docx,xls,xlsx,ppt,pptx,zip'),
-			'sql'             => "blob NULL"
-		),
-		'upload_cv_9' => array
-		(
-			'label'           => $GLOBALS['TL_LANG']['tl_bllcase']['upload_cv_9'],
-			'filter'          => false,
-			'search'          => false,
-			'exclude'         => true,
-			'sorting'         => false,
-			'inputType' 	  => 'fileTree',
-			'eval' 			  => array('fieldType' => 'checkbox','filesOnly' => true,'extensions' => 'jpg,jpeg,gif,png,pdf,doc,docx,xls,xlsx,ppt,pptx,zip'),
-			'sql'             => "blob NULL"
-		),*/
 		'upload_employment_contract' => array
 		(
 			'label'           => $GLOBALS['TL_LANG']['tl_bllcase']['upload_employment_contract'],
@@ -2382,11 +2258,16 @@ class tl_bllupdateuser extends Backend
 //Alle Dateien
 class tl_bllcase_getOldFilePaths extends Backend
 {
-	//Speichern der bestehenden Files (Pfade) in den Datenbanktabellen
-	public function getCv($varValue, DataContainer $dc)
-	{
-		return $dc->activeRecord->upload_cv;
-	}
+    public function getCv($varValue, DataContainer $dc)
+    {
+        $file = $dc->activeRecord->upload_cv;
+        $link = sprintf(
+            '<div><a href="%s" target="_blank">%s</a></div>',
+            $file,
+            pathinfo($file, PATHINFO_BASENAME)
+        );
+        return $link;
+    }
 }
 
 class CheckPermissionCallback extends Backend
@@ -2500,50 +2381,3 @@ class CheckPermissionCallback extends Backend
 $GLOBALS['TL_DCA']['tl_bllcase']['config']['onload_callback'][] = ['CheckPermissionCallback', 'checkPermission'];
 $GLOBALS['TL_DCA']['tl_bllcase']['config']['oncopy_callback'][] = ['CheckPermissionCallback', 'oncopy_callback'];
 $GLOBALS['TL_DCA']['tl_bllcase']['config']['onsubmit_callback'][] = ['CheckPermissionCallback', 'onsubmit_callback'];
-
-
-
-// Die Felder müssen zuerst definiert werden, bevor sie ergänzt werden
-$cvFields = ['upload_cv', 'upload_cv_0', 'upload_cv_1', 'upload_cv_2', 'upload_cv_3'];
-
-// Bestehende Felder der DCA 
-$GLOBALS['TL_DCA']['tl_bllcase']['fields']['upload_cv_0'] = array(
-   'label'           => $GLOBALS['TL_LANG']['tl_bllcase']['upload_cv_0'],
-   'exclude'         => true,
-   'label_callback'  => function($row, $label, DataContainer $dc) {
-       $file = $row['upload_cv_0'];
-       if (!$file || !file_exists(TL_ROOT . '/' . $file)) {
-           return $label;
-       }
-       
-       return sprintf(
-           '<div><a href="%s" target="_blank">%s</a></div>',
-           $file,
-           pathinfo($file, PATHINFO_BASENAME)
-       );
-   },
-   'sql'            => "blob NULL"
-);
-
-// Loop für die restlichen Felder
-foreach ($cvFields as $field) {
-   if ($field !== 'upload_cv_0') { // upload_cv_0 überspringen, da bereits definiert
-       $GLOBALS['TL_DCA']['tl_bllcase']['fields'][$field] = array(
-           'label'           => $GLOBALS['TL_LANG']['tl_bllcase'][$field],
-           'exclude'         => true,
-           'label_callback'  => function($row, $label, DataContainer $dc) use ($field) {
-               $file = $row[$field];
-               if (!$file || !file_exists(TL_ROOT . '/' . $file)) {
-                   return $label;
-               }
-               
-               return sprintf(
-                   '<div><a href="%s" target="_blank">%s</a></div>',
-                   $file,
-                   pathinfo($file, PATHINFO_BASENAME)
-               );
-           },
-           'sql'            => "blob NULL"
-       );
-   }
-}
