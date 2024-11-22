@@ -1345,22 +1345,26 @@ $GLOBALS['TL_DCA']['tl_bllcase'] = array
 			'sql'             => "blob NULL"
 		),
 		'upload_cv_0' => array(
-		'label'           => $GLOBALS['TL_LANG']['tl_bllcase']['upload_cv_0'],
-		'exclude'         => true,
-		'label_callback'  => function($row, $label, DataContainer $dc) {
-			$file = $row['upload_cv_0'];  // direktes Auslesen des Pfads
-			if (!$file || !file_exists(TL_ROOT . '/' . $file)) {
-				return $label;
-			}
-
-			return sprintf(
-				'<div><a href="%s" target="_blank">%s</a></div>',
-				$file,
-				basename($file)
-			);
-		},
-		'sql'            => "blob NULL"
-	),
+			'label'           => $GLOBALS['TL_LANG']['tl_bllcase']['upload_cv_0'],
+			'exclude'         => true,
+			'label_callback'  => function($row, $label, DataContainer $dc) {
+				$file = $row['upload_cv_0'];
+				if (!$file || !file_exists(TL_ROOT . '/' . $file)) {
+					return $label;
+				}
+				
+				// Debug-Ausgabe
+				echo "Kompletter Pfad: " . $file . "<br>";
+				echo "Basename: " . basename($file) . "<br>";
+				
+				return sprintf(
+					'<div><a href="%s" target="_blank">%s</a></div>',
+					$file,
+					pathinfo($file, PATHINFO_BASENAME)  // Alternative zu basename()
+				);
+			},
+			'sql'            => "blob NULL"
+		),
 		'upload_cv_1' => array
 		(
 			'label'           => $GLOBALS['TL_LANG']['tl_bllcase']['upload_cv_1'],
