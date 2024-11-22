@@ -2503,31 +2503,47 @@ $GLOBALS['TL_DCA']['tl_bllcase']['config']['onsubmit_callback'][] = ['CheckPermi
 
 
 
+// Die Felder müssen zuerst definiert werden, bevor sie ergänzt werden
 $cvFields = ['upload_cv', 'upload_cv_0', 'upload_cv_1', 'upload_cv_2', 'upload_cv_3'];
-$fields = array();
 
-foreach ($cvFields as $field) {
-    $fields[$field] = array(
-        'label'           => $GLOBALS['TL_LANG']['tl_bllcase'][$field],
-        'exclude'         => true,
-        'label_callback'  => function($row, $label, DataContainer $dc) use ($field) {
-            $file = $row[$field];  // Direkt den Wert auslesen wie in der Einzelversion
-            if (!$file || !file_exists(TL_ROOT . '/' . $file)) {
-                return $label;
-            }
-            
-            return sprintf(
-                '<div><a href="%s" target="_blank">%s</a></div>',
-                $file,
-                pathinfo($file, PATHINFO_BASENAME)
-            );
-        },
-        'sql'            => "blob NULL"
-    );
-}
-
-// Am Ende der DCA-Konfiguration
-$GLOBALS['TL_DCA']['tl_bllcase']['fields'] = array_merge(
-    $GLOBALS['TL_DCA']['tl_bllcase']['fields'],
-    $fields
+// Bestehende Felder der DCA 
+$GLOBALS['TL_DCA']['tl_bllcase']['fields']['upload_cv_0'] = array(
+   'label'           => $GLOBALS['TL_LANG']['tl_bllcase']['upload_cv_0'],
+   'exclude'         => true,
+   'label_callback'  => function($row, $label, DataContainer $dc) {
+       $file = $row['upload_cv_0'];
+       if (!$file || !file_exists(TL_ROOT . '/' . $file)) {
+           return $label;
+       }
+       
+       return sprintf(
+           '<div><a href="%s" target="_blank">%s</a></div>',
+           $file,
+           pathinfo($file, PATHINFO_BASENAME)
+       );
+   },
+   'sql'            => "blob NULL"
 );
+
+// Loop für die restlichen Felder
+foreach ($cvFields as $field) {
+   if ($field !== 'upload_cv_0') { // upload_cv_0 überspringen, da bereits definiert
+       $GLOBALS['TL_DCA']['tl_bllcase']['fields'][$field] = array(
+           'label'           => $GLOBALS['TL_LANG']['tl_bllcase'][$field],
+           'exclude'         => true,
+           'label_callback'  => function($row, $label, DataContainer $dc) use ($field) {
+               $file = $row[$field];
+               if (!$file || !file_exists(TL_ROOT . '/' . $file)) {
+                   return $label;
+               }
+               
+               return sprintf(
+                   '<div><a href="%s" target="_blank">%s</a></div>',
+                   $file,
+                   pathinfo($file, PATHINFO_BASENAME)
+               );
+           },
+           'sql'            => "blob NULL"
+       );
+   }
+}
