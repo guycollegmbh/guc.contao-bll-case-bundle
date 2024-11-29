@@ -1226,7 +1226,7 @@ $GLOBALS['TL_DCA']['tl_bllcase'] = array
 			'search'          => false,
 			'exclude'         => true,
 			'inputType' 	  => 'filelink',
-			'eval' => array('template' => 'be_widget_download_clean')
+			'eval' => array('template' => 'be_widget_download_clean'),
 			'load_callback' => array
 			(
 				array('tl_bllcase_getOldFilePaths', 'getFilePath')
