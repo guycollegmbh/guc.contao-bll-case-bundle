@@ -1713,10 +1713,10 @@ class tl_bllupdateuser extends Backend
 //Alle Dateien
 class tl_bllcase_getOldFilePaths extends Backend
 {
-	public function getFilePath($varValue, DataContainer $dc)
+    public function getFilePath($varValue, DataContainer $dc)
     {
         $path = $dc->activeRecord->{$dc->field};
-        return !empty($path) ? $dc->activeRecord->{$dc->field} : '';
+        return !empty($path) ? basename($dc->activeRecord->{$dc->field}) : '';
     }
 }
 
