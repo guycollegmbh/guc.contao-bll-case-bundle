@@ -85,7 +85,7 @@ $GLOBALS['TL_DCA']['tl_bllcase'] = array
 	'palettes' => array
 	(
 		'__selector__'  => array('checkbox_salary_request'),
-		'default'       => '{legend_personal_data},personal_nr,zemis_no,first_name,middle_name,last_name,date_of_birth,email_adresse,martial_status,nationality,religion,eu,country_of_residence,parent_information;{legend_request_data},reference_nr,checkbox_salary_request,initiator_name,location_country,location_canton,employment_ch,permit_type,service_to_be_provided,request,contact_person,expected_star_date,declared_gross_salary;{legend_comments},accenture_actions,comment_sp,comment_ac,internal_comments;{legend_application_data},application_status,assignee_status,send_sp,case_complete,send_awa,awa_approval,bfm_approval,migrationsamt_approval,relevant_approval_date,cancelled_rejected_date,visa_received,permit_received,immirgation_completed,permit_valid_until,followup_date,registered_switzerland,roll_of_date;{legend_files},upload_degree,upload_cv,upload_cv_0,upload_cv_1,upload_cv_2,upload_cv_3,upload_cv_4,upload_cv_5,upload_cv_6,upload_cv_7,upload_cv_8,upload_cv_9;{legend_employment_data},company,employment_eu,employment_branch,date_of_hire,online_days;{legend_internal_data},original_request,comment_sla,invoice_month,last_update_user;{legend_project_data},client_name,client_group_name,project_name,project_group_name,project_address,wbs,billing_entity'
+		'default'       => '{legend_personal_data},personal_nr,zemis_no,first_name,middle_name,last_name,date_of_birth,email_adresse,martial_status,nationality,religion,eu,country_of_residence,parent_information;{legend_request_data},reference_nr,checkbox_salary_request,initiator_name,location_country,location_canton,employment_ch,permit_type,service_to_be_provided,request,contact_person,expected_star_date,declared_gross_salary;{legend_comments},accenture_actions,comment_sp,comment_ac,internal_comments;{legend_application_data},application_status,assignee_status,send_sp,case_complete,send_awa,awa_approval,bfm_approval,migrationsamt_approval,relevant_approval_date,cancelled_rejected_date,visa_received,permit_received,immirgation_completed,permit_valid_until,followup_date,registered_switzerland,roll_of_date;{legend_files},upload_degree,upload_cv,upload_cv_0,upload_cv_1,upload_cv_2,upload_cv_3,upload_cv_4,upload_cv_5,upload_cv_6,upload_cv_7,upload_cv_8,upload_cv_9,upload_passport_id,upload_passport_id_0,upload_passport_id_1,upload_passport_id_2,upload_passport_id_3,upload_passport_id_4,upload_passport_id_6,upload_passport_id_6,upload_passport_id_7,upload_passport_id_8,upload_passport_id_8;{legend_employment_data},company,employment_eu,employment_branch,date_of_hire,online_days;{legend_internal_data},original_request,comment_sla,invoice_month,last_update_user;{legend_project_data},client_name,client_group_name,project_name,project_group_name,project_address,wbs,billing_entity'
 	),
 	// Subpalettes
 	'subpalettes' => array
@@ -1074,122 +1074,13 @@ $GLOBALS['TL_DCA']['tl_bllcase'] = array
 		'upload_passport_id' => array
 		(
 			'label'           => $GLOBALS['TL_LANG']['tl_bllcase']['upload_passport_id'],
-			'filter'          => false,
 			'search'          => false,
 			'exclude'         => true,
-			'sorting'         => false,
-			'inputType' 	  => 'fileTree',
-			'eval' 			  => array('multiple'=>true,'fieldType' => 'checkbox','filesOnly' => true,'extensions' => 'jpg,jpeg,gif,png,pdf,doc,docx,xls,xlsx,ppt,pptx,zip'),
-			'sql'             => "blob NULL"
-		),
-		'upload_passport_id_0' => array
-		(
-			'label'           => $GLOBALS['TL_LANG']['tl_bllcase']['upload_passport_id_0'],
-			'filter'          => false,
-			'search'          => false,
-			'exclude'         => true,
-			'sorting'         => false,
-			'inputType' 	  => 'fileTree',
-			'eval' 			  => array('fieldType' => 'checkbox','filesOnly' => true,'extensions' => 'jpg,jpeg,gif,png,pdf,doc,docx,xls,xlsx,ppt,pptx,zip'),
-			'sql'             => "blob NULL"
-		),
-		'upload_passport_id_1' => array
-		(
-			'label'           => $GLOBALS['TL_LANG']['tl_bllcase']['upload_passport_id_1'],
-			'filter'          => false,
-			'search'          => false,
-			'exclude'         => true,
-			'sorting'         => false,
-			'inputType' 	  => 'fileTree',
-			'eval' 			  => array('fieldType' => 'checkbox','filesOnly' => true,'extensions' => 'jpg,jpeg,gif,png,pdf,doc,docx,xls,xlsx,ppt,pptx,zip'),
-			'sql'             => "blob NULL"
-		),
-		'upload_passport_id_2' => array
-		(
-			'label'           => $GLOBALS['TL_LANG']['tl_bllcase']['upload_passport_id_2'],
-			'filter'          => false,
-			'search'          => false,
-			'exclude'         => true,
-			'sorting'         => false,
-			'inputType' 	  => 'fileTree',
-			'eval' 			  => array('fieldType' => 'checkbox','filesOnly' => true,'extensions' => 'jpg,jpeg,gif,png,pdf,doc,docx,xls,xlsx,ppt,pptx,zip'),
-			'sql'             => "blob NULL"
-		),
-		'upload_passport_id_3' => array
-		(
-			'label'           => $GLOBALS['TL_LANG']['tl_bllcase']['upload_passport_id_3'],
-			'filter'          => false,
-			'search'          => false,
-			'exclude'         => true,
-			'sorting'         => false,
-			'inputType' 	  => 'fileTree',
-			'eval' 			  => array('fieldType' => 'checkbox','filesOnly' => true,'extensions' => 'jpg,jpeg,gif,png,pdf,doc,docx,xls,xlsx,ppt,pptx,zip'),
-			'sql'             => "blob NULL"
-		),
-		'upload_passport_id_4' => array
-		(
-			'label'           => $GLOBALS['TL_LANG']['tl_bllcase']['upload_passport_id_4'],
-			'filter'          => false,
-			'search'          => false,
-			'exclude'         => true,
-			'sorting'         => false,
-			'inputType' 	  => 'fileTree',
-			'eval' 			  => array('fieldType' => 'checkbox','filesOnly' => true,'extensions' => 'jpg,jpeg,gif,png,pdf,doc,docx,xls,xlsx,ppt,pptx,zip'),
-			'sql'             => "blob NULL"
-		),
-		'upload_passport_id_5' => array
-		(
-			'label'           => $GLOBALS['TL_LANG']['tl_bllcase']['upload_passport_id_5'],
-			'filter'          => false,
-			'search'          => false,
-			'exclude'         => true,
-			'sorting'         => false,
-			'inputType' 	  => 'fileTree',
-			'eval' 			  => array('fieldType' => 'checkbox','filesOnly' => true,'extensions' => 'jpg,jpeg,gif,png,pdf,doc,docx,xls,xlsx,ppt,pptx,zip'),
-			'sql'             => "blob NULL"
-		),
-		'upload_passport_id_6' => array
-		(
-			'label'           => $GLOBALS['TL_LANG']['tl_bllcase']['upload_passport_id_6'],
-			'filter'          => false,
-			'search'          => false,
-			'exclude'         => true,
-			'sorting'         => false,
-			'inputType' 	  => 'fileTree',
-			'eval' 			  => array('fieldType' => 'checkbox','filesOnly' => true,'extensions' => 'jpg,jpeg,gif,png,pdf,doc,docx,xls,xlsx,ppt,pptx,zip'),
-			'sql'             => "blob NULL"
-		),
-		'upload_passport_id_7' => array
-		(
-			'label'           => $GLOBALS['TL_LANG']['tl_bllcase']['upload_passport_id_7'],
-			'filter'          => false,
-			'search'          => false,
-			'exclude'         => true,
-			'sorting'         => false,
-			'inputType' 	  => 'fileTree',
-			'eval' 			  => array('fieldType' => 'checkbox','filesOnly' => true,'extensions' => 'jpg,jpeg,gif,png,pdf,doc,docx,xls,xlsx,ppt,pptx,zip'),
-			'sql'             => "blob NULL"
-		),
-		'upload_passport_id_8' => array
-		(
-			'label'           => $GLOBALS['TL_LANG']['tl_bllcase']['upload_passport_id_8'],
-			'filter'          => false,
-			'search'          => false,
-			'exclude'         => true,
-			'sorting'         => false,
-			'inputType' 	  => 'fileTree',
-			'eval' 			  => array('fieldType' => 'checkbox','filesOnly' => true,'extensions' => 'jpg,jpeg,gif,png,pdf,doc,docx,xls,xlsx,ppt,pptx,zip'),
-			'sql'             => "blob NULL"
-		),
-		'upload_passport_id_9' => array
-		(
-			'label'           => $GLOBALS['TL_LANG']['tl_bllcase']['upload_passport_id_9'],
-			'filter'          => false,
-			'search'          => false,
-			'exclude'         => true,
-			'sorting'         => false,
-			'inputType' 	  => 'fileTree',
-			'eval' 			  => array('fieldType' => 'checkbox','filesOnly' => true,'extensions' => 'jpg,jpeg,gif,png,pdf,doc,docx,xls,xlsx,ppt,pptx,zip'),
+			'inputType' 	  => 'filelink',
+			'load_callback' => array
+			(
+				array('tl_bllcase_getOldFilePaths', 'getFilePath')
+			),
 			'sql'             => "blob NULL"
 		),
 		'upload_degree' => array
@@ -2384,6 +2275,16 @@ $GLOBALS['TL_DCA']['tl_bllcase']['config']['onsubmit_callback'][] = ['CheckPermi
 for ($i = 0; $i < 10; $i++) {
     $name = 'upload_cv_' . $i;
     $GLOBALS['TL_DCA']['tl_bllcase']['fields'][$name] = $GLOBALS['TL_DCA']['tl_bllcase']['fields']['upload_cv'];
+    $GLOBALS['TL_DCA']['tl_bllcase']['fields'][$name]['load_callback'] = array(
+        array('tl_bllcase_getOldFilePaths', 'getFilePath')
+    );
+}
+
+// upload_passport_id FELDER KONFIGURATION
+// DCA FELDER
+for ($i = 0; $i < 10; $i++) {
+    $name = 'upload_passport_id_' . $i;
+    $GLOBALS['TL_DCA']['tl_bllcase']['fields'][$name] = $GLOBALS['TL_DCA']['tl_bllcase']['fields']['upload_passport_id'];
     $GLOBALS['TL_DCA']['tl_bllcase']['fields'][$name]['load_callback'] = array(
         array('tl_bllcase_getOldFilePaths', 'getFilePath')
     );
