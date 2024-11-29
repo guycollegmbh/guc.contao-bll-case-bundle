@@ -1073,11 +1073,10 @@ $GLOBALS['TL_DCA']['tl_bllcase'] = array
 		),
 		'upload_passport_id' => array
 		(
-			'label'           => false,
+			'label'     	=> $GLOBALS['TL_LANG']['tl_bllcase']['upload_passport_id'],
 			'search'          => false,
 			'exclude'         => true,
 			'inputType' 	  => 'filelink',
-			'eval' => array('template' => 'be_widget_download_clean'),
 			'load_callback' => array
 			(
 				array('tl_bllcase_getOldFilePaths', 'getFilePath')
@@ -1113,11 +1112,10 @@ $GLOBALS['TL_DCA']['tl_bllcase'] = array
 		),
 		'upload_cv' => array
 		(
-			'label'           => false,
+			'label'     	=> $GLOBALS['TL_LANG']['tl_bllcase']['upload_cv'],
 			'search'          => false,
 			'exclude'         => true,
 			'inputType' 	  => 'filelink',
-			'eval' => array('template' => 'be_widget_download_clean'),
 			'load_callback' => array
 			(
 				array('tl_bllcase_getOldFilePaths', 'getFilePath')
@@ -1126,11 +1124,10 @@ $GLOBALS['TL_DCA']['tl_bllcase'] = array
 		),
 		'upload_employment_contract' => array
 		(
-			'label'           => false,
+			'label'     	=> $GLOBALS['TL_LANG']['tl_bllcase']['upload_employment_contract'],
 			'search'          => false,
 			'exclude'         => true,
 			'inputType' 	  => 'filelink',
-			'eval' => array('template' => 'be_widget_download_clean'),
 			'load_callback' => array
 			(
 				array('tl_bllcase_getOldFilePaths', 'getFilePath')
@@ -1139,11 +1136,10 @@ $GLOBALS['TL_DCA']['tl_bllcase'] = array
 		),
 		'upload_others' => array
 		(
-			'label'           => false,
+			'label'     	=> $GLOBALS['TL_LANG']['tl_bllcase']['upload_others'],
 			'search'          => false,
 			'exclude'         => true,
 			'inputType' 	  => 'filelink',
-			'eval' => array('template' => 'be_widget_download_clean'),
 			'load_callback' => array
 			(
 				array('tl_bllcase_getOldFilePaths', 'getFilePath')
@@ -1152,11 +1148,10 @@ $GLOBALS['TL_DCA']['tl_bllcase'] = array
 		),
 		'additional_files' => array
 		(
-			'label'           => false,
+			'label'     	=> $GLOBALS['TL_LANG']['tl_bllcase']['additional_files'],
 			'search'          => false,
 			'exclude'         => true,
 			'inputType' 	  => 'filelink',
-			'eval' => array('template' => 'be_widget_download_clean'),
 			'load_callback' => array
 			(
 				array('tl_bllcase_getOldFilePaths', 'getFilePath')
@@ -1844,6 +1839,8 @@ $GLOBALS['TL_DCA']['tl_bllcase']['config']['onsubmit_callback'][] = ['CheckPermi
 for ($i = 0; $i < 10; $i++) {
     $name = 'upload_cv_' . $i;
     $GLOBALS['TL_DCA']['tl_bllcase']['fields'][$name] = $GLOBALS['TL_DCA']['tl_bllcase']['fields']['upload_cv'];
+	$GLOBALS['TL_DCA']['tl_bllcase']['fields'][$name]['label'] = false;
+    $GLOBALS['TL_DCA']['tl_bllcase']['fields'][$name]['eval'] = array('template' => 'be_widget_download_clean');
     $GLOBALS['TL_DCA']['tl_bllcase']['fields'][$name]['load_callback'] = array(
         array('tl_bllcase_getOldFilePaths', 'getFilePath')
     );
@@ -1854,6 +1851,8 @@ for ($i = 0; $i < 10; $i++) {
 for ($i = 0; $i < 10; $i++) {
     $name = 'upload_passport_id_' . $i;
     $GLOBALS['TL_DCA']['tl_bllcase']['fields'][$name] = $GLOBALS['TL_DCA']['tl_bllcase']['fields']['upload_passport_id'];
+	$GLOBALS['TL_DCA']['tl_bllcase']['fields'][$name]['label'] = false;
+    $GLOBALS['TL_DCA']['tl_bllcase']['fields'][$name]['eval'] = array('template' => 'be_widget_download_clean');
     $GLOBALS['TL_DCA']['tl_bllcase']['fields'][$name]['load_callback'] = array(
         array('tl_bllcase_getOldFilePaths', 'getFilePath')
     );
@@ -1864,6 +1863,8 @@ for ($i = 0; $i < 10; $i++) {
 for ($i = 0; $i < 10; $i++) {
     $name = 'upload_employment_contract_' . $i;
     $GLOBALS['TL_DCA']['tl_bllcase']['fields'][$name] = $GLOBALS['TL_DCA']['tl_bllcase']['fields']['upload_employment_contract'];
+	$GLOBALS['TL_DCA']['tl_bllcase']['fields'][$name]['label'] = false;
+    $GLOBALS['TL_DCA']['tl_bllcase']['fields'][$name]['eval'] = array('template' => 'be_widget_download_clean');
     $GLOBALS['TL_DCA']['tl_bllcase']['fields'][$name]['load_callback'] = array(
         array('tl_bllcase_getOldFilePaths', 'getFilePath')
     );
@@ -1874,6 +1875,8 @@ for ($i = 0; $i < 10; $i++) {
 for ($i = 0; $i < 10; $i++) {
     $name = 'upload_others_' . $i;
     $GLOBALS['TL_DCA']['tl_bllcase']['fields'][$name] = $GLOBALS['TL_DCA']['tl_bllcase']['fields']['upload_others'];
+	$GLOBALS['TL_DCA']['tl_bllcase']['fields'][$name]['label'] = false;
+    $GLOBALS['TL_DCA']['tl_bllcase']['fields'][$name]['eval'] = array('template' => 'be_widget_download_clean');
     $GLOBALS['TL_DCA']['tl_bllcase']['fields'][$name]['load_callback'] = array(
         array('tl_bllcase_getOldFilePaths', 'getFilePath')
     );
@@ -1884,6 +1887,8 @@ for ($i = 0; $i < 10; $i++) {
 for ($i = 0; $i < 10; $i++) {
     $name = 'additional_files_' . $i;
     $GLOBALS['TL_DCA']['tl_bllcase']['fields'][$name] = $GLOBALS['TL_DCA']['tl_bllcase']['fields']['additional_files'];
+	$GLOBALS['TL_DCA']['tl_bllcase']['fields'][$name]['label'] = false;
+    $GLOBALS['TL_DCA']['tl_bllcase']['fields'][$name]['eval'] = array('template' => 'be_widget_download_clean');
     $GLOBALS['TL_DCA']['tl_bllcase']['fields'][$name]['load_callback'] = array(
         array('tl_bllcase_getOldFilePaths', 'getFilePath')
     );
@@ -1894,6 +1899,8 @@ for ($i = 0; $i < 10; $i++) {
 for ($i = 0; $i < 10; $i++) {
     $name = 'upload_degree_' . $i;
     $GLOBALS['TL_DCA']['tl_bllcase']['fields'][$name] = $GLOBALS['TL_DCA']['tl_bllcase']['fields']['upload_degree'];
+	$GLOBALS['TL_DCA']['tl_bllcase']['fields'][$name]['label'] = false;
+    $GLOBALS['TL_DCA']['tl_bllcase']['fields'][$name]['eval'] = array('template' => 'be_widget_download_clean');
     $GLOBALS['TL_DCA']['tl_bllcase']['fields'][$name]['load_callback'] = array(
         array('tl_bllcase_getOldFilePaths', 'getFilePath')
     );
