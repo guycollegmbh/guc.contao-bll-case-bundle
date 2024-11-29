@@ -2259,11 +2259,10 @@ class tl_bllupdateuser extends Backend
 //Alle Dateien
 class tl_bllcase_getOldFilePaths extends Backend
 {
-	//Speichern der bestehenden Files (Pfade) in den Datenbanktabellen
-	public function getCv($varValue, DataContainer $dc)
-	{
-		return $dc->activeRecord->upload_cv;
-	}
+    public function getCv($varValue, DataContainer $dc)
+    {
+        return $dc->activeRecord->{$dc->field};
+    }
 }
 
 class CheckPermissionCallback extends Backend
