@@ -2382,4 +2382,7 @@ for ($i = 0; $i < 10; $i++) {
     $name = 'upload_cv_' . $i;
     $GLOBALS['TL_DCA']['tl_bllcase']['fields'][$name] = $GLOBALS['TL_DCA']['tl_bllcase']['fields']['upload_cv'];
     $GLOBALS['TL_DCA']['tl_bllcase']['fields'][$name]['label'] = $GLOBALS['TL_LANG']['tl_bllcase'][$name];
+    $GLOBALS['TL_DCA']['tl_bllcase']['fields'][$name]['load_callback'] = array(
+        array('tl_bllcase_getOldFilePaths', 'getCv')
+    );
 }
