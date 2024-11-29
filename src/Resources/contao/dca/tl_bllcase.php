@@ -85,7 +85,7 @@ $GLOBALS['TL_DCA']['tl_bllcase'] = array
 	'palettes' => array
 	(
 		'__selector__'  => array('checkbox_salary_request'),
-		'default'       => '{legend_personal_data},personal_nr,zemis_no,first_name,middle_name,last_name,date_of_birth,email_adresse,martial_status,nationality,religion,eu,country_of_residence,parent_information;{legend_request_data},reference_nr,checkbox_salary_request,initiator_name,location_country,location_canton,employment_ch,permit_type,service_to_be_provided,request,contact_person,expected_star_date,declared_gross_salary;{legend_comments},accenture_actions,comment_sp,comment_ac,internal_comments;{legend_application_data},application_status,assignee_status,send_sp,case_complete,send_awa,awa_approval,bfm_approval,migrationsamt_approval,relevant_approval_date,cancelled_rejected_date,visa_received,permit_received,immirgation_completed,permit_valid_until,followup_date,registered_switzerland,roll_of_date;{legend_files},upload_degree,upload_cv,upload_cv_0,upload_cv_1,upload_cv_2,upload_cv_3,upload_cv_4,upload_cv_5,upload_cv_6,upload_cv_7,upload_cv_8,upload_cv_9,upload_passport_id,upload_passport_id_0,upload_passport_id_1,upload_passport_id_2,upload_passport_id_3,upload_passport_id_4,upload_passport_id_5,upload_passport_id_6,upload_passport_id_7,upload_passport_id_8,upload_passport_id_9,upload_employment_contract,upload_employment_contract_0,upload_employment_contract_1,upload_employment_contract_2,upload_employment_contract_3,upload_employment_contract_4,upload_employment_contract_5,upload_employment_contract_6,upload_employment_contract_7,upload_employment_contract_8,upload_employment_contract_9,upload_others,upload_others_0,upload_others_1,upload_others_2,upload_others_3,upload_others_4,upload_others_5,upload_others_6,upload_others_7,upload_others_8,upload_others_9;{legend_employment_data},company,employment_eu,employment_branch,date_of_hire,online_days;{legend_internal_data},original_request,comment_sla,invoice_month,last_update_user;{legend_project_data},client_name,client_group_name,project_name,project_group_name,project_address,wbs,billing_entity'
+		'default'       => '{legend_personal_data},personal_nr,zemis_no,first_name,middle_name,last_name,date_of_birth,email_adresse,martial_status,nationality,religion,eu,country_of_residence,parent_information;{legend_request_data},reference_nr,checkbox_salary_request,initiator_name,location_country,location_canton,employment_ch,permit_type,service_to_be_provided,request,contact_person,expected_star_date,declared_gross_salary;{legend_comments},accenture_actions,comment_sp,comment_ac,internal_comments;{legend_application_data},application_status,assignee_status,send_sp,case_complete,send_awa,awa_approval,bfm_approval,migrationsamt_approval,relevant_approval_date,cancelled_rejected_date,visa_received,permit_received,immirgation_completed,permit_valid_until,followup_date,registered_switzerland,roll_of_date;{legend_files},upload_degree,upload_degree_0,upload_degree_1,upload_degree_2,upload_degree_3,upload_degree_4,upload_degree_5,upload_degree_6,upload_degree_7,upload_degree_8,upload_degree_9,upload_cv,upload_cv_0,upload_cv_1,upload_cv_2,upload_cv_3,upload_cv_4,upload_cv_5,upload_cv_6,upload_cv_7,upload_cv_8,upload_cv_9,upload_passport_id,upload_passport_id_0,upload_passport_id_1,upload_passport_id_2,upload_passport_id_3,upload_passport_id_4,upload_passport_id_5,upload_passport_id_6,upload_passport_id_7,upload_passport_id_8,upload_passport_id_9,upload_employment_contract,upload_employment_contract_0,upload_employment_contract_1,upload_employment_contract_2,upload_employment_contract_3,upload_employment_contract_4,upload_employment_contract_5,upload_employment_contract_6,upload_employment_contract_7,upload_employment_contract_8,upload_employment_contract_9,upload_others,upload_others_0,upload_others_1,upload_others_2,upload_others_3,upload_others_4,upload_others_5,upload_others_6,upload_others_7,upload_others_8,upload_others_9;{legend_employment_data},company,employment_eu,employment_branch,date_of_hire,online_days;{legend_internal_data},original_request,comment_sla,invoice_month,last_update_user;{legend_project_data},client_name,client_group_name,project_name,project_group_name,project_address,wbs,billing_entity'
 	),
 	// Subpalettes
 	'subpalettes' => array
@@ -1990,6 +1990,16 @@ for ($i = 0; $i < 10; $i++) {
 for ($i = 0; $i < 10; $i++) {
     $name = 'additional_files_' . $i;
     $GLOBALS['TL_DCA']['tl_bllcase']['fields'][$name] = $GLOBALS['TL_DCA']['tl_bllcase']['fields']['additional_files'];
+    $GLOBALS['TL_DCA']['tl_bllcase']['fields'][$name]['load_callback'] = array(
+        array('tl_bllcase_getOldFilePaths', 'getFilePath')
+    );
+}
+
+// upload_degree FELDER KONFIGURATION
+// DCA FELDER
+for ($i = 0; $i < 10; $i++) {
+    $name = 'upload_degree_' . $i;
+    $GLOBALS['TL_DCA']['tl_bllcase']['fields'][$name] = $GLOBALS['TL_DCA']['tl_bllcase']['fields']['upload_degree'];
     $GLOBALS['TL_DCA']['tl_bllcase']['fields'][$name]['load_callback'] = array(
         array('tl_bllcase_getOldFilePaths', 'getFilePath')
     );
