@@ -2389,7 +2389,7 @@ for ($i = 0; $i < 10; $i++) {
     );
 }
 // CV Felder für Palette generieren
-$cvFields = ['upload_cv'];
+$cvFields = array('upload_cv');
 for ($i = 0; $i < 10; $i++) {
     $cvFields[] = 'upload_cv_' . $i;
 }
