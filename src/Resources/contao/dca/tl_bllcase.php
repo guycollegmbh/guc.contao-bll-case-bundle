@@ -1720,6 +1720,18 @@ class tl_bllcase_getOldFilePaths extends Backend
     }
 }
 
+class tl_bllcase_getOldFilePathsExt extends Backend
+{
+    public function getFilePath($varValue, DataContainer $dc)
+    {
+        $path = $dc->activeRecord->{$dc->field};
+        if (!empty($path)) {
+            return '<a href="' . TL_FILES_URL . $path . '" class="fileLink" target="_blank">' . basename($path) . '</a>';
+        }
+        return '';
+    }
+}
+
 class CheckPermissionCallback extends Backend
 {
 
@@ -1842,7 +1854,7 @@ for ($i = 0; $i < 10; $i++) {
 	$GLOBALS['TL_DCA']['tl_bllcase']['fields'][$name]['label'] = false;
     $GLOBALS['TL_DCA']['tl_bllcase']['fields'][$name]['eval'] = array('template' => 'be_widget_download_clean');
     $GLOBALS['TL_DCA']['tl_bllcase']['fields'][$name]['load_callback'] = array(
-        array('tl_bllcase_getOldFilePaths', 'getFilePath')
+        array('tl_bllcase_getOldFilePathsExt', 'getFilePath')
     );
 }
 
@@ -1854,7 +1866,7 @@ for ($i = 0; $i < 10; $i++) {
 	$GLOBALS['TL_DCA']['tl_bllcase']['fields'][$name]['label'] = false;
     $GLOBALS['TL_DCA']['tl_bllcase']['fields'][$name]['eval'] = array('template' => 'be_widget_download_clean');
     $GLOBALS['TL_DCA']['tl_bllcase']['fields'][$name]['load_callback'] = array(
-        array('tl_bllcase_getOldFilePaths', 'getFilePath')
+        array('tl_bllcase_getOldFilePathsExt', 'getFilePath')
     );
 }
 
@@ -1866,7 +1878,7 @@ for ($i = 0; $i < 10; $i++) {
 	$GLOBALS['TL_DCA']['tl_bllcase']['fields'][$name]['label'] = false;
     $GLOBALS['TL_DCA']['tl_bllcase']['fields'][$name]['eval'] = array('template' => 'be_widget_download_clean');
     $GLOBALS['TL_DCA']['tl_bllcase']['fields'][$name]['load_callback'] = array(
-        array('tl_bllcase_getOldFilePaths', 'getFilePath')
+        array('tl_bllcase_getOldFilePathsExt', 'getFilePath')
     );
 }
 
@@ -1878,7 +1890,7 @@ for ($i = 0; $i < 10; $i++) {
 	$GLOBALS['TL_DCA']['tl_bllcase']['fields'][$name]['label'] = false;
     $GLOBALS['TL_DCA']['tl_bllcase']['fields'][$name]['eval'] = array('template' => 'be_widget_download_clean');
     $GLOBALS['TL_DCA']['tl_bllcase']['fields'][$name]['load_callback'] = array(
-        array('tl_bllcase_getOldFilePaths', 'getFilePath')
+        array('tl_bllcase_getOldFilePathsExt', 'getFilePath')
     );
 }
 
@@ -1890,7 +1902,7 @@ for ($i = 0; $i < 10; $i++) {
 	$GLOBALS['TL_DCA']['tl_bllcase']['fields'][$name]['label'] = false;
     $GLOBALS['TL_DCA']['tl_bllcase']['fields'][$name]['eval'] = array('template' => 'be_widget_download_clean');
     $GLOBALS['TL_DCA']['tl_bllcase']['fields'][$name]['load_callback'] = array(
-        array('tl_bllcase_getOldFilePaths', 'getFilePath')
+        array('tl_bllcase_getOldFilePathsExt', 'getFilePath')
     );
 }
 
