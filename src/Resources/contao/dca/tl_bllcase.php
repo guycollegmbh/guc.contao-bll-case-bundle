@@ -1077,6 +1077,7 @@ $GLOBALS['TL_DCA']['tl_bllcase'] = array
 			'search'          => false,
 			'exclude'         => true,
 			'inputType' 	  => 'filelink',
+			'eval' => array('template' => 'be_widget_download_clean'),
 			'load_callback' => array
 			(
 				array('tl_bllcase_getOldFilePaths', 'getFilePath')
@@ -1110,116 +1111,6 @@ $GLOBALS['TL_DCA']['tl_bllcase'] = array
 			),*/
 			'sql' => "blob NULL"
 		),
-		'upload_degree_0' => array
-		(
-			'label'           => $GLOBALS['TL_LANG']['tl_bllcase']['upload_degree_0'],
-			'filter'          => false,
-			'search'          => false,
-			'exclude'         => true,
-			'sorting'         => false,
-			'inputType' 	  => 'fileTree',
-			'eval' 			  => array('fieldType' => 'checkbox','filesOnly' => true,'extensions' => 'jpg,jpeg,gif,png,pdf,doc,docx,xls,xlsx,ppt,pptx,zip'),
-			'sql'             => "blob NULL"
-		),
-		'upload_degree_1' => array
-		(
-			'label'           => $GLOBALS['TL_LANG']['tl_bllcase']['upload_degree_1'],
-			'filter'          => false,
-			'search'          => false,
-			'exclude'         => true,
-			'sorting'         => false,
-			'inputType' 	  => 'fileTree',
-			'eval' 			  => array('fieldType' => 'checkbox','filesOnly' => true,'extensions' => 'jpg,jpeg,gif,png,pdf,doc,docx,xls,xlsx,ppt,pptx,zip'),
-			'sql'             => "blob NULL"
-		),
-		'upload_degree_2' => array
-		(
-			'label'           => $GLOBALS['TL_LANG']['tl_bllcase']['upload_degree_2'],
-			'filter'          => false,
-			'search'          => false,
-			'exclude'         => true,
-			'sorting'         => false,
-			'inputType' 	  => 'fileTree',
-			'eval' 			  => array('fieldType' => 'checkbox','filesOnly' => true,'extensions' => 'jpg,jpeg,gif,png,pdf,doc,docx,xls,xlsx,ppt,pptx,zip'),
-			'sql'             => "blob NULL"
-		),
-		'upload_degree_3' => array
-		(
-			'label'           => $GLOBALS['TL_LANG']['tl_bllcase']['upload_degree_3'],
-			'filter'          => false,
-			'search'          => false,
-			'exclude'         => true,
-			'sorting'         => false,
-			'inputType' 	  => 'fileTree',
-			'eval' 			  => array('fieldType' => 'checkbox','filesOnly' => true,'extensions' => 'jpg,jpeg,gif,png,pdf,doc,docx,xls,xlsx,ppt,pptx,zip'),
-			'sql'             => "blob NULL"
-		),
-		'upload_degree_4' => array
-		(
-			'label'           => $GLOBALS['TL_LANG']['tl_bllcase']['upload_degree_4'],
-			'filter'          => false,
-			'search'          => false,
-			'exclude'         => true,
-			'sorting'         => false,
-			'inputType' 	  => 'fileTree',
-			'eval' 			  => array('fieldType' => 'checkbox','filesOnly' => true,'extensions' => 'jpg,jpeg,gif,png,pdf,doc,docx,xls,xlsx,ppt,pptx,zip'),
-			'sql'             => "blob NULL"
-		),
-		'upload_degree_5' => array
-		(
-			'label'           => $GLOBALS['TL_LANG']['tl_bllcase']['upload_degree_5'],
-			'filter'          => false,
-			'search'          => false,
-			'exclude'         => true,
-			'sorting'         => false,
-			'inputType' 	  => 'fileTree',
-			'eval' 			  => array('fieldType' => 'checkbox','filesOnly' => true,'extensions' => 'jpg,jpeg,gif,png,pdf,doc,docx,xls,xlsx,ppt,pptx,zip'),
-			'sql'             => "blob NULL"
-		),
-		'upload_degree_6' => array
-		(
-			'label'           => $GLOBALS['TL_LANG']['tl_bllcase']['upload_degree_6'],
-			'filter'          => false,
-			'search'          => false,
-			'exclude'         => true,
-			'sorting'         => false,
-			'inputType' 	  => 'fileTree',
-			'eval' 			  => array('fieldType' => 'checkbox','filesOnly' => true,'extensions' => 'jpg,jpeg,gif,png,pdf,doc,docx,xls,xlsx,ppt,pptx,zip'),
-			'sql'             => "blob NULL"
-		),
-		'upload_degree_7' => array
-		(
-			'label'           => $GLOBALS['TL_LANG']['tl_bllcase']['upload_degree_7'],
-			'filter'          => false,
-			'search'          => false,
-			'exclude'         => true,
-			'sorting'         => false,
-			'inputType' 	  => 'fileTree',
-			'eval' 			  => array('fieldType' => 'checkbox','filesOnly' => true,'extensions' => 'jpg,jpeg,gif,png,pdf,doc,docx,xls,xlsx,ppt,pptx,zip'),
-			'sql'             => "blob NULL"
-		),
-		'upload_degree_8' => array
-		(
-			'label'           => $GLOBALS['TL_LANG']['tl_bllcase']['upload_degree_8'],
-			'filter'          => false,
-			'search'          => false,
-			'exclude'         => true,
-			'sorting'         => false,
-			'inputType' 	  => 'fileTree',
-			'eval' 			  => array('fieldType' => 'checkbox','filesOnly' => true,'extensions' => 'jpg,jpeg,gif,png,pdf,doc,docx,xls,xlsx,ppt,pptx,zip'),
-			'sql'             => "blob NULL"
-		),
-		'upload_degree_9' => array
-		(
-			'label'           => $GLOBALS['TL_LANG']['tl_bllcase']['upload_degree_9'],
-			'filter'          => false,
-			'search'          => false,
-			'exclude'         => true,
-			'sorting'         => false,
-			'inputType' 	  => 'fileTree',
-			'eval' 			  => array('fieldType' => 'checkbox','filesOnly' => true,'extensions' => 'jpg,jpeg,gif,png,pdf,doc,docx,xls,xlsx,ppt,pptx,zip'),
-			'sql'             => "blob NULL"
-		),
 		'upload_cv' => array
 		(
 			'label'           => false,
@@ -1239,6 +1130,7 @@ $GLOBALS['TL_DCA']['tl_bllcase'] = array
 			'search'          => false,
 			'exclude'         => true,
 			'inputType' 	  => 'filelink',
+			'eval' => array('template' => 'be_widget_download_clean'),
 			'load_callback' => array
 			(
 				array('tl_bllcase_getOldFilePaths', 'getFilePath')
@@ -1251,6 +1143,7 @@ $GLOBALS['TL_DCA']['tl_bllcase'] = array
 			'search'          => false,
 			'exclude'         => true,
 			'inputType' 	  => 'filelink',
+			'eval' => array('template' => 'be_widget_download_clean'),
 			'load_callback' => array
 			(
 				array('tl_bllcase_getOldFilePaths', 'getFilePath')
@@ -1263,6 +1156,7 @@ $GLOBALS['TL_DCA']['tl_bllcase'] = array
 			'search'          => false,
 			'exclude'         => true,
 			'inputType' 	  => 'filelink',
+			'eval' => array('template' => 'be_widget_download_clean'),
 			'load_callback' => array
 			(
 				array('tl_bllcase_getOldFilePaths', 'getFilePath')
