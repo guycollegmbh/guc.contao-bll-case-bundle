@@ -233,16 +233,16 @@ $GLOBALS['TL_LANG']['tl_bllcase']['legend_files'] = 'Files';
 
 //Felder Files
 $GLOBALS['TL_LANG']['tl_bllcase']['upload_degree'][0] = 'Initial File Uploads';
-$GLOBALS['TL_LANG']['tl_bllcase']['upload_degree'][1] = 'Degree';
+$GLOBALS['TL_LANG']['tl_bllcase']['upload_degree'][1] = '';
 
 $GLOBALS['TL_LANG']['tl_bllcase']['upload_cv'][0] = 'Legacy Files';
-$GLOBALS['TL_LANG']['tl_bllcase']['upload_cv'][1] = 'Legacy Files';
+$GLOBALS['TL_LANG']['tl_bllcase']['upload_cv'][1] = '';
 
 $GLOBALS['TL_LANG']['tl_bllcase']['upload_employment_contract'][0] = 'Employment Contract';
-$GLOBALS['TL_LANG']['tl_bllcase']['upload_employment_contract'][1] = 'Employment Contract';
+$GLOBALS['TL_LANG']['tl_bllcase']['upload_employment_contract'][1] = '';
 
 $GLOBALS['TL_LANG']['tl_bllcase']['upload_passport_id'][0] = 'Passport / ID';
-$GLOBALS['TL_LANG']['tl_bllcase']['upload_passport_id'][1] = 'Passport / ID';
+$GLOBALS['TL_LANG']['tl_bllcase']['upload_passport_id'][1] = '';
 
 $GLOBALS['TL_LANG']['tl_bllcase']['upload_others'][0] = 'Others';
-$GLOBALS['TL_LANG']['tl_bllcase']['upload_others'][1] = 'Others';
+$GLOBALS['TL_LANG']['tl_bllcase']['upload_others'][1] = '';
