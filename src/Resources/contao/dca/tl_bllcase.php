@@ -1337,7 +1337,7 @@ $GLOBALS['TL_DCA']['tl_bllcase'] = array
 			'inputType' 	  => 'filelink',
 			'load_callback' => array
 			(
-				array('tl_bllcase_getOldFilePaths', 'getCv')
+				array('tl_bllcase_getOldFilePaths', 'getFilePath')
 			),
 			'sql'             => "blob NULL"
 		),
@@ -2259,7 +2259,7 @@ class tl_bllupdateuser extends Backend
 //Alle Dateien
 class tl_bllcase_getOldFilePaths extends Backend
 {
-    public function getCv($varValue, DataContainer $dc)
+    public function getFilePath($varValue, DataContainer $dc)
     {
         return $dc->activeRecord->{$dc->field};
     }
@@ -2384,8 +2384,7 @@ $GLOBALS['TL_DCA']['tl_bllcase']['config']['onsubmit_callback'][] = ['CheckPermi
 for ($i = 0; $i < 10; $i++) {
     $name = 'upload_cv_' . $i;
     $GLOBALS['TL_DCA']['tl_bllcase']['fields'][$name] = $GLOBALS['TL_DCA']['tl_bllcase']['fields']['upload_cv'];
-    $GLOBALS['TL_DCA']['tl_bllcase']['fields'][$name]['label'] = $GLOBALS['TL_LANG']['tl_bllcase'][$name];
     $GLOBALS['TL_DCA']['tl_bllcase']['fields'][$name]['load_callback'] = array(
-        array('tl_bllcase_getOldFilePaths', 'getCv')
+        array('tl_bllcase_getOldFilePaths', 'getFilePath')
     );
 }
