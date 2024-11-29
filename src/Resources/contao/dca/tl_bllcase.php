@@ -1914,6 +1914,6 @@ for ($i = 0; $i < 10; $i++) {
 	$GLOBALS['TL_DCA']['tl_bllcase']['fields'][$name]['label'] = false;
     $GLOBALS['TL_DCA']['tl_bllcase']['fields'][$name]['eval'] = array('template' => 'be_widget_download_clean');
     $GLOBALS['TL_DCA']['tl_bllcase']['fields'][$name]['load_callback'] = array(
-        array('tl_bllcase_getOldFilePaths', 'getFilePath')
+        array('tl_bllcase_getOldFilePathsExt', 'getFilePath')
     );
 }
