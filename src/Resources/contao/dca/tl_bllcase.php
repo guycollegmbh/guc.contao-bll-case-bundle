@@ -2393,6 +2393,3 @@ $cvFields = ['upload_cv'];
 for ($i = 0; $i < 10; $i++) {
     $cvFields[] = 'upload_cv_' . $i;
 }
-
-
-$GLOBALS['TL_DCA']['tl_bllcase']['palettes']['default'] = '';
