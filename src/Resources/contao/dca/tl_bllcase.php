@@ -1716,7 +1716,7 @@ class tl_bllcase_getOldFilePaths extends Backend
     public function getFilePath($varValue, DataContainer $dc)
     {
         $path = $dc->activeRecord->{$dc->field};
-        return !empty($path) ? basename($dc->activeRecord->{$dc->field}) : '';
+        return !empty($path) ? $dc->activeRecord->{$dc->field} : '';
     }
 }
 
