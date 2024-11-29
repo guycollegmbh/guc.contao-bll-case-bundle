@@ -1073,7 +1073,7 @@ $GLOBALS['TL_DCA']['tl_bllcase'] = array
 		),
 		'upload_passport_id' => array
 		(
-			'label'           => $GLOBALS['TL_LANG']['tl_bllcase']['upload_passport_id'],
+			'label'           => false,
 			'search'          => false,
 			'exclude'         => true,
 			'inputType' 	  => 'filelink',
@@ -1222,7 +1222,7 @@ $GLOBALS['TL_DCA']['tl_bllcase'] = array
 		),
 		'upload_cv' => array
 		(
-			'label'           => $GLOBALS['TL_LANG']['tl_bllcase']['upload_cv'],
+			'label'           => false,
 			'search'          => false,
 			'exclude'         => true,
 			'inputType' 	  => 'filelink',
