@@ -1226,6 +1226,7 @@ $GLOBALS['TL_DCA']['tl_bllcase'] = array
 			'search'          => false,
 			'exclude'         => true,
 			'inputType' 	  => 'filelink',
+			'eval' => array('template' => 'be_widget_download_clean')
 			'load_callback' => array
 			(
 				array('tl_bllcase_getOldFilePaths', 'getFilePath')
@@ -1258,123 +1259,14 @@ $GLOBALS['TL_DCA']['tl_bllcase'] = array
 		),
 		'additional_files' => array
 		(
-			'label'           => $GLOBALS['TL_LANG']['tl_bllcase']['additional_files'],
-			'filter'          => false,
+			'label'           => false,
 			'search'          => false,
 			'exclude'         => true,
-			'sorting'         => false,
-			'inputType' 	  => 'fileTree',
-			'eval' 			  => array('multiple'=>true,'fieldType' => 'checkbox','filesOnly' => true,'extensions' => 'jpg,jpeg,gif,png,pdf,doc,docx,xls,xlsx,ppt,pptx,zip'),
-			'sql'             => "blob NULL"
-		),
-		'additional_files_0' => array
-		(
-			'label'           => $GLOBALS['TL_LANG']['tl_bllcase']['additional_files_0'],
-			'filter'          => false,
-			'search'          => false,
-			'exclude'         => true,
-			'sorting'         => false,
-			'inputType' 	  => 'fileTree',
-			'eval' 			  => array('fieldType' => 'checkbox','filesOnly' => true,'extensions' => 'jpg,jpeg,gif,png,pdf,doc,docx,xls,xlsx,ppt,pptx,zip'),
-			'sql'             => "blob NULL"
-		),
-		'additional_files_1' => array
-		(
-			'label'           => $GLOBALS['TL_LANG']['tl_bllcase']['additional_files_1'],
-			'filter'          => false,
-			'search'          => false,
-			'exclude'         => true,
-			'sorting'         => false,
-			'inputType' 	  => 'fileTree',
-			'eval' 			  => array('fieldType' => 'checkbox','filesOnly' => true,'extensions' => 'jpg,jpeg,gif,png,pdf,doc,docx,xls,xlsx,ppt,pptx,zip'),
-			'sql'             => "blob NULL"
-		),
-		'additional_files_2' => array
-		(
-			'label'           => $GLOBALS['TL_LANG']['tl_bllcase']['additional_files_2'],
-			'filter'          => false,
-			'search'          => false,
-			'exclude'         => true,
-			'sorting'         => false,
-			'inputType' 	  => 'fileTree',
-			'eval' 			  => array('fieldType' => 'checkbox','filesOnly' => true,'extensions' => 'jpg,jpeg,gif,png,pdf,doc,docx,xls,xlsx,ppt,pptx,zip'),
-			'sql'             => "blob NULL"
-		),
-		'additional_files_3' => array
-		(
-			'label'           => $GLOBALS['TL_LANG']['tl_bllcase']['additional_files_3'],
-			'filter'          => false,
-			'search'          => false,
-			'exclude'         => true,
-			'sorting'         => false,
-			'inputType' 	  => 'fileTree',
-			'eval' 			  => array('fieldType' => 'checkbox','filesOnly' => true,'extensions' => 'jpg,jpeg,gif,png,pdf,doc,docx,xls,xlsx,ppt,pptx,zip'),
-			'sql'             => "blob NULL"
-		),
-		'additional_files_4' => array
-		(
-			'label'           => $GLOBALS['TL_LANG']['tl_bllcase']['additional_files_4'],
-			'filter'          => false,
-			'search'          => false,
-			'exclude'         => true,
-			'sorting'         => false,
-			'inputType' 	  => 'fileTree',
-			'eval' 			  => array('fieldType' => 'checkbox','filesOnly' => true,'extensions' => 'jpg,jpeg,gif,png,pdf,doc,docx,xls,xlsx,ppt,pptx,zip'),
-			'sql'             => "blob NULL"
-		),
-		'additional_files_5' => array
-		(
-			'label'           => $GLOBALS['TL_LANG']['tl_bllcase']['additional_files_5'],
-			'filter'          => false,
-			'search'          => false,
-			'exclude'         => true,
-			'sorting'         => false,
-			'inputType' 	  => 'fileTree',
-			'eval' 			  => array('fieldType' => 'checkbox','filesOnly' => true,'extensions' => 'jpg,jpeg,gif,png,pdf,doc,docx,xls,xlsx,ppt,pptx,zip'),
-			'sql'             => "blob NULL"
-		),
-		'additional_files_6' => array
-		(
-			'label'           => $GLOBALS['TL_LANG']['tl_bllcase']['additional_files_6'],
-			'filter'          => false,
-			'search'          => false,
-			'exclude'         => true,
-			'sorting'         => false,
-			'inputType' 	  => 'fileTree',
-			'eval' 			  => array('fieldType' => 'checkbox','filesOnly' => true,'extensions' => 'jpg,jpeg,gif,png,pdf,doc,docx,xls,xlsx,ppt,pptx,zip'),
-			'sql'             => "blob NULL"
-		),
-		'additional_files_7' => array
-		(
-			'label'           => $GLOBALS['TL_LANG']['tl_bllcase']['additional_files_7'],
-			'filter'          => false,
-			'search'          => false,
-			'exclude'         => true,
-			'sorting'         => false,
-			'inputType' 	  => 'fileTree',
-			'eval' 			  => array('fieldType' => 'checkbox','filesOnly' => true,'extensions' => 'jpg,jpeg,gif,png,pdf,doc,docx,xls,xlsx,ppt,pptx,zip'),
-			'sql'             => "blob NULL"
-		),
-		'additional_files_8' => array
-		(
-			'label'           => $GLOBALS['TL_LANG']['tl_bllcase']['additional_files_8'],
-			'filter'          => false,
-			'search'          => false,
-			'exclude'         => true,
-			'sorting'         => false,
-			'inputType' 	  => 'fileTree',
-			'eval' 			  => array('fieldType' => 'checkbox','filesOnly' => true,'extensions' => 'jpg,jpeg,gif,png,pdf,doc,docx,xls,xlsx,ppt,pptx,zip'),
-			'sql'             => "blob NULL"
-		),
-		'additional_files_9' => array
-		(
-			'label'           => $GLOBALS['TL_LANG']['tl_bllcase']['additional_files_9'],
-			'filter'          => false,
-			'search'          => false,
-			'exclude'         => true,
-			'sorting'         => false,
-			'inputType' 	  => 'fileTree',
-			'eval' 			  => array('fieldType' => 'checkbox','filesOnly' => true,'extensions' => 'jpg,jpeg,gif,png,pdf,doc,docx,xls,xlsx,ppt,pptx,zip'),
+			'inputType' 	  => 'filelink',
+			'load_callback' => array
+			(
+				array('tl_bllcase_getOldFilePaths', 'getFilePath')
+			),
 			'sql'             => "blob NULL"
 		),
 	)
@@ -1932,9 +1824,10 @@ class tl_bllupdateuser extends Backend
 //Alle Dateien
 class tl_bllcase_getOldFilePaths extends Backend
 {
-    public function getFilePath($varValue, DataContainer $dc)
+	public function getFilePath($varValue, DataContainer $dc)
     {
-        return $dc->activeRecord->{$dc->field};
+        $path = $dc->activeRecord->{$dc->field};
+        return !empty($path) ? $dc->activeRecord->{$dc->field} : '';
     }
 }
 
@@ -2087,6 +1980,16 @@ for ($i = 0; $i < 10; $i++) {
 for ($i = 0; $i < 10; $i++) {
     $name = 'upload_others_' . $i;
     $GLOBALS['TL_DCA']['tl_bllcase']['fields'][$name] = $GLOBALS['TL_DCA']['tl_bllcase']['fields']['upload_others'];
+    $GLOBALS['TL_DCA']['tl_bllcase']['fields'][$name]['load_callback'] = array(
+        array('tl_bllcase_getOldFilePaths', 'getFilePath')
+    );
+}
+
+// additional_files FELDER KONFIGURATION
+// DCA FELDER
+for ($i = 0; $i < 10; $i++) {
+    $name = 'additional_files_' . $i;
+    $GLOBALS['TL_DCA']['tl_bllcase']['fields'][$name] = $GLOBALS['TL_DCA']['tl_bllcase']['fields']['additional_files'];
     $GLOBALS['TL_DCA']['tl_bllcase']['fields'][$name]['load_callback'] = array(
         array('tl_bllcase_getOldFilePaths', 'getFilePath')
     );
