@@ -1335,7 +1335,7 @@ $GLOBALS['TL_DCA']['tl_bllcase'] = array
 			'search'          => false,
 			'exclude'         => true,
 			'inputType' 	  => 'filelink',
-			'save_callback' => array
+			'load_callback' => array
 			(
 				array('tl_bllcase_getOldFilePaths', 'getCv')
 			),
@@ -2377,3 +2377,10 @@ class CheckPermissionCallback extends Backend
 $GLOBALS['TL_DCA']['tl_bllcase']['config']['onload_callback'][] = ['CheckPermissionCallback', 'checkPermission'];
 $GLOBALS['TL_DCA']['tl_bllcase']['config']['oncopy_callback'][] = ['CheckPermissionCallback', 'oncopy_callback'];
 $GLOBALS['TL_DCA']['tl_bllcase']['config']['onsubmit_callback'][] = ['CheckPermissionCallback', 'onsubmit_callback'];
+
+
+for ($i = 0; $i < 10; $i++) {
+    $name = 'upload_cv_' . $i;
+    $GLOBALS['TL_DCA']['tl_bllcase']['fields'][$name] = $GLOBALS['TL_DCA']['tl_bllcase']['fields']['upload_cv'];
+    $GLOBALS['TL_DCA']['tl_bllcase']['fields'][$name]['label'] = $GLOBALS['TL_LANG']['tl_bllcase'][$name];
+}
