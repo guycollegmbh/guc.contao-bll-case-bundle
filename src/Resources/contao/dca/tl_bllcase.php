@@ -1917,3 +1917,4 @@ for ($i = 0; $i < 10; $i++) {
         array('tl_bllcase_getOldFilePathsExt', 'getFilePath')
     );
 }
+
