@@ -111,4 +111,8 @@ $GLOBALS['BE_MOD']['BLL']['contactperson'] = array(
 */
 
 
-// CUSTOM CSS BACKEND - loaded via BackendAssetsListener (Contao 4.9+ compatible) 
+// CUSTOM CSS BACKEND via Hook
+$GLOBALS['TL_HOOKS']['outputBackendTemplate'][] = [
+    \guycollegmbh\ContaoBllCaseBundle\EventListener\BackendAssetsListener::class,
+    '__invoke'
+]; 
