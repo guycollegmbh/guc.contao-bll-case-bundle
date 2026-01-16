@@ -130,6 +130,7 @@ body{
     width: 100%;
     flex-direction: row;
     flex-wrap: wrap;
+    align-items: flex-start;
 }
 
 #container #tl_bllcase .tl_formbody_edit legend{
@@ -164,7 +165,7 @@ body{
 #container #tl_bllcase #pal_legend_comments,
 #container #tl_bllcase #pal_legend_internal_data,
 #container #tl_bllcase #pal_legend_files{
-    width: 50%;
+    width: 33.33%;
     border:0 !important;
 }
 
