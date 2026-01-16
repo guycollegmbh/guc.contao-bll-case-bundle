@@ -1746,6 +1746,11 @@ class CheckPermissionCallback extends Backend
 
     public function checkPermission()
     {
+        // Prüfe ob DCA geladen ist
+        if (!isset($GLOBALS['TL_DCA']['tl_bllcase']['config'])) {
+            return;
+        }
+
         // Wenn der Benutzer nicht zur eingeschränkten Gruppe gehört, keine Einschränkungen
         if (!in_array(self::RESTRICTED_GROUP_ID, array_map('intval', $this->User->groups))) {
             return;
@@ -1753,7 +1758,6 @@ class CheckPermissionCallback extends Backend
 
         $act = Input::get('act');
         $id = Input::get('id');
-        $mode = Input::get('mode');
 
         // Grundeinstellungen
         $GLOBALS['TL_DCA']['tl_bllcase']['config'] = array_merge(
@@ -1779,7 +1783,7 @@ class CheckPermissionCallback extends Backend
         }
 
         // Setze Feldberechtigungen
-        if (is_array($GLOBALS['TL_DCA']['tl_bllcase']['fields'])) {
+        if (isset($GLOBALS['TL_DCA']['tl_bllcase']['fields']) && is_array($GLOBALS['TL_DCA']['tl_bllcase']['fields'])) {
             foreach ($GLOBALS['TL_DCA']['tl_bllcase']['fields'] as $fieldName => &$field) {
                 if (!isset($field['eval'])) {
                     $field['eval'] = [];
