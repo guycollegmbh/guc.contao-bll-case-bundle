@@ -1,37 +1,47 @@
-body{
+:root {
+    --color-primary: #0073a2;
+    --color-secondary: #337ab7;
+    --color-text: #555;
+    --color-white: #fff;
+    --color-border: #ccc;
+    --color-focus: #66afe9;
+    --shadow-inset: inset 0 1px 1px rgba(0,0,0,.075);
+    --shadow-focus: 0 0 8px rgba(102,175,233,.6);
+}
+
+body {
     background: rgba(0,0,0,.1);
 }
 
-#header{
-    background: #fff;
+#header {
+    background: var(--color-white);
 }
 
-#header .inner{
+#header .inner {
     background-color: rgba(0,0,0,.1);
     height: 100px;
     position: relative;
 }
 
-#header .inner .bllLogo{
+#header .inner .bllLogo {
     position: absolute;
     left: 25px;
     top: 24px;
 }
 
-#header .inner .bllLogo img{
+#header .inner .bllLogo img {
     width: 200px;
 }
 
-#header .inner .pazpertoutLogo{
+#header .inner .pazpertoutLogo {
     position: absolute;
     right: 25px;
     top: 39px;
 }
 
-#header .inner .pazpertoutLogo img{
+#header .inner .pazpertoutLogo img {
     width: 200px;
 }
-
 
 #container {
     position: relative;
@@ -39,59 +49,41 @@ body{
     width: 100%;
 }
 
-#container #left{
-    background: #0073a2;
+#container #left {
+    background: var(--color-primary);
 }
 
-#container #left .version{
+#container #left .version {
     display: none;
 }
 
-#container #left #tl_navigation .menu_level_0{
+#container #left #tl_navigation .menu_level_0 {
     padding: 16px 0;
 }
 
-#container #left #tl_navigation .menu_level_0 > li{
-    /*display: none;*/
-}
-
-#container #left #tl_navigation .menu_level_0 > li.last{
+#container #left #tl_navigation .menu_level_0 > li.last {
     display: block !important;
 }
 
-#container #left #tl_navigation .menu_level_0 li.last a.group-BLL{
-    /*display: none;*/
-}
-
-#container #left #tl_navigation .menu_level_1{
+#container #left #tl_navigation .menu_level_1 {
     padding: 0;
 }
 
 #container #left #tl_navigation .menu_level_1 li.current,
-#tl_navigation .menu_level_1 li{
+#tl_navigation .menu_level_1 li {
     border-left: 0 transparent;
     background-color: transparent;
 }
 
-#container #left #tl_navigation .menu_level_1 li{
-    /*display: none;*/
+#container #left #tl_navigation .menu_level_1 li a {
+    color: var(--color-white);
 }
 
-#container #left #tl_navigation .menu_level_1 li.first{
-    /*display: block;*/
-}
-
-#container #left #tl_navigation .menu_level_1 li a{
-    color: #ffffff;
-}
-
-#container #left #tl_navigation .menu_level_1 li.current a{
-    color: #ffffff;
+#container #left #tl_navigation .menu_level_1 li.current a {
+    color: var(--color-white);
     font-weight: 700;
-    padding-left: 18px;
     padding: 6px 18px 6px 35px;
 }
-
 
 #container #left .headerMenu {
     position: absolute;
@@ -99,32 +91,35 @@ body{
     top: 10px;
 }
 
-#container #left nav #tmenu > li{
+#container #left nav #tmenu > li {
     display: none;
 }
 
-#container #left nav #tmenu > li.submenu{
+#container #left nav #tmenu > li.submenu {
     display: block;
-    color: #fff;
+    color: var(--color-white);
 }
 
 #container #left nav #tmenu li:hover .h2,
-#container #left nav #tmenu .active .h2{
-    color: #fff;
+#container #left nav #tmenu .active .h2 {
+    color: var(--color-white);
     background-color: transparent;
 }
 
-#container #left nav #tmenu .profile button{
+#container #left nav #tmenu .profile button {
     color: #444;
 }
 
-#tmenu a:hover, #tmenu a.hover, #tmenu li:hover .profile button,
-#tmenu .active .profile button, #tmenu .burger button:hover {
-    background-color: #0073a2;
-    color: #fff!important;
+#tmenu a:hover,
+#tmenu a.hover,
+#tmenu li:hover .profile button,
+#tmenu .active .profile button,
+#tmenu .burger button:hover {
+    background-color: var(--color-primary);
+    color: var(--color-white) !important;
 }
 
-#container #tl_bllcase .tl_formbody_edit{
+#container #tl_bllcase .tl_formbody_edit {
     display: flex;
     position: relative;
     width: 100%;
@@ -133,11 +128,11 @@ body{
     align-items: flex-start;
 }
 
-#container #tl_bllcase .tl_formbody_edit legend{
+#container #tl_bllcase .tl_formbody_edit legend {
     font-size: 24px;
-    color: #0073a2;
+    color: var(--color-primary);
     background: none;
-    border-bottom:2px solid #0073a2;
+    border-bottom: 2px solid var(--color-primary);
     margin-left: 15px;
     padding-left: 0;
     width: calc(100% - 30px);
@@ -146,14 +141,14 @@ body{
 }
 
 #container #tl_bllcase .tl_formbody_edit fieldset.tl_box,
-#container #tl_bllcase .tl_formbody_edit fieldset.tl_tbox{
+#container #tl_bllcase .tl_formbody_edit fieldset.tl_tbox {
     padding: 0 50px;
     margin-bottom: 50px;
     position: relative;
     box-sizing: border-box;
 }
 
-.widget h3{
+.widget h3 {
     margin-bottom: 3px;
 }
 
@@ -164,54 +159,47 @@ body{
 #container #tl_bllcase #pal_legend_application_data,
 #container #tl_bllcase #pal_legend_comments,
 #container #tl_bllcase #pal_legend_internal_data,
-#container #tl_bllcase #pal_legend_files{
+#container #tl_bllcase #pal_legend_files {
     width: 33.33%;
-    border:0 !important;
+    border: 0 !important;
 }
 
 #container #tl_bllcase input,
 #container #tl_bllcase textarea,
-#container #tl_bllcase select{
+#container #tl_bllcase select {
     display: inline-block;
     padding: 6px 12px;
     font-size: 14px;
     line-height: 1.42857143;
-    color: #555;
-    background-color: #fff;
-    border: 1px solid #ccc;
+    color: var(--color-text);
+    background-color: var(--color-white);
+    border: 1px solid var(--color-border);
     border-radius: 4px !important;
-    -webkit-box-shadow: inset 0 1px 1px rgba(0,0,0,.075);
-    box-shadow: inset 0 1px 1px rgba(0,0,0,.075);
-    -webkit-transition: border-color ease-in-out .15s,box-shadow ease-in-out .15s;
-    -o-transition: border-color ease-in-out .15s,box-shadow ease-in-out .15s;
-    -webkit-transition: border-color ease-in-out .15s,-webkit-box-shadow ease-in-out .15s;
-    transition: border-color ease-in-out .15s,-webkit-box-shadow ease-in-out .15s;
-    transition: border-color ease-in-out .15s,box-shadow ease-in-out .15s;
-    transition: border-color ease-in-out .15s,box-shadow ease-in-out .15s,-webkit-box-shadow ease-in-out .15s;
+    box-shadow: var(--shadow-inset);
+    transition: border-color .15s ease-in-out, box-shadow .15s ease-in-out;
 }
 
 #container #tl_bllcase input,
-#container #tl_bllcase select{
+#container #tl_bllcase select {
     height: 34px;
 }
 
-#container #tl_bllcase textarea{
-    height:100px!important;
+#container #tl_bllcase textarea {
+    height: 100px !important;
     margin-bottom: 15px;
     resize: none;
 }
 
-#container #tl_bllcase select{
+#container #tl_bllcase select {
     padding: 6px 25px 6px 12px;
 }
 
 #container #tl_bllcase input:focus,
 #container #tl_bllcase textarea:focus,
-#container #tl_bllcase select:focus{
-    border-color: #66afe9;
+#container #tl_bllcase select:focus {
+    border-color: var(--color-focus);
     outline: 0;
-    -webkit-box-shadow: inset 0 1px 1px rgba(0,0,0,.075),0 0 8px rgba(102,175,233,.6);
-    box-shadow: inset 0 1px 1px rgba(0,0,0,.075),0 0 8px rgba(102,175,233,.6);
+    box-shadow: var(--shadow-inset), var(--shadow-focus);
 }
 
 .selected-button,
@@ -221,15 +209,13 @@ body{
 .datepicker_bootstrap .months .month.selected:hover,
 .datepicker_bootstrap .years .year.selected,
 .datepicker_bootstrap .years .year.selected:hover {
-    background-color: #0073a2;
-    color: #fff;
+    background-color: var(--color-primary);
+    color: var(--color-white);
 }
 
-
-
-/*LOGIN & PASSWORD REQUEST*/
+/* LOGIN & PASSWORD REQUEST */
 body.login,
-body.body-backend-password-recovery{
+body.body-backend-password-recovery {
     background-image: url(../images/summer.jpg);
     background-repeat: no-repeat;
     background-attachment: fixed;
@@ -238,76 +224,69 @@ body.body-backend-password-recovery{
 }
 
 body.login #container,
-body.body-backend-password-recovery #container{
+body.body-backend-password-recovery #container {
     background: transparent;
     margin: 0;
 }
 
 body.login #container #main,
-body.body-backend-password-recovery #container #main{
+body.body-backend-password-recovery #container #main {
     width: 500px;
     margin: 150px auto 0 auto;
-    padding: 20px 95px 20px;
+    padding: 20px 95px;
     background-color: rgba(255,255,255,.7);
     box-shadow: 0 0 46px -14px rgba(0,0,0,.75);
     display: block;
 }
 
-body.body-backend-password-recovery #container #main .main-inner{
+body.body-backend-password-recovery #container #main .main-inner {
     padding: 0;
 }
 
 body.login #container #main .loginLogo,
-body.body-backend-password-recovery #container #main .loginLogo{
+body.body-backend-password-recovery #container #main .loginLogo {
     width: 100%;
     text-align: center;
     margin: 20px 0 60px;
 }
 
 body.login #container #main .tl_login_form .formbody,
-body.body-backend-password-recovery #container #main .tl_require_password_link_form .formbody{
+body.body-backend-password-recovery #container #main .tl_require_password_link_form .formbody {
     padding: 0;
 }
 
 body.login #container #main .tl_login_form .formbody input.form-control,
-body.body-backend-password-recovery #container #main .tl_require_password_link_form .formbody input{
+body.body-backend-password-recovery #container #main .tl_require_password_link_form .formbody input {
     display: block;
     width: 100%;
     height: 34px;
     padding: 6px 12px;
     font-size: 14px;
     line-height: 1.42857143;
-    color: #555;
-    background-color: #fff;
+    color: var(--color-text);
+    background-color: var(--color-white);
     background-image: none;
-    border: 1px solid #ccc;
+    border: 1px solid var(--color-border);
     border-radius: 4px;
-    -webkit-box-shadow: inset 0 1px 1px rgba(0,0,0,.075);
-    box-shadow: inset 0 1px 1px rgba(0,0,0,.075);
-    -webkit-transition: border-color ease-in-out .15s,box-shadow ease-in-out .15s;
-    -o-transition: border-color ease-in-out .15s,box-shadow ease-in-out .15s;
-    -webkit-transition: border-color ease-in-out .15s,-webkit-box-shadow ease-in-out .15s;
-    transition: border-color ease-in-out .15s,-webkit-box-shadow ease-in-out .15s;
-    transition: border-color ease-in-out .15s,box-shadow ease-in-out .15s;
-    transition: border-color ease-in-out .15s,box-shadow ease-in-out .15s,-webkit-box-shadow ease-in-out .15s;
+    box-shadow: var(--shadow-inset);
+    transition: border-color .15s ease-in-out, box-shadow .15s ease-in-out;
     margin-bottom: 15px;
 }
 
 body.login #container #main .tl_login_form .formbody input.form-control:focus,
-body.body-backend-password-recovery #container #main .tl_require_password_link_form .formbody input:focus{
-    border-color: #66afe9;
+body.body-backend-password-recovery #container #main .tl_require_password_link_form .formbody input:focus {
+    border-color: var(--color-focus);
     outline: 0;
-    -webkit-box-shadow: inset 0 1px 1px rgba(0,0,0,.075),0 0 8px rgba(102,175,233,.6);
-    box-shadow: inset 0 1px 1px rgba(0,0,0,.075),0 0 8px rgba(102,175,233,.6);
+    box-shadow: var(--shadow-inset), var(--shadow-focus);
 }
 
 button#login,
 .tl_message.tl_pw_recovery a,
 button#recoverPasswordRequest,
-body.body-backend-password-recovery .backend-password-recovery a.tl_submit{
-    display: inline-block!important;
-    background-color: #337ab7!important;
-    border-color: #2e6da4!important;
+body.body-backend-password-recovery .backend-password-recovery a.tl_submit {
+    display: inline-block !important;
+    background-color: var(--color-secondary) !important;
+    border: 1px solid #2e6da4 !important;
     margin-bottom: 20px;
     font-weight: 400;
     text-align: center;
@@ -315,28 +294,18 @@ body.body-backend-password-recovery .backend-password-recovery a.tl_submit{
     vertical-align: middle;
     cursor: pointer;
     background-image: none;
-    border: 1px solid transparent;
-    border-top-color: transparent;
-    border-right-color: transparent;
-    border-bottom-color: transparent;
-    border-left-color: transparent;
     padding: 6px 12px;
     font-size: 14px;
-    color: #fff;
+    color: var(--color-white);
     border-radius: 4px;
 }
 
-body.login #container #main .tl_login_form .formbody .footer_preview,
-.tl_help.tl_tip{
-    /*display: none;*/
-}
-
 #ctrl_last_update_user,
-#ctrl_reference_nr{
-    pointer-events: none!important;
+#ctrl_reference_nr {
+    pointer-events: none !important;
 }
 
-.tl_message.tl_pw_recovery{
+.tl_message.tl_pw_recovery {
     width: 540px;
     max-width: unset;
     text-align: right;
