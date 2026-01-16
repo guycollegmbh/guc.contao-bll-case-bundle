@@ -3,5 +3,3 @@ services:
         autoconfigure: true
         autowire: true
         public: false
-
-    guycollegmbh\ContaoBllCaseBundle\EventListener\BackendAssetsListener: ~
