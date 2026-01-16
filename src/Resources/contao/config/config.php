@@ -111,9 +111,4 @@ $GLOBALS['BE_MOD']['BLL']['contactperson'] = array(
 */
 
 
-//CUSTOM CSS BACKEND
-if (TL_MODE == 'BE')
-{
-    $GLOBALS['TL_CSS'][] = 'files/assets/css/backend.css';
-//    $GLOBALS['TL_JAVASCRIPT'][] = 'files/layout/js/backend.js';
-} 
+// CUSTOM CSS BACKEND - loaded via BackendAssetsListener (Contao 4.9+ compatible) 
